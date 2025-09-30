@@ -1,381 +1,317 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Services() {
-  const [activeService, setActiveService] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
 
   const servicesData = [
     {
       id: 1,
       title: "Web Development",
-      category: "Development",
-      description: "Build modern, responsive websites and web applications that drive business growth",
-      features: [
-        "Custom WordPress Development",
-        "React.js & Next.js Applications",
-        "E-commerce Solutions",
-        "Progressive Web Apps (PWA)",
-        "API Integration & Development",
-        "Performance Optimization",
-        "Cross-browser Compatibility",
-        "Web Security Implementation"
-      ],
-      technologies: ["React", "Next.js", "Vue", "Angular", "WordPress", "Node.js"],
-      background: "bg-gradient-to-br from-blue-600/20 to-purple-600/20"
+      category: "development",
+      icon: "💻",
+      description: "Complete web solutions from simple sites to complex applications",
+      features: ["Frontend Development", "Backend Development", "E-commerce", "WordPress", "React/Next.js", "API Integration"],
+      color: "from-blue-500 to-cyan-500",
+      bgColor: "bg-gradient-to-br from-blue-500/10 to-cyan-500/10",
+      link: "/services/web-development"
     },
     {
       id: 2,
-      title: "Mobile App Development",
-      category: "Development",
-      description: "Native and cross-platform mobile applications for iOS and Android",
-      features: [
-        "React Native Development",
-        "Flutter Applications",
-        "iOS & Android Native",
-        "App Store Deployment",
-        "Push Notifications",
-        "Offline Functionality",
-        "UI/UX Mobile Design",
-        "App Maintenance & Updates"
-      ],
-      technologies: ["React Native", "Flutter", "Swift", "Kotlin", "Firebase"],
-      background: "bg-gradient-to-br from-green-600/20 to-blue-600/20"
+      title: "Mobile Development",
+      category: "development",
+      icon: "📱",
+      description: "Native and cross-platform mobile apps for iOS and Android",
+      features: ["React Native", "Flutter", "iOS/Android", "App Store Deployment", "Push Notifications", "Offline Support"],
+      color: "from-green-500 to-emerald-500",
+      bgColor: "bg-gradient-to-br from-green-500/10 to-emerald-500/10",
+      link: "/services/mobile-development"
     },
     {
       id: 3,
-      title: "Backend Development",
-      category: "Development",
-      description: "Robust server-side solutions and API development for scalable applications",
-      features: [
-        "REST & GraphQL APIs",
-        "Microservices Architecture",
-        "Database Design & Optimization",
-        "Server Configuration",
-        "Authentication Systems",
-        "Payment Integration",
-        "Cloud Services Integration",
-        "API Documentation"
-      ],
-      technologies: ["Node.js", "Python", "Java", "PHP", "Ruby", "Go"],
-      background: "bg-gradient-to-br from-orange-600/20 to-red-600/20"
+      title: "Software Development",
+      category: "development",
+      icon: "⚙️",
+      description: "Custom software solutions for your business needs",
+      features: ["Desktop Applications", "Enterprise Software", "SaaS Products", "Custom Solutions", "System Architecture", "Performance Optimization"],
+      color: "from-purple-500 to-pink-500",
+      bgColor: "bg-gradient-to-br from-purple-500/10 to-pink-500/10",
+      link: "/services/software-development"
     },
     {
       id: 4,
-      title: "Cloud & DevOps",
-      category: "Infrastructure",
-      description: "Complete cloud infrastructure and continuous deployment solutions",
-      features: [
-        "AWS/Azure/Google Cloud Setup",
-        "CI/CD Pipeline Implementation",
-        "Docker & Kubernetes",
-        "Serverless Architecture",
-        "Infrastructure as Code",
-        "Monitoring & Logging",
-        "Auto-scaling Solutions",
-        "Disaster Recovery"
-      ],
-      technologies: ["AWS", "Docker", "Kubernetes", "Terraform", "Jenkins"],
-      background: "bg-gradient-to-br from-cyan-600/20 to-blue-600/20"
+      title: "Cloud Services",
+      category: "infrastructure",
+      icon: "☁️",
+      description: "Scalable cloud infrastructure and deployment solutions",
+      features: ["AWS/Azure/GCP", "Serverless Architecture", "Cloud Migration", "Auto Scaling", "Load Balancing", "CDN Setup"],
+      color: "from-orange-500 to-red-500",
+      bgColor: "bg-gradient-to-br from-orange-500/10 to-red-500/10",
+      link: "/services/cloud-services"
     },
     {
       id: 5,
-      title: "Web Hosting & Domains",
-      category: "Infrastructure",
-      description: "Reliable hosting solutions and domain management services",
-      features: [
-        "Shared & VPS Hosting",
-        "Dedicated Servers",
-        "Domain Registration & Transfer",
-        "SSL Certificate Setup",
-        "Email Hosting",
-        "CDN Implementation",
-        "Backup Solutions",
-        "24/7 Server Monitoring"
-      ],
-      technologies: ["cPanel", "WHM", "CloudLinux", "LiteSpeed", "Cloudflare"],
-      background: "bg-gradient-to-br from-purple-600/20 to-pink-600/20"
+      title: "AI/ML Solutions",
+      category: "advanced",
+      icon: "🤖",
+      description: "Intelligent solutions powered by artificial intelligence",
+      features: ["Machine Learning", "Natural Language Processing", "Computer Vision", "Predictive Analytics", "Chatbots", "AI Integration"],
+      color: "from-indigo-500 to-purple-500",
+      bgColor: "bg-gradient-to-br from-indigo-500/10 to-purple-500/10",
+      link: "/services/ai-ml"
     },
     {
       id: 6,
-      title: "Database Solutions",
-      category: "Development",
-      description: "Advanced database management and optimization services",
-      features: [
-        "Database Design & Architecture",
-        "Query Optimization",
-        "Data Migration Services",
-        "Backup & Recovery",
-        "NoSQL Solutions",
-        "Real-time Databases",
-        "Data Security",
-        "Performance Tuning"
-      ],
-      technologies: ["MySQL", "PostgreSQL", "MongoDB", "Redis", "Firebase"],
-      background: "bg-gradient-to-br from-yellow-600/20 to-orange-600/20"
+      title: "Blockchain",
+      category: "advanced",
+      icon: "⛓️",
+      description: "Decentralized applications and blockchain solutions",
+      features: ["Smart Contracts", "DApp Development", "NFT Marketplaces", "Web3 Integration", "Token Development", "Blockchain Consulting"],
+      color: "from-yellow-500 to-amber-500",
+      bgColor: "bg-gradient-to-br from-yellow-500/10 to-amber-500/10",
+      link: "/services/blockchain"
     },
     {
       id: 7,
-      title: "UI/UX Design",
-      category: "Design",
-      description: "User-centered design solutions that enhance user experience",
-      features: [
-        "User Research & Analysis",
-        "Wireframing & Prototyping",
-        "Interactive Mockups",
-        "Design Systems",
-        "User Testing",
-        "Accessibility Compliance",
-        "Mobile-First Design",
-        "Brand Identity"
-      ],
-      technologies: ["Figma", "Adobe XD", "Sketch", "InVision", "Framer"],
-      background: "bg-gradient-to-br from-pink-600/20 to-rose-600/20"
+      title: "Cybersecurity",
+      category: "security",
+      icon: "🔒",
+      description: "Complete security solutions to protect your digital assets",
+      features: ["Security Audits", "Penetration Testing", "Data Encryption", "Firewall Setup", "Security Monitoring", "Incident Response"],
+      color: "from-red-500 to-rose-500",
+      bgColor: "bg-gradient-to-br from-red-500/10 to-rose-500/10",
+      link: "/services/cybersecurity"
     },
     {
       id: 8,
       title: "Digital Marketing",
-      category: "Marketing",
-      description: "Comprehensive digital marketing strategies to grow your online presence",
-      features: [
-        "SEO Optimization",
-        "Social Media Marketing",
-        "PPC Advertising",
-        "Content Strategy",
-        "Email Marketing",
-        "Analytics & Reporting",
-        "Conversion Optimization",
-        "Brand Management"
-      ],
-      technologies: ["Google Analytics", "Meta Ads", "Google Ads", "HubSpot"],
-      background: "bg-gradient-to-br from-teal-600/20 to-green-600/20"
+      category: "marketing",
+      icon: "📈",
+      description: "Grow your online presence with strategic marketing",
+      features: ["SEO Optimization", "Social Media Marketing", "PPC Campaigns", "Content Strategy", "Email Marketing", "Analytics"],
+      color: "from-teal-500 to-cyan-500",
+      bgColor: "bg-gradient-to-br from-teal-500/10 to-cyan-500/10",
+      link: "/services/digital-marketing"
     },
     {
       id: 9,
-      title: "E-commerce Solutions",
-      category: "Development",
-      description: "Complete online store development and management solutions",
-      features: [
-        "Shopping Cart Development",
-        "Payment Gateway Integration",
-        "Inventory Management",
-        "Order Processing System",
-        "Multi-vendor Platforms",
-        "Mobile Commerce",
-        "Security Compliance",
-        "Performance Optimization"
-      ],
-      technologies: ["Shopify", "WooCommerce", "Magento", "BigCommerce"],
-      background: "bg-gradient-to-br from-amber-600/20 to-orange-600/20"
+      title: "IT Consulting",
+      category: "business",
+      icon: "💼",
+      description: "Strategic technology consulting for business growth",
+      features: ["Technology Strategy", "Digital Transformation", "System Architecture", "Process Optimization", "Team Training", "Ongoing Support"],
+      color: "from-slate-600 to-gray-600",
+      bgColor: "bg-gradient-to-br from-slate-600/10 to-gray-600/10",
+      link: "/services/it-consulting"
     },
     {
       id: 10,
-      title: "AI & Machine Learning",
-      category: "Advanced",
-      description: "Intelligent solutions powered by artificial intelligence and machine learning",
-      features: [
-        "Custom AI Solutions",
-        "Machine Learning Models",
-        "Natural Language Processing",
-        "Computer Vision",
-        "Predictive Analytics",
-        "Chatbot Development",
-        "Data Mining",
-        "AI Integration"
-      ],
-      technologies: ["Python", "TensorFlow", "PyTorch", "OpenAI", "ML.NET"],
-      background: "bg-gradient-to-br from-indigo-600/20 to-purple-600/20"
+      title: "Maintenance & Support",
+      category: "support",
+      icon: "🔧",
+      description: "Ongoing maintenance and support services",
+      features: ["24/7 Monitoring", "Regular Updates", "Bug Fixing", "Performance Optimization", "Security Patches", "Technical Support"],
+      color: "from-emerald-500 to-green-500",
+      bgColor: "bg-gradient-to-br from-emerald-500/10 to-green-500/10",
+      link: "/services/maintenance"
     },
     {
       id: 11,
-      title: "Cybersecurity",
-      category: "Security",
-      description: "Comprehensive security solutions to protect your digital assets",
-      features: [
-        "Security Audits",
-        "Vulnerability Assessment",
-        "Penetration Testing",
-        "Security Monitoring",
-        "Incident Response",
-        "Data Encryption",
-        "Firewall Configuration",
-        "Security Training"
-      ],
-      technologies: ["SSL/TLS", "OAuth", "JWT", "PenTesting Tools", "Security APIs"],
-      background: "bg-gradient-to-br from-red-600/20 to-rose-600/20"
+      title: "Web Hosting & Domain",
+      category: "infrastructure",
+      icon: "🌐",
+      description: "Reliable hosting and domain management services",
+      features: ["Shared/VPS Hosting", "Domain Registration", "SSL Certificates", "Email Hosting", "CDN Setup", "Backup Solutions"],
+      color: "from-violet-500 to-purple-500",
+      bgColor: "bg-gradient-to-br from-violet-500/10 to-purple-500/10",
+      link: "/services/hosting-domain"
     },
     {
       id: 12,
-      title: "IT Consulting",
-      category: "Business",
-      description: "Strategic technology consulting to drive your business forward",
-      features: [
-        "Technology Strategy",
-        "Digital Transformation",
-        "System Architecture",
-        "Process Optimization",
-        "Technology Stack Selection",
-        "Project Management",
-        "Team Training",
-        "Ongoing Support"
-      ],
-      technologies: ["Agile", "Scrum", "ITIL", "PMI", "Enterprise Architecture"],
-      background: "bg-gradient-to-br from-slate-600/20 to-gray-600/20"
+      title: "Frontend Development",
+      category: "development",
+      icon: "🎨",
+      description: "Modern, responsive frontend development",
+      features: ["React/Vue/Angular", "Responsive Design", "UI/UX Implementation", "Performance Optimization", "Cross-browser Testing", "Progressive Web Apps"],
+      color: "from-pink-500 to-rose-500",
+      bgColor: "bg-gradient-to-br from-pink-500/10 to-rose-500/10",
+      link: "/services/frontend"
+    },
+    {
+      id: 13,
+      title: "Backend Development",
+      category: "development",
+      icon: "🔧",
+      description: "Robust backend systems and API development",
+      features: ["Node.js/Python/Java", "Database Design", "API Development", "Microservices", "Authentication Systems", "Server Optimization"],
+      color: "from-amber-500 to-orange-500",
+      bgColor: "bg-gradient-to-br from-amber-500/10 to-orange-500/10",
+      link: "/services/backend"
     }
   ];
 
-  const categories = [...new Set(servicesData.map(service => service.category))];
+  const categories = [
+    { id: 'all', name: 'All Services', count: servicesData.length },
+    { id: 'development', name: 'Development', count: servicesData.filter(s => s.category === 'development').length },
+    { id: 'infrastructure', name: 'Infrastructure', count: servicesData.filter(s => s.category === 'infrastructure').length },
+    { id: 'advanced', name: 'Advanced Tech', count: servicesData.filter(s => s.category === 'advanced').length },
+    { id: 'security', name: 'Security', count: servicesData.filter(s => s.category === 'security').length },
+    { id: 'marketing', name: 'Marketing', count: servicesData.filter(s => s.category === 'marketing').length },
+    { id: 'business', name: 'Business', count: servicesData.filter(s => s.category === 'business').length },
+    { id: 'support', name: 'Support', count: servicesData.filter(s => s.category === 'support').length }
+  ];
+
+  const filteredServices = activeCategory === 'all' 
+    ? servicesData 
+    : servicesData.filter(service => service.category === activeCategory);
+
+  const handleServiceClick = (link) => {
+    // In a real app, this would navigate to the service page
+    console.log('Navigating to:', link);
+    // router.push(link);
+  };
 
   return (
-    <section id="services" className="py-20 bg-slate-900 text-slate-100 overflow-hidden">
-      <div className="max-w-8xl mx-auto px-6 lg:px-8">
-        {/* Enhanced Header */}
-        <div className="text-center mb-20">
-          <div className="inline-block mb-4">
-            <span className="px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-sm font-medium">
-              Our Services
-            </span>
+    <section id="services" className="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 overflow-hidden">
+      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Animated Header */}
+        <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="inline-flex items-center px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full mb-6">
+            <div className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></div>
+            <span className="text-blue-400 text-sm font-medium">Our Services</span>
           </div>
-          <h2 className="text-5xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400">
-            Comprehensive Digital Solutions
+          <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400">
+            Complete Digital Solutions
           </h2>
-          <p className="text-slate-300 text-xl max-w-4xl mx-auto leading-relaxed">
-            We provide end-to-end technology services tailored to drive your business growth. 
-            From development to deployment, we have got you covered with cutting-edge solutions.
+          <p className="text-slate-300 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+            End-to-end technology services to transform your business. From development to deployment, 
+            we provide everything you need to succeed in the digital world.
           </p>
         </div>
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          <button
-            className="px-6 py-3 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:bg-slate-700 hover:border-blue-500/50 transition-all duration-300 font-medium"
-            onClick={() => setActiveService(null)}
-          >
-            All Services
-          </button>
-          {categories.map(category => (
+        {/* Interactive Category Filter */}
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
+          {categories.map((category, index) => (
             <button
-              key={category}
-              className="px-6 py-3 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:bg-slate-700 hover:border-purple-500/50 transition-all duration-300 font-medium"
-              onClick={() => setActiveService(category)}
+              key={category.id}
+              onClick={() => setActiveCategory(category.id)}
+              className={`px-6 py-3 rounded-xl border transition-all duration-500 transform hover:scale-105 active:scale-95 ${
+                activeCategory === category.id
+                  ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white border-transparent shadow-lg shadow-blue-500/25'
+                  : 'bg-slate-800/50 border-slate-700 text-slate-300 hover:border-blue-500/50 hover:bg-slate-700/50'
+              }`}
+              style={{
+                transitionDelay: `${index * 100}ms`
+              }}
             >
-              {category}
+              <span className="font-medium">{category.name}</span>
+              <span className={`ml-2 text-xs px-2 py-1 rounded-full ${
+                activeCategory === category.id ? 'bg-white/20' : 'bg-slate-700'
+              }`}>
+                {category.count}
+              </span>
             </button>
           ))}
         </div>
 
-        {/* Enhanced Services Grid again */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8 mb-20">
-          {servicesData
-            .filter(service => !activeService || service.category === activeService)
-            .map((service, index) => (
-              <div
-                key={service.id}
-                className="group relative h-full cursor-pointer"
-                onMouseEnter={() => setActiveService(service.category)}
-                onMouseLeave={() => setActiveService(null)}
-              >
-                {/* Main Card */}
-                <div className={`relative h-full p-8 rounded-2xl border border-slate-700/50 backdrop-blur-sm 
-                  transition-all duration-500 ease-out overflow-hidden
-                  ${service.background}
-                  group-hover:scale-105 group-hover:border-blue-500/30 group-hover:shadow-2xl group-hover:shadow-blue-500/10`}>
-
-                  {/* Animated Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-transparent via-slate-900/50 to-slate-900/80 
-                    opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                  {/* Content */}
-                  <div className="relative z-10 h-full flex flex-col">
-                    
-                    {/* Category Badge */}
-                    <div className="inline-flex items-center px-3 py-1 bg-slate-800/80 border border-slate-700 rounded-full mb-6 self-start">
-                      <span className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse" />
-                      <span className="text-xs font-medium text-slate-300">{service.category}</span>
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-2xl font-bold mb-4 text-white group-hover:bg-clip-text group-hover:text-transparent 
-                      group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-purple-400 transition-all duration-500">
-                      {service.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-slate-300 mb-6 leading-relaxed flex-grow">
-                      {service.description}
-                    </p>
-
-                    {/* Features List */}
-                    <div className="space-y-3 mb-6">
-                      {service.features.slice(0, 4).map((feature, idx) => (
-                        <div key={idx} className="flex items-start">
-                          <div className="w-5 h-5 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center mr-3 mt-0.5 
-                            group-hover:bg-blue-500/30 group-hover:scale-110 transition-all duration-300">
-                            <div className="w-1.5 h-1.5 bg-blue-400 rounded-full" />
-                          </div>
-                          <span className="text-slate-400 text-sm leading-relaxed group-hover:text-slate-300 transition-colors duration-300">
-                            {feature}
-                          </span>
-                        </div>
-                      ))}
-                      {service.features.length > 4 && (
-                        <div className="text-slate-500 text-sm font-medium pl-8">
-                          +{service.features.length - 4} more features
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {service.technologies.slice(0, 3).map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-3 py-1 bg-slate-800/50 border border-slate-700 rounded-lg text-xs text-slate-400 
-                            group-hover:bg-blue-500/10 group-hover:border-blue-500/30 group-hover:text-blue-300 transition-all duration-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {service.technologies.length > 3 && (
-                        <span className="px-3 py-1 bg-slate-800/50 border border-slate-700 rounded-lg text-xs text-slate-500">
-                          +{service.technologies.length - 3}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* CTA Button */}
-                    <div className="mt-auto pt-6 border-t border-slate-700/50 group-hover:border-blue-500/30 transition-colors duration-300">
-                      <button className="w-full py-3 px-4 bg-slate-800/50 border border-slate-700 rounded-xl text-slate-300 
-                        group-hover:bg-blue-500/10 group-hover:border-blue-500/30 group-hover:text-blue-400 
-                        transition-all duration-300 font-medium flex items-center justify-center">
-                        Get Started
-                        <svg className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" 
-                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </button>
-                    </div>
+        {/* Enhanced Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-16">
+          {filteredServices.map((service, index) => (
+            <div
+              key={service.id}
+              onClick={() => handleServiceClick(service.link)}
+              className={`group relative bg-slate-800/30 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 cursor-pointer 
+                transition-all duration-500 transform hover:scale-105 hover:-translate-y-2
+                ${service.bgColor} hover:border-opacity-50 hover:shadow-2xl hover:shadow-blue-500/10`}
+              style={{
+                animationDelay: `${index * 100}ms`,
+                animation: isVisible ? `slideInUp 0.6s ease-out ${index * 100}ms both` : 'none'
+              }}
+            >
+              
+              {/* Animated Border */}
+              <div className={`absolute inset-0 rounded-2xl bg-gradient-to-r ${service.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm group-hover:blur-md -z-10`}></div>
+              
+              {/* Content */}
+              <div className="relative z-10">
+                
+                {/* Icon & Title */}
+                <div className="flex items-start justify-between mb-4">
+                  <div className="text-3xl transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                    {service.icon}
+                  </div>
+                  <div className="w-6 h-6 bg-white/10 rounded-lg flex items-center justify-center group-hover:bg-white/20 transition-colors duration-300">
+                    <svg className="w-4 h-4 text-slate-400 group-hover:text-white transform group-hover:translate-x-0.5 transition-all duration-300" 
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
                   </div>
                 </div>
+
+                {/* Title */}
+                <h3 className={`text-xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r ${service.color} group-hover:scale-105 transition-transform duration-300`}>
+                  {service.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-slate-300 mb-4 leading-relaxed text-sm">
+                  {service.description}
+                </p>
+
+                {/* Features */}
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {service.features.slice(0, 4).map((feature, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 bg-slate-700/50 border border-slate-600/50 rounded-lg text-xs text-slate-300 
+                        group-hover:bg-white/10 group-hover:border-white/20 group-hover:text-white transition-all duration-300"
+                    >
+                      {feature}
+                    </span>
+                  ))}
+                  {service.features.length > 4 && (
+                    <span className="px-3 py-1 bg-slate-700/50 border border-slate-600/50 rounded-lg text-xs text-slate-400">
+                      +{service.features.length - 4}
+                    </span>
+                  )}
+                </div>
+
+                {/* CTA Button */}
+                <button className="w-full mt-4 py-3 px-4 bg-slate-700/50 border border-slate-600/50 rounded-xl text-slate-300 
+                  group-hover:bg-white/10 group-hover:border-white/20 group-hover:text-white 
+                  transition-all duration-300 font-medium flex items-center justify-center">
+                  Explore Service
+                  <svg className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" 
+                       fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
               </div>
-            ))}
+            </div>
+          ))}
         </div>
 
         {/* Enhanced Stats Section */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {[
-            { number: "200+", label: "Projects Completed", color: "blue" },
-            { number: "50+", label: "Happy Clients", color: "purple" },
-            { number: "15+", label: "Team Experts", color: "green" },
-            { number: "5+", label: "Years Experience", color: "orange" }
+            { number: "500+", label: "Projects Delivered", color: "from-blue-400 to-cyan-400" },
+            { number: "150+", label: "Happy Clients", color: "from-purple-400 to-pink-400" },
+            { number: "50+", label: "Team Experts", color: "from-green-400 to-emerald-400" },
+            { number: "8+", label: "Years Experience", color: "from-orange-400 to-red-400" }
           ].map((stat, index) => (
             <div
               key={index}
               className="text-center p-6 bg-slate-800/30 border border-slate-700/50 rounded-2xl backdrop-blur-sm 
-                hover:border-blue-500/30 hover:bg-slate-800/50 transition-all duration-300 group cursor-pointer"
+                hover:border-blue-500/50 hover:bg-slate-800/50 transition-all duration-300 transform hover:scale-105 cursor-pointer group"
             >
-              <div className={`text-3xl lg:text-4xl font-bold mb-2 bg-clip-text text-transparent 
-                bg-gradient-to-r from-${stat.color}-400 to-${stat.color}-600 group-hover:scale-110 transition-transform duration-300`}>
+              <div className={`text-3xl lg:text-4xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r ${stat.color} group-hover:scale-110 transition-transform duration-300`}>
                 {stat.number}
               </div>
               <div className="text-slate-300 text-sm font-medium uppercase tracking-wider group-hover:text-white transition-colors duration-300">
@@ -385,30 +321,50 @@ export default function Services() {
           ))}
         </div>
 
-        {/* Process Section */}
-        <div className="bg-slate-800/30 border border-slate-700/50 rounded-2xl p-8 lg:p-12 backdrop-blur-sm">
-          <h3 className="text-3xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-            Our Development Process
+        {/* CTA Section */}
+        <div className="text-center bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-cyan-500/10 border border-slate-700/50 rounded-2xl p-8 lg:p-12 backdrop-blur-sm">
+          <h3 className="text-2xl md:text-3xl font-bold mb-4 text-white">
+            Ready to Start Your Project?
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {[
-              { step: "01", title: "Discovery & Planning", desc: "Requirements analysis and project planning" },
-              { step: "02", title: "Design & Prototyping", desc: "UI/UX design and interactive prototypes" },
-              { step: "03", title: "Development & Testing", desc: "Agile development with continuous testing" },
-              { step: "04", title: "Deployment & Support", desc: "Launch and ongoing maintenance" }
-            ].map((process, index) => (
-              <div key={index} className="text-center group">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center 
-                  text-white font-bold text-xl mb-4 mx-auto group-hover:scale-110 transition-transform duration-300">
-                  {process.step}
-                </div>
-                <h4 className="text-lg font-semibold mb-2 text-white">{process.title}</h4>
-                <p className="text-slate-400 text-sm leading-relaxed">{process.desc}</p>
-              </div>
-            ))}
+          <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
+            Lets discuss how we can help you achieve your business goals with our comprehensive digital solutions.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <button 
+              onClick={() => handleServiceClick('/contact')}
+              className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-semibold 
+                transform hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25 transition-all duration-300"
+            >
+              Get Started Today
+            </button>
+            <button 
+              onClick={() => handleServiceClick('/portfolio')}
+              className="px-8 py-4 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-semibold 
+                transform hover:scale-105 hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300"
+            >
+              View Our Work
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Animation Styles */}
+      <style jsx>{`
+        @keyframes slideInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        .backdrop-blur-sm {
+          backdrop-filter: blur(8px);
+        }
+      `}</style>
     </section>
   );
 }
