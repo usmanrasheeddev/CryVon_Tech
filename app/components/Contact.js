@@ -60,8 +60,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-slate-200">Email</h4>
-                  <p className="text-slate-400 mt-1">usmanrasheed.dev@gmail.com</p>
-                  <p className="text-slate-400">uuu444384@gmail.com</p>
+                  <p className="text-slate-400 mt-1">cryvoncontact@gmail.com</p>
+                  <p className="text-slate-400"></p>
                 </div>
               </div>
               
@@ -74,7 +74,7 @@ export default function Contact() {
                 <div>
                   <h4 className="font-semibold text-slate-200">Phone</h4>
                   <p className="text-slate-400 mt-1">+92 304 499 3095</p>
-                  <p className="text-slate-400">+92 300 168 0522</p>
+                  <p className="text-slate-400"></p>   
                 </div>
               </div>
               
@@ -87,8 +87,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-slate-200">Location</h4>
-                  <p className="text-slate-400 mt-1">sui gas road</p>
-                  <p className="text-slate-400">Gujranwala, Pakistan</p>
+                  <p className="text-slate-400 mt-1">Gujranwala, Punjab, Pakistan</p>
+                  <p className="text-slate-400"></p>
                 </div>
               </div>
             </div>
