@@ -21,7 +21,8 @@ export default function Services() {
         "Responsive Design"
       ],
       technologies: ["HTML/CSS/JS", "React", "Next.js", "Node.js", "PHP", "Python"],
-      icon: "🌐"
+      icon: "🌐",
+      gradient: "from-blue-500/10 to-cyan-500/10"
     },
     {
       id: 2,
@@ -38,7 +39,8 @@ export default function Services() {
         "App Maintenance"
       ],
       technologies: ["React Native", "Flutter", "Swift", "Kotlin", "Firebase"],
-      icon: "📱"
+      icon: "📱",
+      gradient: "from-green-500/10 to-emerald-500/10"
     },
     {
       id: 3,
@@ -55,7 +57,8 @@ export default function Services() {
         "Legacy System Modernization"
       ],
       technologies: ["Java", "C#", "Python", ".NET", "Electron"],
-      icon: "💻"
+      icon: "💻",
+      gradient: "from-purple-500/10 to-pink-500/10"
     },
     {
       id: 4,
@@ -72,7 +75,8 @@ export default function Services() {
         "Disaster Recovery"
       ],
       technologies: ["AWS", "Azure", "Google Cloud", "Docker", "Kubernetes"],
-      icon: "☁️"
+      icon: "☁️",
+      gradient: "from-orange-500/10 to-red-500/10"
     },
     {
       id: 5,
@@ -89,7 +93,8 @@ export default function Services() {
         "Custom AI Solutions"
       ],
       technologies: ["Python", "TensorFlow", "PyTorch", "OpenAI", "Scikit-learn"],
-      icon: "🤖"
+      icon: "🤖",
+      gradient: "from-indigo-500/10 to-purple-500/10"
     },
     {
       id: 6,
@@ -106,7 +111,8 @@ export default function Services() {
         "DeFi Solutions"
       ],
       technologies: ["Solidity", "Web3.js", "Ethereum", "IPFS", "Hardhat"],
-      icon: "⛓️"
+      icon: "⛓️",
+      gradient: "from-yellow-500/10 to-amber-500/10"
     },
     {
       id: 7,
@@ -123,7 +129,8 @@ export default function Services() {
         "Security Training"
       ],
       technologies: ["SSL/TLS", "OAuth", "JWT", "Security Tools", "Encryption"],
-      icon: "🔒"
+      icon: "🔒",
+      gradient: "from-red-500/10 to-rose-500/10"
     },
     {
       id: 8,
@@ -140,7 +147,8 @@ export default function Services() {
         "Brand Management"
       ],
       technologies: ["Google Analytics", "Meta Ads", "Google Ads", "SEMrush", "HubSpot"],
-      icon: "📈"
+      icon: "📈",
+      gradient: "from-teal-500/10 to-cyan-500/10"
     },
     {
       id: 9,
@@ -157,7 +165,8 @@ export default function Services() {
         "Ongoing IT Support"
       ],
       technologies: ["Agile/Scrum", "ITIL", "PMI", "Enterprise Architecture"],
-      icon: "💼"
+      icon: "💼",
+      gradient: "from-slate-500/10 to-gray-500/10"
     },
     {
       id: 10,
@@ -174,7 +183,8 @@ export default function Services() {
         "Disaster Recovery"
       ],
       technologies: ["Monitoring Tools", "Backup Systems", "Support Platforms"],
-      icon: "🔧"
+      icon: "🔧",
+      gradient: "from-emerald-500/10 to-green-500/10"
     },
     {
       id: 11,
@@ -191,7 +201,8 @@ export default function Services() {
         "Migration Services"
       ],
       technologies: ["cPanel", "WHM", "CloudLinux", "LiteSpeed", "Cloudflare"],
-      icon: "🚀"
+      icon: "🚀",
+      gradient: "from-violet-500/10 to-purple-500/10"
     },
     {
       id: 12,
@@ -208,7 +219,8 @@ export default function Services() {
         "Accessibility Compliance"
       ],
       technologies: ["React", "Vue", "Angular", "TypeScript", "Tailwind"],
-      icon: "🎨"
+      icon: "🎨",
+      gradient: "from-pink-500/10 to-rose-500/10"
     },
     {
       id: 13,
@@ -225,23 +237,28 @@ export default function Services() {
         "Third-party Integrations"
       ],
       technologies: ["Node.js", "Python", "Java", "PostgreSQL", "MongoDB"],
-      icon: "⚙️"
+      icon: "⚙️",
+      gradient: "from-amber-500/10 to-orange-500/10"
     }
   ];
 
   const activeServiceData = servicesData.find(service => service.id === activeService);
 
   return (
-    <section id="services" className="py-20 bg-slate-50 text-slate-800">
+    <section id="services" className="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900">
-            Our Comprehensive Services
+          <div className="inline-flex items-center px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full mb-6">
+            <div className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></div>
+            <span className="text-blue-400 text-sm font-medium">Our Services</span>
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400">
+            Comprehensive Digital Solutions
           </h2>
-          <p className="text-slate-600 text-lg max-w-3xl mx-auto leading-relaxed">
-            We offer end-to-end digital solutions to transform your business. 
+          <p className="text-slate-300 text-lg max-w-3xl mx-auto leading-relaxed">
+            We offer end-to-end technology services to transform your business. 
             From concept to deployment, we provide everything you need to succeed in the digital world.
           </p>
         </div>
@@ -250,33 +267,33 @@ export default function Services() {
           
           {/* Services List - Left Side */}
           <div className="lg:w-2/5">
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-              <h3 className="text-xl font-semibold mb-6 text-slate-900">All Services</h3>
-              <div className="space-y-3">
+            <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-6">
+              <h3 className="text-xl font-semibold mb-6 text-white">All Services</h3>
+              <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
                 {servicesData.map((service) => (
                   <button
                     key={service.id}
                     onClick={() => setActiveService(service.id)}
-                    className={`w-full text-left p-4 rounded-xl transition-all duration-300 ${
+                    className={`w-full text-left p-4 rounded-xl transition-all duration-300 border ${
                       activeService === service.id
-                        ? 'bg-blue-50 border border-blue-200 shadow-sm'
-                        : 'bg-slate-50 border border-slate-100 hover:bg-slate-100'
+                        ? 'bg-blue-500/20 border-blue-500/30 shadow-lg shadow-blue-500/10'
+                        : 'bg-slate-700/30 border-slate-600/50 hover:bg-slate-700/50 hover:border-slate-500/50'
                     }`}
                   >
                     <div className="flex items-center space-x-4">
                       <span className="text-2xl">{service.icon}</span>
                       <div className="flex-1">
                         <h4 className={`font-medium ${
-                          activeService === service.id ? 'text-blue-700' : 'text-slate-700'
+                          activeService === service.id ? 'text-blue-300' : 'text-slate-200'
                         }`}>
                           {service.title}
                         </h4>
-                        <p className="text-sm text-slate-500 mt-1 line-clamp-1">
+                        <p className="text-sm text-slate-400 mt-1 line-clamp-1">
                           {service.description}
                         </p>
                       </div>
                       {activeService === service.id && (
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
                       )}
                     </div>
                   </button>
@@ -286,40 +303,40 @@ export default function Services() {
 
             {/* Stats */}
             <div className="mt-8 grid grid-cols-2 gap-4">
-              <div className="bg-white rounded-xl p-6 text-center border border-slate-200 shadow-sm">
-                <div className="text-2xl font-bold text-blue-600 mb-2">500+</div>
-                <div className="text-sm text-slate-600">Projects Delivered</div>
+              <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 text-center border border-slate-700/50">
+                <div className="text-2xl font-bold text-blue-400 mb-2">500+</div>
+                <div className="text-sm text-slate-400">Projects Delivered</div>
               </div>
-              <div className="bg-white rounded-xl p-6 text-center border border-slate-200 shadow-sm">
-                <div className="text-2xl font-bold text-purple-600 mb-2">150+</div>
-                <div className="text-sm text-slate-600">Happy Clients</div>
+              <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 text-center border border-slate-700/50">
+                <div className="text-2xl font-bold text-purple-400 mb-2">150+</div>
+                <div className="text-sm text-slate-400">Happy Clients</div>
               </div>
             </div>
           </div>
 
           {/* Service Details - Right Side */}
           <div className="lg:w-3/5">
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 h-full">
+            <div className={`bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-8 h-full ${activeServiceData?.gradient}`}>
               {activeServiceData && (
                 <>
                   <div className="flex items-center space-x-4 mb-6">
                     <span className="text-4xl">{activeServiceData.icon}</span>
                     <div>
-                      <h3 className="text-2xl font-bold text-slate-900">{activeServiceData.title}</h3>
-                      <p className="text-slate-600 mt-2">{activeServiceData.description}</p>
+                      <h3 className="text-2xl font-bold text-white">{activeServiceData.title}</h3>
+                      <p className="text-slate-300 mt-2">{activeServiceData.description}</p>
                     </div>
                   </div>
 
                   {/* Features Grid */}
                   <div className="mb-8">
-                    <h4 className="text-lg font-semibold mb-4 text-slate-900">What We Offer</h4>
+                    <h4 className="text-lg font-semibold mb-4 text-white">What We Offer</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {activeServiceData.features.map((feature, index) => (
-                        <div key={index} className="flex items-start space-x-3 p-3 bg-slate-50 rounded-lg">
-                          <div className="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <div key={index} className="flex items-start space-x-3 p-3 bg-slate-700/30 rounded-lg border border-slate-600/50">
+                          <div className="w-5 h-5 bg-blue-500/20 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0">
+                            <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
                           </div>
-                          <span className="text-slate-700 text-sm">{feature}</span>
+                          <span className="text-slate-300 text-sm">{feature}</span>
                         </div>
                       ))}
                     </div>
@@ -327,12 +344,12 @@ export default function Services() {
 
                   {/* Technologies */}
                   <div className="mb-8">
-                    <h4 className="text-lg font-semibold mb-4 text-slate-900">Technologies We Use</h4>
+                    <h4 className="text-lg font-semibold mb-4 text-white">Technologies We Use</h4>
                     <div className="flex flex-wrap gap-2">
                       {activeServiceData.technologies.map((tech, index) => (
                         <span
                           key={index}
-                          className="px-3 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-medium"
+                          className="px-3 py-2 bg-slate-700/50 text-slate-300 rounded-lg text-sm font-medium border border-slate-600/50"
                         >
                           {tech}
                         </span>
@@ -341,11 +358,11 @@ export default function Services() {
                   </div>
 
                   {/* CTA Buttons */}
-                  <div className="flex flex-wrap gap-4 pt-6 border-t border-slate-200">
-                    <button className="px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors duration-300">
+                  <div className="flex flex-wrap gap-4 pt-6 border-t border-slate-700/50">
+                    <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:scale-105">
                       Start Project
                     </button>
-                    <button className="px-6 py-3 bg-white border border-slate-300 text-slate-700 rounded-xl font-medium hover:bg-slate-50 transition-colors duration-300">
+                    <button className="px-6 py-3 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-medium hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300">
                       Learn More
                     </button>
                   </div>
@@ -357,16 +374,16 @@ export default function Services() {
 
         {/* Bottom CTA */}
         <div className="mt-16 text-center">
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white">
-            <h3 className="text-2xl md:text-3xl font-bold mb-4">Ready to Get Started?</h3>
-            <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
-              Lets discuss your project and find the perfect solution for your business needs.
+          <div className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50">
+            <h3 className="text-2xl md:text-3xl font-bold mb-4 text-white">Ready to Get Started?</h3>
+            <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
+              Let's discuss your project and find the perfect solution for your business needs.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <button className="px-8 py-3 bg-white text-blue-600 rounded-xl font-semibold hover:bg-blue-50 transition-colors duration-300">
+              <button className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-semibold hover:from-blue-600 hover:to-purple-600 transition-all duration-300 transform hover:scale-105">
                 Get Free Consultation
               </button>
-              <button className="px-8 py-3 bg-transparent border border-white text-white rounded-xl font-semibold hover:bg-white/10 transition-colors duration-300">
+              <button className="px-8 py-3 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-semibold hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300">
                 View Our Portfolio
               </button>
             </div>
