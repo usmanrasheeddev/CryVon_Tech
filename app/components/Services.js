@@ -359,9 +359,13 @@ export default function Services() {
 
                   {/* CTA Buttons */}
                   <div className="flex flex-wrap gap-4 pt-6 border-t border-slate-700/50">
-                    <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:scale-105">
-                      Start Project
-                    </button>
+                   <button
+  onClick={() => window.location.href = "/contact"}
+  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:scale-105"
+>
+  Start Project
+</button>
+
                     <button className="px-6 py-3 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-medium hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300">
                       Learn More
                     </button>
