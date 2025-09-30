@@ -73,7 +73,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-slate-200">Phone</h4>
-                  <p className="text-slate-400 mt-1">+92 304 499 3095</p>
+                  <p className="text-slate-400 mt-1">+92 341-5183424</p>
                   <p className="text-slate-400"></p>   
                 </div>
               </div>
