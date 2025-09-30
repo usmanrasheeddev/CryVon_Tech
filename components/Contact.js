@@ -41,7 +41,7 @@ export default function Contact() {
           <h2 className="text-3xl font-bold mb-6">Get in Touch</h2>
           <p className="text-slate-300 mb-4">Drop us a line for projects or consulting.</p>
           <div className="space-y-3 text-slate-300 text-sm">
-            <div>Email: <a href="mailto:usmanrasheed.dev@gmail.com" className="text-teal-400">usmanrasheed.dev@gmail.com</a></div>
+            <div>Email: <a href="mailto:cryvoncontact@gmail.com" className="text-teal-400">cryvoncontact@gmail.com</a></div>
             <div>HR: <a href="mailto:usmanrasheed.dev@gmail.com" className="text-teal-400">usmanrasheed.dev@gmail.com</a></div>
             <div>Phone: +92-304-499-3095</div>
           </div>
