@@ -172,14 +172,12 @@ export default function Services() {
     : servicesData.filter(service => service.category === activeCategory);
 
   const handleServiceClick = (link) => {
-    // In a real app, this would navigate to the service page
     console.log('Navigating to:', link);
-    // router.push(link);
   };
 
   return (
     <section id="services" className="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 overflow-hidden">
-      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Animated Header */}
         <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
@@ -265,13 +263,12 @@ export default function Services() {
                   {service.description}
                 </p>
 
-                {/* Features */}
+                {/* Features - Fixed JSX Structure */}
                 <div className="flex flex-wrap gap-2 mb-4">
                   {service.features.slice(0, 4).map((feature, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1 bg-slate-700/50 border border-slate-600/50 rounded-lg text-xs text-slate-300 
-                        group-hover:bg-white/10 group-hover:border-white/20 group-hover:text-white transition-all duration-300"
+                      className="px-3 py-1 bg-slate-700/50 border border-slate-600/50 rounded-lg text-xs text-slate-300 group-hover:bg-white/10 group-hover:border-white/20 group-hover:text-white transition-all duration-300"
                     >
                       {feature}
                     </span>
@@ -284,9 +281,7 @@ export default function Services() {
                 </div>
 
                 {/* CTA Button */}
-                <button className="w-full mt-4 py-3 px-4 bg-slate-700/50 border border-slate-600/50 rounded-xl text-slate-300 
-                  group-hover:bg-white/10 group-hover:border-white/20 group-hover:text-white 
-                  transition-all duration-300 font-medium flex items-center justify-center">
+                <button className="w-full mt-4 py-3 px-4 bg-slate-700/50 border border-slate-600/50 rounded-xl text-slate-300 group-hover:bg-white/10 group-hover:border-white/20 group-hover:text-white transition-all duration-300 font-medium flex items-center justify-center">
                   Explore Service
                   <svg className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" 
                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -308,8 +303,7 @@ export default function Services() {
           ].map((stat, index) => (
             <div
               key={index}
-              className="text-center p-6 bg-slate-800/30 border border-slate-700/50 rounded-2xl backdrop-blur-sm 
-                hover:border-blue-500/50 hover:bg-slate-800/50 transition-all duration-300 transform hover:scale-105 cursor-pointer group"
+              className="text-center p-6 bg-slate-800/30 border border-slate-700/50 rounded-2xl backdrop-blur-sm hover:border-blue-500/50 hover:bg-slate-800/50 transition-all duration-300 transform hover:scale-105 cursor-pointer group"
             >
               <div className={`text-3xl lg:text-4xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r ${stat.color} group-hover:scale-110 transition-transform duration-300`}>
                 {stat.number}
@@ -332,15 +326,13 @@ export default function Services() {
           <div className="flex flex-wrap justify-center gap-4">
             <button 
               onClick={() => handleServiceClick('/contact')}
-              className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-semibold 
-                transform hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25 transition-all duration-300"
+              className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-semibold transform hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25 transition-all duration-300"
             >
               Get Started Today
             </button>
             <button 
               onClick={() => handleServiceClick('/portfolio')}
-              className="px-8 py-4 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-semibold 
-                transform hover:scale-105 hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300"
+              className="px-8 py-4 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-semibold transform hover:scale-105 hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300"
             >
               View Our Work
             </button>
@@ -359,10 +351,6 @@ export default function Services() {
             opacity: 1;
             transform: translateY(0);
           }
-        }
-        
-        .backdrop-blur-sm {
-          backdrop-filter: blur(8px);
         }
       `}</style>
     </section>
