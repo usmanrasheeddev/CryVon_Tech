@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react"; // Yeh line add karo
+import { useState } from "react"; 
 
 export default function Contact() {
-  const [isSending, setIsSending] = useState(false); // Yeh line add karo
+  const [isSending, setIsSending] = useState(false); 
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -30,7 +30,7 @@ export default function Contact() {
     } catch (error) {
       alert("Network error. Please try again.");
     } finally {
-      setIsSending(false); // Loading stop 
+      setIsSending(false); 
     }
   }
 
@@ -49,14 +49,14 @@ export default function Contact() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <input 
-            name="name" // Yeh add 
+            name="name" 
             type="text" 
             placeholder="Your Name" 
             className="w-full p-3 rounded-md bg-slate-800/50 border border-slate-700 text-sm"
             required 
           />
           <input 
-            name="email" // Yeh add 
+            name="email" 
             type="email" 
             placeholder="Your Email" 
             className="w-full p-3 rounded-md bg-slate-800/50 border border-slate-700 text-sm"
