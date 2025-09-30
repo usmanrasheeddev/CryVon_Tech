@@ -241,7 +241,7 @@ export default function Services() {
           </h2>
           <p className="text-slate-300 text-xl max-w-4xl mx-auto leading-relaxed">
             We provide end-to-end technology services tailored to drive your business growth. 
-            From development to deployment, we've got you covered with cutting-edge solutions.
+            From development to deployment, we have got you covered with cutting-edge solutions.
           </p>
         </div>
 
