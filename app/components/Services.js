@@ -377,7 +377,7 @@ export default function Services() {
           <div className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50">
             <h3 className="text-2xl md:text-3xl font-bold mb-4 text-white">Ready to Get Started?</h3>
             <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
-              Let's discuss your project and find the perfect solution for your business needs.
+              Lets discuss your project and find the perfect solution for your business needs.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <button className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-semibold hover:from-blue-600 hover:to-purple-600 transition-all duration-300 transform hover:scale-105">
