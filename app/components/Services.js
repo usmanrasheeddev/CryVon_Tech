@@ -361,14 +361,18 @@ export default function Services() {
                   <div className="flex flex-wrap gap-4 pt-6 border-t border-slate-700/50">
                    <button
   onClick={() => window.location.href = "/contact"}
-  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 transform hover:scale-105"
+  className="px-6 py-3 bg-yellow-600 text-white rounded-xl font-medium hover:bg-yellow-700 transition-all duration-300 transform hover:scale-105"
 >
   Start Project
 </button>
 
-                    <button className="px-6 py-3 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-medium hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300">
-                      Learn More
-                    </button>
+          <button
+               onClick={() => window.location.href = "/careers"}
+               className="px-6 py-3 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-medium hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300"
+         >
+  Learn More
+</button>
+
                   </div>
                 </>
               )}
@@ -383,13 +387,25 @@ export default function Services() {
             <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
               Lets discuss your project and find the perfect solution for your business needs.
             </p>
+
+
             <div className="flex flex-wrap justify-center gap-4">
-              <button className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-semibold hover:from-blue-600 hover:to-purple-600 transition-all duration-300 transform hover:scale-105">
-                Get Free Consultation
-              </button>
-              <button className="px-8 py-3 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-semibold hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300">
-                View Our Portfolio
-              </button>
+             <button
+  onClick={() => window.location.href = "/contact"}
+  className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-semibold hover:from-blue-600 hover:to-purple-600 transition-all duration-300 transform hover:scale-105"
+>
+  Get Free Consultation
+</button>
+
+
+
+             <button
+  onClick={() => window.location.href = "/team"}
+  className="px-8 py-3 bg-slate-700/50 border border-slate-600 text-slate-300 rounded-xl font-semibold hover:bg-slate-600/50 hover:border-slate-500 transition-all duration-300"
+>
+  View Our Portfolio
+</button>
+
             </div>
           </div>
         </div>
