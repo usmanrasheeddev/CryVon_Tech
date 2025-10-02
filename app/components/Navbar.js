@@ -14,7 +14,10 @@ export default function Navbar() {
     { id: "tech", label: "Technologies", href: "/tech" },
     { id: "projects", label: "Projects", href: "/projects" },
     { id: "team", label: "Our Team", href: "/team" },
+<<<<<<< HEAD
     { id: "online-coaching", label: "Online Coaching", href: "/online-coaching" },
+=======
+>>>>>>> e0897c1eb3389396e74a216bca9bbb85575f172e
     { id: "careers", label: "Careers", href: "/careers" },
     { id: "contact", label: "Contact", href: "/contact" }
   ];
