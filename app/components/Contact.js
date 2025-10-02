@@ -13,25 +13,37 @@ export default function Contact() {
     e.preventDefault(); 
     setIsSubmitting(true);
     
-    // Simulate form submission
+
+    // Submit to Next.js API (existing logic)
     try {
-  const res = await fetch("/api/contact", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(form),
-  });
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
 
-  if (!res.ok) throw new Error("Failed to submit");
+      // Also send to backend tracking API
+      await fetch("http://localhost:4000/track/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+        }),
+      });
 
-  setSubmitStatus("success");
-  setForm({ name: "", email: "", subject: "", message: "" });
-} catch (error) {
-  setSubmitStatus("error");
-} finally {
-  setIsSubmitting(false);
-  setTimeout(() => setSubmitStatus(null), 5000);
-}
-};
+      if (!res.ok) throw new Error("Failed to submit");
+
+      setSubmitStatus("success");
+      setForm({ name: "", email: "", subject: "", message: "" });
+    } catch (error) {
+      setSubmitStatus("error");
+    } finally {
+      setIsSubmitting(false);
+      setTimeout(() => setSubmitStatus(null), 5000);
+    }
+  };
 
   return (
     <section id="contact" className="py-20 bg-slate-900 text-white">
