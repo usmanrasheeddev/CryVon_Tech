@@ -13,6 +13,7 @@ export default function Header() {
          
         </div>
       </div>
+<<<<<<< HEAD
     
         <div className="hidden md:flex items-center ml-4">
           <a href="/online-coaching" className="px-4 py-2 rounded-2xl bg-emerald-500/90 text-slate-900 font-semibold hover:scale-105 transition-transform">
@@ -20,5 +21,8 @@ export default function Header() {
           </a>
         </div>
       </header>
+=======
+    </header>
+>>>>>>> e0897c1eb3389396e74a216bca9bbb85575f172e
   );
 }
