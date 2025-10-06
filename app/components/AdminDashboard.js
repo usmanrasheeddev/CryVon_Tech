@@ -19,7 +19,7 @@ const backendUrl = 'https://beautiful-hope-production-5cfa.up.railway.app';
 
 export default function AdminDashboard() {
   const chartRef = useRef(null);
-  const [chartInstance, setChartInstance] = useState(null);
+  const chartInstanceRef = useRef(null);
   const [timeRange, setTimeRange] = useState('7d');
   const [userEntries, setUserEntries] = useState([]);
   const [pageVisits, setPageVisits] = useState([]);
@@ -64,8 +64,8 @@ export default function AdminDashboard() {
     if (!chartRef.current) return;
     import('chart.js/auto').then(mod => {
       Chart = mod.default;
-      if (chartInstance) {
-        chartInstance.destroy();
+      if (chartInstanceRef.current) {
+        chartInstanceRef.current.destroy();
       }
       const days = timeRange === '7d' ? 7 : timeRange === '30d' ? 30 : 90;
       const labels = getLabels(days);
@@ -115,11 +115,12 @@ export default function AdminDashboard() {
           }
         }
       });
-      setChartInstance(chart);
+      chartInstanceRef.current = chart;
     });
     return () => {
-      if (chartInstance) {
-        chartInstance.destroy();
+      if (chartInstanceRef.current) {
+        chartInstanceRef.current.destroy();
+        chartInstanceRef.current = null;
       }
       if (chart) {
         chart.destroy();
