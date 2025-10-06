@@ -62,7 +62,6 @@ export default function AdminDashboard() {
     let chart;
     let Chart;
     if (!chartRef.current) return;
-    let isMounted = true;
     import('chart.js/auto').then(mod => {
       Chart = mod.default;
       if (chartInstance) {
@@ -116,10 +115,9 @@ export default function AdminDashboard() {
           }
         }
       });
-      if (isMounted) setChartInstance(chart);
+      setChartInstance(chart);
     });
     return () => {
-      isMounted = false;
       if (chartInstance) {
         chartInstance.destroy();
       }
