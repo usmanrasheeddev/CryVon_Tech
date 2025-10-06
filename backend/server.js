@@ -1,9 +1,11 @@
 const express = require('express');
+const cors = require('cors');
 const mongoose = require('mongoose');
 const fs = require('fs');
 const path = require('path');
 
 const app = express();
+app.use(cors({ origin: true, credentials: true }));
 const PORT = process.env.PORT || 4000;
 
 // Use MONGODB_URI from .env or Railway variables
