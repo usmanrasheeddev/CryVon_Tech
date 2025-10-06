@@ -6,15 +6,15 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 4000;
 
-// choose same name as Railway variable (MONGO_URI)
-const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI;
+// Use MONGODB_URI from .env or Railway variables
+const MONGO_URI = process.env.MONGODB_URI;
 
 app.use(express.json());
 
 // MongoDB connection
-mongoose.connect(MONGO_URI, {
-  // options optional for modern mongoose
-})
+// Debug: log the env once (remove after test)
+console.log('MONGODB_URI:', MONGO_URI);
+mongoose.connect(MONGO_URI, {})
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.error('MongoDB connection error:', err));
 
