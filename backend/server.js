@@ -1,71 +1,79 @@
-const fs = require('fs');
-const path = require('path');
+kya 
 
-// Admin endpoints to get tracking data
-app.get('/admin/user-entries', (req, res) => {
-  const logPath = path.join(__dirname, 'user_entries.json');
-  let data = [];
-  if (fs.existsSync(logPath)) {
-    data = JSON.parse(fs.readFileSync(logPath));
-  }
-  res.json(data);
-});
-
-app.get('/admin/page-visits', (req, res) => {
-  const logPath = path.join(__dirname, 'page_visits.json');
-  let data = [];
-  if (fs.existsSync(logPath)) {
-    data = JSON.parse(fs.readFileSync(logPath));
-  }
-  res.json(data);
-});
-
-app.get('/admin/contact-submissions', (req, res) => {
-  const logPath = path.join(__dirname, 'contact_submissions.json');
-  let data = [];
-  if (fs.existsSync(logPath)) {
-    data = JSON.parse(fs.readFileSync(logPath));
-  }
-  res.json(data);
-});
-// Track contact form submissions
-app.post('/track/contact', (req, res) => {
-  const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
-  const { name, email, message } = req.body;
-  const entry = { ip, name, email, message, timestamp: new Date().toISOString() };
-  const fs = require('fs');
-  const path = require('path');
-  const logPath = path.join(__dirname, 'contact_submissions.json');
-  let data = [];
-  if (fs.existsSync(logPath)) {
-    data = JSON.parse(fs.readFileSync(logPath));
-  }
-  data.push(entry);
-  fs.writeFileSync(logPath, JSON.stringify(data, null, 2));
-  res.json({ status: 'ok', message: 'Contact submission logged', entry });
-});
 const express = require('express');
+const mongoose = require('mongoose');
 const app = express();
 const PORT = process.env.PORT || 4000;
 
 app.use(express.json());
+
+// MongoDB connection
+mongoose.connect(process.env.MONGODB_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+  .then(() => console.log('MongoDB connected'))
+  .catch(err => console.error('MongoDB connection error:', err));
+
+// Schemas
+const UserEntrySchema = new mongoose.Schema({
+  ip: String,
+  timestamp: String,
+});
+const PageVisitSchema = new mongoose.Schema({
+  ip: String,
+  page: String,
+  duration: Number,
+  timestamp: String,
+});
+const ContactSubmissionSchema = new mongoose.Schema({
+  ip: String,
+  name: String,
+  email: String,
+  message: String,
+  timestamp: String,
+});
+
+const UserEntry = mongoose.model('UserEntry', UserEntrySchema);
+const PageVisit = mongoose.model('PageVisit', PageVisitSchema);
+const ContactSubmission = mongoose.model('ContactSubmission', ContactSubmissionSchema);
 
 // Health check
 app.get('/', (req, res) => {
   res.send('Backend server is running!');
 });
 
-const { logUserEntry } = require('./logger');
+// Admin endpoints to get tracking data
+app.get('/admin/user-entries', async (req, res) => {
+  const data = await UserEntry.find().sort({ timestamp: -1 });
+  res.json(data);
+});
 
-// User entry tracking endpoint
+app.get('/admin/page-visits', async (req, res) => {
+  const data = await PageVisit.find().sort({ timestamp: -1 });
+  res.json(data);
+});
+
+app.get('/admin/contact-submissions', async (req, res) => {
+  const data = await ContactSubmission.find().sort({ timestamp: -1 });
+  res.json(data);
+});
+
+// Track contact form submissions
+app.post('/track/contact', async (req, res) => {
+  const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+  const { name, email, message } = req.body;
+  const entry = new ContactSubmission({ ip, name, email, message, timestamp: new Date().toISOString() });
+  await entry.save();
+  res.json({ status: 'ok', message: 'Contact submission logged', entry });
+});
+
 
 // Track page/link visit
 app.post('/track/visit', (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const { page, duration } = req.body;
   const entry = { ip, page, duration, timestamp: new Date().toISOString() };
-  const fs = require('fs');
-  const path = require('path');
   const logPath = path.join(__dirname, 'page_visits.json');
   let data = [];
   if (fs.existsSync(logPath)) {
