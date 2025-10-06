@@ -14,8 +14,6 @@ const MONGO_URI = process.env.MONGODB_URI;
 app.use(express.json());
 
 // MongoDB connection
-// Debug: log the env once (remove after test)
-console.log('MONGODB_URI:', MONGO_URI);
 mongoose.connect(MONGO_URI, {})
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.error('MongoDB connection error:', err));
@@ -50,16 +48,28 @@ app.get('/', (req, res) => {
 
 // Admin endpoints to get tracking data (from DB)
 app.get('/admin/user-entries', async (req, res) => {
-  const data = await UserEntry.find().sort({ timestamp: -1 });
-  res.json(data);
+  try {
+    const data = await UserEntry.find().sort({ timestamp: -1 });
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 app.get('/admin/page-visits', async (req, res) => {
-  const data = await PageVisit.find().sort({ timestamp: -1 });
-  res.json(data);
+  try {
+    const data = await PageVisit.find().sort({ timestamp: -1 });
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 app.get('/admin/contact-submissions', async (req, res) => {
-  const data = await ContactSubmission.find().sort({ timestamp: -1 });
-  res.json(data);
+  try {
+    const data = await ContactSubmission.find().sort({ timestamp: -1 });
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Track contact form submissions (save to DB)
