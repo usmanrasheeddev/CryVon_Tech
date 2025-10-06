@@ -110,6 +110,15 @@ const pageNameMap = {
 const backendUrl = 'https://beautiful-hope-production-5cfa.up.railway.app';
 
 export default function AdminDashboard() {
+  // Scroll and highlight helpers
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('highlight');
+      setTimeout(() => el.classList.remove('highlight'), 1200);
+    }
+  };
   const [userEntries, setUserEntries] = useState([]);
   const [pageVisits, setPageVisits] = useState([]);
   const [contactSubmissions, setContactSubmissions] = useState([]);
@@ -160,6 +169,10 @@ export default function AdminDashboard() {
     <>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
       <style>{`
+        .highlight {
+          box-shadow: 0 0 0 4px #4895ef33;
+          transition: box-shadow 0.3s;
+        }
         .spin {
           animation: spin 0.8s linear infinite;
         }
@@ -276,7 +289,7 @@ export default function AdminDashboard() {
           <div className="content">
             {/* Dashboard Cards */}
             <div className="dashboard-cards">
-              <div className="card fade-in">
+              <div className="card fade-in" style={{ cursor: 'pointer' }} onClick={() => scrollToSection('user-entries')}>
                 <div className="card-header">
                   <div className="card-icon user">
                     <i className="fas fa-user"></i>
@@ -290,7 +303,7 @@ export default function AdminDashboard() {
                   <p>Total User Entries</p>
                 </div>
               </div>
-              <div className="card fade-in delay-1">
+              <div className="card fade-in delay-1" style={{ cursor: 'pointer' }} onClick={() => scrollToSection('page-visits')}>
                 <div className="card-header">
                   <div className="card-icon visit">
                     <i className="fas fa-eye"></i>
@@ -304,7 +317,7 @@ export default function AdminDashboard() {
                   <p>Total Page Visits</p>
                 </div>
               </div>
-              <div className="card fade-in delay-2">
+              <div className="card fade-in delay-2" style={{ cursor: 'pointer' }} onClick={() => scrollToSection('contact-submissions')}>
                 <div className="card-header">
                   <div className="card-icon contact">
                     <i className="fas fa-envelope"></i>
