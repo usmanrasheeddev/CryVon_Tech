@@ -1,10 +1,4 @@
-// Track user entry (first visit/session)
-app.post('/track/user-entry', async (req, res) => {
-  const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
-  const entry = new UserEntry({ ip, timestamp: new Date().toISOString() });
-  await entry.save();
-  res.json({ status: 'ok', message: 'User entry logged', entry });
-});
+// ...existing code...
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
@@ -99,4 +93,12 @@ app.post('/track/visit', async (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Backend server listening on port ${PORT}`);
+});
+
+// Track user entry (first visit/session)
+app.post('/track/user-entry', async (req, res) => {
+  const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+  const entry = new UserEntry({ ip, timestamp: new Date().toISOString() });
+  await entry.save();
+  res.json({ status: 'ok', message: 'User entry logged', entry });
 });
