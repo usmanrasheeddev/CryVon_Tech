@@ -1,11 +1,38 @@
+import React, { useEffect, useState, useRef } from 'react';
 
-// ...existing code...
-// Converted to React component, all display and styles preserved
-import React, { useEffect, useState } from 'react';
-import { useRef } from 'react';
+const pageNameMap = {
+  "/": "Home",
+  "/contact": "Contact",
+  "/online-coaching": "Online Coaching",
+  "/projects": "Projects",
+  "/services": "Services",
+  "/team": "Team",
+  "/tech": "Technology",
+  "/technologies": "Technology",
+  "/careers": "Careers",
+  "/admin": "Admin",
+  "/career": "Careers",
+  "/technology": "Technology"
+};
+
+const backendUrl = 'https://beautiful-hope-production-5cfa.up.railway.app';
+
+export default function AdminDashboard() {
   const chartRef = useRef(null);
   const [chartInstance, setChartInstance] = useState(null);
   const [timeRange, setTimeRange] = useState('7d');
+  const [userEntries, setUserEntries] = useState([]);
+  const [pageVisits, setPageVisits] = useState([]);
+  const [contactSubmissions, setContactSubmissions] = useState([]);
+  const [refreshingUser, setRefreshingUser] = useState(false);
+  const [refreshingVisit, setRefreshingVisit] = useState(false);
+  const [refreshingContact, setRefreshingContact] = useState(false);
+  // UI state
+  const [activeView, setActiveView] = useState('dashboard'); // dashboard | users | analytics | messages | settings
+  const [darkMode, setDarkMode] = useState(false);
+  const [messageQuery, setMessageQuery] = useState('');
+  const [userQuery, setUserQuery] = useState('');
+  const messagesRef = useRef(null);
 
   // Helper to group data by day for chart
   function groupByDay(data, days) {
@@ -20,7 +47,6 @@ import { useRef } from 'react';
     });
     return result;
   }
-
   // Chart labels for last N days
   function getLabels(days) {
     const arr = [];
@@ -31,20 +57,23 @@ import { useRef } from 'react';
     }
     return arr;
   }
-
   // Chart.js loader
   useEffect(() => {
-    if (!chartRef.current) return;
+    let chart;
     let Chart;
+    if (!chartRef.current) return;
+    let isMounted = true;
     import('chart.js/auto').then(mod => {
       Chart = mod.default;
-      if (chartInstance) chartInstance.destroy();
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
       const days = timeRange === '7d' ? 7 : timeRange === '30d' ? 30 : 90;
       const labels = getLabels(days);
       const userData = groupByDay(userEntries, days);
       const visitData = groupByDay(pageVisits, days);
       const contactData = groupByDay(contactSubmissions, days);
-      const newChart = new Chart(chartRef.current, {
+      chart = new Chart(chartRef.current, {
         type: 'line',
         data: {
           labels,
@@ -87,46 +116,20 @@ import { useRef } from 'react';
           }
         }
       });
-      setChartInstance(newChart);
+      if (isMounted) setChartInstance(chart);
     });
+    return () => {
+      isMounted = false;
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+      if (chart) {
+        chart.destroy();
+      }
+    };
     // eslint-disable-next-line
-  }, [userEntries, pageVisits, contactSubmissions, timeRange]);
-
-const pageNameMap = {
-  "/": "Home",
-  "/contact": "Contact",
-  "/online-coaching": "Online Coaching",
-  "/projects": "Projects",
-  "/services": "Services",
-  "/team": "Team",
-  "/tech": "Technology",
-  "/technologies": "Technology",
-  "/careers": "Careers",
-  "/admin": "Admin",
-  "/career": "Careers",
-  "/technology": "Technology"
-};
-
-const backendUrl = 'https://beautiful-hope-production-5cfa.up.railway.app';
-
-export default function AdminDashboard() {
-  // Scroll and highlight helpers
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.classList.add('highlight');
-      setTimeout(() => el.classList.remove('highlight'), 1200);
-    }
-  };
-  const [userEntries, setUserEntries] = useState([]);
-  const [pageVisits, setPageVisits] = useState([]);
-  const [contactSubmissions, setContactSubmissions] = useState([]);
-
-  // Fetch functions for each section
-  const [refreshingUser, setRefreshingUser] = useState(false);
-  const [refreshingVisit, setRefreshingVisit] = useState(false);
-  const [refreshingContact, setRefreshingContact] = useState(false);
+  }, [userEntries.length, pageVisits.length, contactSubmissions.length, timeRange, activeView]);
+  // ...existing code...
 
   const fetchUserEntries = () => {
     setRefreshingUser(true);
@@ -162,6 +165,42 @@ export default function AdminDashboard() {
   const userCount = userEntries.length;
   const visitCount = pageVisits.length;
   const contactCount = contactSubmissions.length;
+
+  // Persist dark mode
+  useEffect(() => {
+    const stored = typeof window !== 'undefined' ? localStorage.getItem('cv_dark') : null;
+    if (stored !== null) setDarkMode(stored === '1');
+  }, []);
+  useEffect(() => {
+    try {
+      if (typeof window !== 'undefined') localStorage.setItem('cv_dark', darkMode ? '1' : '0');
+    } catch (e) {}
+  }, [darkMode]);
+
+  // Helpers for filtered lists
+  const filteredMessages = contactSubmissions.filter(m => {
+    const q = messageQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (m.name && m.name.toLowerCase().includes(q)) ||
+      (m.email && m.email.toLowerCase().includes(q)) ||
+      (m.message && m.message.toLowerCase().includes(q))
+    );
+  });
+  const filteredUsers = userEntries.filter(u => {
+    const q = userQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (u.ip && u.ip.toLowerCase().includes(q));
+  });
+
+  // Scroll helper used by cards
+  const scrollToSection = (id) => {
+    setActiveView('dashboard');
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
 
   // ...existing code...
   // All styles and layout preserved, just replace sample data with live data below
@@ -233,8 +272,43 @@ export default function AdminDashboard() {
         .delay-2 { animation-delay: 0.2s; }
         .delay-3 { animation-delay: 0.3s; }
         .delay-4 { animation-delay: 0.4s; }
+      .dark-mode, .dark-mode .main-content, .dark-mode .sidebar, .dark-mode .header, .dark-mode .card, .dark-mode .data-card, .dark-mode .chart-container {
+        background: #181a1b !important;
+        color: #e0e0e0 !important;
+      }
+      .dark-mode .sidebar {
+        background: linear-gradient(180deg, #232526, #414345);
+      }
+      .dark-mode .card, .dark-mode .data-card, .dark-mode .chart-container {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        border-left: 4px solid #4895ef;
+      }
+      .dark-mode .data-item, .dark-mode .data-card-content {
+        background: #232526 !important;
+        color: #e0e0e0 !important;
+      }
+      .dark-mode .menu-item.active {
+        background-color: #232526 !important;
+        border-left: 4px solid #4895ef !important;
+      }
+      .dark-mode .header {
+        background: #232526 !important;
+        color: #e0e0e0 !important;
+      }
+      .dark-mode .btn-refresh {
+        background: #232526 !important;
+        color: #e0e0e0 !important;
+      }
+      .dark-mode input, .dark-mode select, .dark-mode button {
+        background: #232526 !important;
+        color: #e0e0e0 !important;
+        border: 1px solid #444 !important;
+      }
+      .dark-mode .empty-state {
+        color: #aaa !important;
+      }
       `}</style>
-      <div className="admin-container">
+  <div className={`admin-container ${darkMode ? 'dark-mode' : ''}`}>
         {/* Sidebar */}
         <div className="sidebar">
           <div className="sidebar-header">
@@ -242,23 +316,23 @@ export default function AdminDashboard() {
             <h2>AnalyticsPro</h2>
           </div>
           <div className="sidebar-menu">
-            <div className="menu-item active">
+            <div className={`menu-item ${activeView === 'dashboard' ? 'active' : ''}`} onClick={() => setActiveView('dashboard')}>
               <i className="fas fa-home"></i>
               <span>Dashboard</span>
             </div>
-            <div className="menu-item">
+            <div className={`menu-item ${activeView === 'users' ? 'active' : ''}`} onClick={() => setActiveView('users')}>
               <i className="fas fa-users"></i>
               <span>User Management</span>
             </div>
-            <div className="menu-item">
+            <div className={`menu-item ${activeView === 'analytics' ? 'active' : ''}`} onClick={() => setActiveView('analytics')}>
               <i className="fas fa-chart-bar"></i>
               <span>Analytics</span>
             </div>
-            <div className="menu-item">
+            <div className={`menu-item ${activeView === 'messages' ? 'active' : ''}`} onClick={() => { setActiveView('messages'); setTimeout(()=> messagesRef.current && messagesRef.current.scrollIntoView({behavior:'smooth'}), 80); }}>
               <i className="fas fa-envelope"></i>
               <span>Messages</span>
             </div>
-            <div className="menu-item">
+            <div className={`menu-item ${activeView === 'settings' ? 'active' : ''}`} onClick={() => setActiveView('settings')}>
               <i className="fas fa-cog"></i>
               <span>Settings</span>
             </div>
@@ -273,7 +347,7 @@ export default function AdminDashboard() {
           {/* Header */}
           <div className="header">
             <div className="header-left">
-              <h1>Dashboard Overview</h1>
+              <h1>{activeView === 'dashboard' ? 'Dashboard Overview' : activeView === 'users' ? 'User Management' : activeView === 'analytics' ? 'Analytics' : activeView === 'messages' ? 'Messages' : activeView === 'settings' ? 'Settings' : 'Dashboard'}</h1>
             </div>
             <div className="header-right">
               <div className="user-profile">
@@ -287,8 +361,11 @@ export default function AdminDashboard() {
           </div>
           {/* Content */}
           <div className="content">
-            {/* Dashboard Cards */}
-            <div className="dashboard-cards">
+            {/* Conditional Views */}
+            {activeView === 'dashboard' && (
+              <>
+                {/* Dashboard Cards */}
+                <div className="dashboard-cards">
               <div className="card fade-in" style={{ cursor: 'pointer' }} onClick={() => scrollToSection('user-entries')}>
                 <div className="card-header">
                   <div className="card-icon user">
@@ -332,8 +409,8 @@ export default function AdminDashboard() {
                 </div>
               </div>
             </div>
-            {/* Data Sections */}
-            <div className="data-sections">
+        {/* Data Sections */}
+        <div className="data-sections">
               {/* User Entries */}
               <div className="data-card fade-in delay-3">
                 <div className="data-card-header">
@@ -430,22 +507,139 @@ export default function AdminDashboard() {
                     ))
                   )}
                 </div>
-              </div>
-            </div>
-            {/* Chart Section (static, for now) */}
-            <div className="chart-container fade-in delay-4">
-              <div className="chart-header">
-                <h3>Activity Overview</h3>
-                <div className="chart-actions">
-                  <select id="time-range" value={timeRange} onChange={e => setTimeRange(e.target.value)}>
-                    <option value="7d">Last 7 Days</option>
-                    <option value="30d">Last 30 Days</option>
-                    <option value="90d">Last 90 Days</option>
-                  </select>
+                </div>
+              </div> {/* end .data-sections */}
+              </>
+            )}
+
+            {activeView === 'users' && (
+              <div className="data-sections">
+                <div className="data-card">
+                  <div className="data-card-header">
+                    <h3><i className="fas fa-users"></i> Users</h3>
+                    <div>
+                      <input placeholder="Search by IP..." value={userQuery} onChange={e => setUserQuery(e.target.value)} style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid #eee' }} />
+                      <button onClick={fetchUserEntries} style={{ marginLeft: 10 }} className="btn-refresh"><i className={`fas fa-sync-alt${refreshingUser ? ' spin' : ''}`}></i></button>
+                    </div>
+                  </div>
+                  <div className="data-card-content">
+                    {filteredUsers.length === 0 ? (
+                      <div className="empty-state"><i className="fas fa-users"></i><p>No users found.</p></div>
+                    ) : (
+                      filteredUsers.map((u, i) => (
+                        <div className="data-item" key={i}>
+                          <div className="data-item-header">
+                            <div className="data-item-title">{u.ip}</div>
+                            <div className="data-item-time">{u.timestamp}</div>
+                          </div>
+                          <div className="data-item-details">
+                            <button onClick={() => navigator.clipboard && navigator.clipboard.writeText(u.ip)}>Copy IP</button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
                 </div>
               </div>
-              <canvas ref={chartRef} height="100"></canvas>
-            </div>
+            )}
+
+            {activeView === 'analytics' && (
+              <div className="chart-container fade-in delay-4">
+                <div className="chart-header">
+                  <h3>Activity Overview</h3>
+                  <div className="chart-actions">
+                    <select id="time-range" value={timeRange} onChange={e => setTimeRange(e.target.value)}>
+                      <option value="7d">Last 7 Days</option>
+                      <option value="30d">Last 30 Days</option>
+                      <option value="90d">Last 90 Days</option>
+                    </select>
+                  </div>
+                </div>
+                <canvas ref={chartRef} height="100"></canvas>
+              </div>
+            )}
+
+            {activeView === 'messages' && (
+              <div>
+                <div className="data-card fade-in">
+                  <div className="data-card-header">
+                    <h3><i className="fas fa-envelope"></i> Messages</h3>
+                    <div>
+                      <input placeholder="Search messages..." value={messageQuery} onChange={e => setMessageQuery(e.target.value)} style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid #eee' }} />
+                      <button onClick={fetchContactSubmissions} style={{ marginLeft: 10 }} className="btn-refresh"><i className={`fas fa-sync-alt${refreshingContact ? ' spin' : ''}`}></i></button>
+                    </div>
+                  </div>
+                  <div className="data-card-content" ref={messagesRef}>
+                    {filteredMessages.length === 0 ? (
+                      <div className="empty-state"><i className="fas fa-envelope"></i><p>No messages.</p></div>
+                    ) : (
+                      filteredMessages.map((m, idx) => (
+                        <details className="data-item" key={idx}>
+                          <summary>
+                            <div className="data-item-header">
+                              <div className="data-item-title">{m.name} &middot; {m.email}</div>
+                              <div className="data-item-time">{m.timestamp}</div>
+                            </div>
+                          </summary>
+                          <div className="data-item-details">
+                            <strong>Message:</strong> {m.message} <br />
+                            <strong>IP:</strong> {m.ip}
+                          </div>
+                        </details>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeView === 'settings' && (
+              <div className="data-sections">
+                <div className="data-card">
+                  <div className="data-card-header">
+                    <h3><i className="fas fa-cog"></i> Settings</h3>
+                  </div>
+                  <div className="data-card-content">
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <div>
+                        <h4>Dark Mode</h4>
+                        <p>Toggle dark mode for the admin panel (saved in browser)</p>
+                      </div>
+                      <div>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
+                          <span style={{ fontWeight: 500 }}>Dark Mode</span>
+                          <input
+                            type="checkbox"
+                            checked={darkMode}
+                            onChange={e => {
+                              setDarkMode(e.target.checked);
+                              document.body.classList.toggle('dark-mode', e.target.checked);
+                            }}
+                            style={{ width: 24, height: 24 }}
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            {/* Chart Section (dashboard overview) */}
+            {activeView === 'dashboard' && (
+              <div className="chart-container fade-in delay-4">
+                <div className="chart-header">
+                  <h3>Activity Overview</h3>
+                  <div className="chart-actions">
+                    <select id="time-range" value={timeRange} onChange={e => setTimeRange(e.target.value)}>
+                      <option value="7d">Last 7 Days</option>
+                      <option value="30d">Last 30 Days</option>
+                      <option value="90d">Last 90 Days</option>
+                    </select>
+                  </div>
+                </div>
+                <canvas ref={chartRef} height="100"></canvas>
+              </div>
+            )}
           </div>
         </div>
       </div>
