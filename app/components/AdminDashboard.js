@@ -12,9 +12,10 @@ export default function AdminDashboard() {
   const [contactSubmissions, setContactSubmissions] = useState([]);
 
   useEffect(() => {
-    fetchData("http://localhost:4000/admin/user-entries").then(setUserEntries);
-    fetchData("http://localhost:4000/admin/page-visits").then(setPageVisits);
-    fetchData("http://localhost:4000/admin/contact-submissions").then(setContactSubmissions);
+    const API_BASE_URL = 'https://beautiful-hope-production-5cfa.up.railway.app';
+    fetchData(`${API_BASE_URL}/admin/user-entries`).then(setUserEntries);
+    fetchData(`${API_BASE_URL}/admin/page-visits`).then(setPageVisits);
+    fetchData(`${API_BASE_URL}/admin/contact-submissions`).then(setContactSubmissions);
   }, []);
 
   return (
