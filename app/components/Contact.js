@@ -23,7 +23,7 @@ export default function Contact() {
       });
 
       // Also send to backend tracking API
-      await fetch("http://localhost:4000/track/contact", {
+  await fetch("https://beautiful-hope-production-5cfa.up.railway.app/track/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
