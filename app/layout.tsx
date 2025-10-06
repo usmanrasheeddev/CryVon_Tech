@@ -1,8 +1,11 @@
+import React from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "../components/Footer";
+import PageTracker from "./components/PageTracker";
+import UserEntryTracker from "./components/UserEntryTracker";
 
 
 const geistSans = Geist({
@@ -30,9 +33,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Navbar /> {/* 👈 yahan se har page pe Navbar render hoga */}
-    <main className="pt-16">{children}</main>
-    <Footer />
+  <PageTracker />
+  <UserEntryTracker />
+        <Navbar />
+        <main className="pt-16">{children}</main>
+        <Footer />
       </body>
     </html>
   );
