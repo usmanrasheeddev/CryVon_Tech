@@ -15,14 +15,23 @@ export default function AdminLogin({ onLogin }) {
     try {
       const res = await fetch(`${backendUrl}/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({ email, password })
       });
-      const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Login failed');
-  try { if (data.token) localStorage.setItem('admin_jwt', data.token); } catch (_) {}
-  onLogin(data.email, data.token);
+      const text = await res.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (_) { /* not JSON */ }
+      if (!res.ok) {
+        const msg = (data && (data.error || data.message)) || text || `Login failed (status ${res.status})`;
+        throw new Error(msg);
+      }
+      if (!data || !data.email) {
+        // Unexpected empty or malformed JSON, treat as error but with graceful message
+        throw new Error('Login succeeded but response was empty or malformed. Please retry.');
+      }
+      try { if (data.token) localStorage.setItem('admin_jwt', data.token); } catch (_) {}
+      onLogin(data.email, data.token);
     } catch (err) {
       setError(err.message || 'Login failed');
     } finally {
