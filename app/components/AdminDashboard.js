@@ -102,6 +102,26 @@ export default function AdminDashboard() {
   // Helper to format timestamp for display
   const formatTimestamp = (ts) => {
     if (!ts) return '';
+    // If backend sent formatted string, parse and reformat to PK time
+    if (typeof ts === 'string' && /\d{2}-\d{2}-\d{4}[, ] ?\d{2}:\d{2}:\d{2}/.test(ts)) {
+      // Convert to ISO for Date parsing
+      const cleaned = ts.replace(',', '').replace(/-/g, '/');
+      const [datePart, timePart] = cleaned.split(' ');
+      const [day, month, year] = datePart.split('/');
+      const iso = `${year}-${month}-${day}T${timePart}`;
+      const date = new Date(iso);
+      if (isNaN(date.getTime())) return ts;
+      return date.toLocaleString('en-GB', {
+        timeZone: 'Asia/Karachi',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).replace(/\//g, '-');
+    }
     let date;
     if (typeof ts === 'string' && ts.includes('T')) {
       date = new Date(ts);
@@ -1231,6 +1251,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
                 <div className="data-card-content">
+                  {console.log('filteredUsers:', filteredUsers)}
                   {filteredUsers.length === 0 ? (
                     <div className="empty-state">
                       <i className="fas fa-users"></i>
@@ -1241,7 +1262,7 @@ export default function AdminDashboard() {
                       <div className="data-item" key={i}>
                         <div className="data-item-header">
                           <div className="data-item-title">{u.ip}</div>
-                          <div className="data-item-time">{u.timestamp}</div>
+                          <div className="data-item-time">{formatTimestamp(u.timestamp)}</div>
                         </div>
                         <div className="data-item-details">
                           <button 
