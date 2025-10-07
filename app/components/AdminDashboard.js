@@ -102,25 +102,9 @@ export default function AdminDashboard() {
   // Helper to format timestamp for display
   const formatTimestamp = (ts) => {
     if (!ts) return '';
-    // If backend sent formatted string, parse and reformat to PK time
+    // If backend already sent PK-formatted string (DD-MM-YYYY, HH:mm:ss or with space), show as-is
     if (typeof ts === 'string' && /\d{2}-\d{2}-\d{4}[, ] ?\d{2}:\d{2}:\d{2}/.test(ts)) {
-      // Convert to ISO for Date parsing
-      const cleaned = ts.replace(',', '').replace(/-/g, '/');
-      const [datePart, timePart] = cleaned.split(' ');
-      const [day, month, year] = datePart.split('/');
-      const iso = `${year}-${month}-${day}T${timePart}`;
-      const date = new Date(iso);
-      if (isNaN(date.getTime())) return ts;
-      return date.toLocaleString('en-GB', {
-        timeZone: 'Asia/Karachi',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      }).replace(/\//g, '-');
+      return ts.trim();
     }
     let date;
     if (typeof ts === 'string' && ts.includes('T')) {
