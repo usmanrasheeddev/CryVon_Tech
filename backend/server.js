@@ -19,6 +19,11 @@ function formatPKTime(date) {
     return `${pad(pkt.getDate())}-${pad(pkt.getMonth() + 1)}-${pkt.getFullYear()}, ${pad(pkt.getHours())}:${pad(pkt.getMinutes())}:${pad(pkt.getSeconds())}`;
   }
 }
+
+// Detect if a timestamp string is already in PK formatted form: DD-MM-YYYY, HH:mm:ss (comma or space)
+function isPKFormatted(ts) {
+  return typeof ts === 'string' && /\b\d{2}-\d{2}-\d{4}[, ] ?\d{2}:\d{2}:\d{2}\b/.test(ts);
+}
 // ...existing code...
 const express = require('express');
 const cors = require('cors');
@@ -72,7 +77,8 @@ app.get('/', (req, res) => {
 // Admin endpoints to get tracking data (from DB)
 app.get('/admin/user-entries', async (req, res) => {
   try {
-    const data = await UserEntry.find().sort({ timestamp: -1 });
+    // Sort by creation time (ObjectId) to ensure latest first
+    const data = await UserEntry.find().sort({ _id: -1 });
     // Filter to unique IPs only (latest entry per IP)
     const uniqueIpMap = {};
     for (const entry of data) {
@@ -81,8 +87,11 @@ app.get('/admin/user-entries', async (req, res) => {
       }
     }
     const uniqueEntries = Object.values(uniqueIpMap);
-    // Format timestamps to PK time for display
-    const formatted = uniqueEntries.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
+    // Ensure timestamps are PK formatted; avoid double-formatting if already formatted
+    const formatted = uniqueEntries.map(e => ({
+      ...e._doc,
+      timestamp: isPKFormatted(e.timestamp) ? e.timestamp : formatPKTime(e.timestamp)
+    }));
     res.json(formatted);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -90,9 +99,13 @@ app.get('/admin/user-entries', async (req, res) => {
 });
 app.get('/admin/page-visits', async (req, res) => {
   try {
-  const data = await PageVisit.find().sort({ timestamp: -1 });
+  // Sort by creation time
+  const data = await PageVisit.find().sort({ _id: -1 });
   // Format timestamps
-  const formatted = data.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
+  const formatted = data.map(e => ({
+    ...e._doc,
+    timestamp: isPKFormatted(e.timestamp) ? e.timestamp : formatPKTime(e.timestamp)
+  }));
   res.json(formatted);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -100,9 +113,13 @@ app.get('/admin/page-visits', async (req, res) => {
 });
 app.get('/admin/contact-submissions', async (req, res) => {
   try {
-  const data = await ContactSubmission.find().sort({ timestamp: -1 });
+  // Sort by creation time
+  const data = await ContactSubmission.find().sort({ _id: -1 });
   // Format timestamps
-  const formatted = data.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
+  const formatted = data.map(e => ({
+    ...e._doc,
+    timestamp: isPKFormatted(e.timestamp) ? e.timestamp : formatPKTime(e.timestamp)
+  }));
   res.json(formatted);
   } catch (err) {
     res.status(500).json({ error: err.message });
