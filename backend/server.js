@@ -1,3 +1,8 @@
+const dayjs = require('dayjs');
+const utc = require('dayjs/plugin/utc');
+const timezone = require('dayjs/plugin/timezone');
+dayjs.extend(utc);
+dayjs.extend(timezone);
 function formatPKTime(date) {
   return new Date(date).toLocaleString('en-GB', {
     timeZone: 'Asia/Karachi',
@@ -144,17 +149,8 @@ app.post('/track/user-entry', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const sessionId = req.body.sessionId || null;
     // Always use live PK time for timestamp
-    const now = new Date();
-    const timestamp = now.toLocaleString('en-GB', {
-      timeZone: 'Asia/Karachi',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    }).replace(/\//g, '-');
+    // Use dayjs for robust PK time
+    const timestamp = dayjs().tz('Asia/Karachi').format('DD-MM-YYYY, HH:mm:ss');
   // Prevent duplicate user entry for same sessionId and ip
   if (sessionId) {
     const exists = await UserEntry.findOne({ ip, sessionId });
