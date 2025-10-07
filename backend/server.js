@@ -30,15 +30,31 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const fs = require('fs');
 const path = require('path');
+const jwt = require('jsonwebtoken');
+const cookieParser = require('cookie-parser');
+const crypto = require('crypto');
 
 const app = express();
 app.use(cors({ origin: true, credentials: true }));
 const PORT = process.env.PORT || 4000;
+// Behind Railway/Proxies, trust the first proxy to get the real IP
+app.set('trust proxy', true);
 
 // Use MONGODB_URI from .env or Railway variables
 const MONGO_URI = process.env.MONGODB_URI;
 
 app.use(express.json());
+app.use(cookieParser());
+
+// Helper to get client IP consistently behind proxies
+function getClientIp(req) {
+  const fwd = (req.headers['x-forwarded-for'] || '').toString();
+  if (fwd) {
+    const parts = fwd.split(',').map(s => s.trim()).filter(Boolean);
+    if (parts.length) return parts[0];
+  }
+  return req.ip || req.connection?.remoteAddress || req.socket?.remoteAddress || '';
+}
 
 // MongoDB connection
 mongoose.connect(MONGO_URI, {})
@@ -65,9 +81,119 @@ const ContactSubmissionSchema = new mongoose.Schema({
   timestamp: String,
 });
 
+// Admin activity schema
+const AdminActivitySchema = new mongoose.Schema({
+  email: String,
+  action: String,
+  details: Object,
+  timestamp: String,
+});
+
 const UserEntry = mongoose.model('UserEntry', UserEntrySchema);
 const PageVisit = mongoose.model('PageVisit', PageVisitSchema);
 const ContactSubmission = mongoose.model('ContactSubmission', ContactSubmissionSchema);
+const AdminActivity = mongoose.model('AdminActivity', AdminActivitySchema);
+
+// ===== Auth helpers =====
+const ADMIN_WHITELIST = (process.env.ADMIN_WHITELIST || '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || '';
+const ADMIN_PASSWORD_SALT = process.env.ADMIN_PASSWORD_SALT || '';
+const JWT_SECRET = process.env.ADMIN_JWT_SECRET || 'change_me_secret';
+
+function verifyPassword(password) {
+  if (ADMIN_PASSWORD_HASH && ADMIN_PASSWORD_SALT) {
+    const hash = crypto.scryptSync(password, ADMIN_PASSWORD_SALT, 64).toString('hex');
+    return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(ADMIN_PASSWORD_HASH, 'hex'));
+  }
+  // Fallback to plain env password for dev
+  return ADMIN_PASSWORD && password === ADMIN_PASSWORD;
+}
+
+function signToken(payload) {
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: '12h' });
+}
+
+function authMiddleware(req, res, next) {
+  try {
+    const token = req.cookies.admintoken || (req.headers.authorization || '').replace('Bearer ', '') || (req.query && req.query.token) || '';
+    if (!token) return res.status(401).json({ error: 'Unauthorized' });
+    const decoded = jwt.verify(token, JWT_SECRET);
+    req.admin = decoded;
+    return next();
+  } catch (e) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+}
+
+async function logAdminActivity(email, action, details = {}) {
+  try {
+    const entry = new AdminActivity({ email, action, details, timestamp: formatPKTime(new Date()) });
+    await entry.save();
+    broadcastActivity(entry);
+  } catch (e) {
+    // swallow
+  }
+}
+
+// ===== Auth routes =====
+app.post('/auth/login', async (req, res) => {
+  const { email, password } = req.body || {};
+  const norm = (email || '').toLowerCase().trim();
+  if (!norm || !password) return res.status(400).json({ error: 'Email and password required' });
+  if (ADMIN_WHITELIST.length && !ADMIN_WHITELIST.includes(norm)) {
+    return res.status(403).json({ error: 'Access denied' });
+  }
+  if (!verifyPassword(password)) {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+  const token = signToken({ email: norm });
+  res.cookie('admintoken', token, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: true,
+    path: '/',
+    maxAge: 12 * 60 * 60 * 1000,
+  });
+  await logAdminActivity(norm, 'login', {});
+  return res.json({ ok: true, email: norm, token });
+});
+
+app.post('/auth/logout', authMiddleware, async (req, res) => {
+  const email = req.admin?.email;
+  res.clearCookie('admintoken', { path: '/' });
+  if (email) await logAdminActivity(email, 'logout', {});
+  return res.json({ ok: true });
+});
+
+app.get('/auth/me', authMiddleware, (req, res) => {
+  return res.json({ email: req.admin.email });
+});
+
+// ===== Activities feed =====
+app.get('/admin/activities', authMiddleware, async (req, res) => {
+  const items = await AdminActivity.find().sort({ _id: -1 }).limit(200);
+  return res.json(items);
+});
+
+// SSE stream for real-time updates
+const sseClients = new Set();
+function broadcastActivity(activity) {
+  const data = `data: ${JSON.stringify(activity)}\n\n`;
+  for (const res of sseClients) {
+    try { res.write(data); } catch (_) {}
+  }
+}
+
+app.get('/admin/activities/stream', authMiddleware, (req, res) => {
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.flushHeaders && res.flushHeaders();
+  res.write(`retry: 3000\n\n`);
+  sseClients.add(res);
+  req.on('close', () => sseClients.delete(res));
+});
 
 // Health check
 app.get('/', (req, res) => {
@@ -75,7 +201,7 @@ app.get('/', (req, res) => {
 });
 
 // Admin endpoints to get tracking data (from DB)
-app.get('/admin/user-entries', async (req, res) => {
+app.get('/admin/user-entries', authMiddleware, async (req, res) => {
   try {
     // Sort by creation time (ObjectId) to ensure latest first
     const data = await UserEntry.find().sort({ _id: -1 });
@@ -97,7 +223,7 @@ app.get('/admin/user-entries', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-app.get('/admin/page-visits', async (req, res) => {
+app.get('/admin/page-visits', authMiddleware, async (req, res) => {
   try {
   // Sort by creation time
   const data = await PageVisit.find().sort({ _id: -1 });
@@ -111,7 +237,7 @@ app.get('/admin/page-visits', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-app.get('/admin/contact-submissions', async (req, res) => {
+app.get('/admin/contact-submissions', authMiddleware, async (req, res) => {
   try {
   // Sort by creation time
   const data = await ContactSubmission.find().sort({ _id: -1 });
@@ -128,7 +254,7 @@ app.get('/admin/contact-submissions', async (req, res) => {
 
 // Track contact form submissions (save to DB)
 app.post('/track/contact', async (req, res) => {
-  const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+  const ip = getClientIp(req);
   const { name, email, message } = req.body;
   // Set time to Pakistan timezone
   const timestamp = formatPKTime(new Date());
@@ -139,7 +265,7 @@ app.post('/track/contact', async (req, res) => {
 
 // Track page/link visit — saving to DB (preferred)
 app.post('/track/visit', async (req, res) => {
-  const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+  const ip = getClientIp(req);
   const { page, duration, sessionId } = req.body;
   let correctDuration = Math.round(Number(duration));
   if (isNaN(correctDuration) || correctDuration < 0) correctDuration = 0;
@@ -167,7 +293,7 @@ app.listen(PORT, () => {
 // Track user entry (first visit/session)
 // Track user entry (first visit/session)
 app.post('/track/user-entry', async (req, res) => {
-  const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+  const ip = getClientIp(req);
   const sessionId = req.body.sessionId || null;
   // Always use live PK time for timestamp (native)
   const timestamp = formatPKTime(new Date());
@@ -191,11 +317,15 @@ app.post('/track/user-entry', async (req, res) => {
 });
 
 // Admin endpoint to reset all analytics data
-app.post('/admin/reset-data', async (req, res) => {
+app.post('/admin/reset-data', authMiddleware, async (req, res) => {
   try {
     await UserEntry.deleteMany({});
     await PageVisit.deleteMany({});
     await ContactSubmission.deleteMany({});
+    // log best-effort
+    if (typeof logAdminActivity === 'function') {
+      await logAdminActivity((req.admin && req.admin.email) || 'system', 'reset-data', {});
+    }
     res.json({ status: 'ok', message: 'All analytics data reset.' });
   } catch (err) {
     res.status(500).json({ error: err.message });
