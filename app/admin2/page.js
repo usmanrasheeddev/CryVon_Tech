@@ -6,7 +6,7 @@ const backendUrl = getBackendUrl();
 function authOptions() {
   let headers = {};
   try {
-    const t = localStorage.getItem('admin_jwt');
+    const t = localStorage.getItem('admin2_jwt') || localStorage.getItem('admin_jwt');
     if (t) headers = { ...headers, Authorization: `Bearer ${t}` };
   } catch (_) {}
   return { credentials: 'include', headers };
