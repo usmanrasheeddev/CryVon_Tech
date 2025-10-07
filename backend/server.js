@@ -1,19 +1,23 @@
-const dayjs = require('dayjs');
-const utc = require('dayjs/plugin/utc');
-const timezone = require('dayjs/plugin/timezone');
-dayjs.extend(utc);
-dayjs.extend(timezone);
 function formatPKTime(date) {
-  return new Date(date).toLocaleString('en-GB', {
-    timeZone: 'Asia/Karachi',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false
-  }).replace(/\//g, '-');
+  try {
+    return new Date(date).toLocaleString('en-GB', {
+      timeZone: 'Asia/Karachi',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    }).replace(/\//g, '-');
+  } catch (e) {
+    // Fallback to manual UTC+5 (PKT) offset if environment lacks Intl timezone data
+    const d = new Date(date);
+    const utcMs = d.getTime() + d.getTimezoneOffset() * 60000;
+    const pkt = new Date(utcMs + 5 * 60 * 60000); // UTC+5 hours
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${pad(pkt.getDate())}-${pad(pkt.getMonth() + 1)}-${pkt.getFullYear()}, ${pad(pkt.getHours())}:${pad(pkt.getMinutes())}:${pad(pkt.getSeconds())}`;
+  }
 }
 // ...existing code...
 const express = require('express');
@@ -68,18 +72,18 @@ app.get('/', (req, res) => {
 // Admin endpoints to get tracking data (from DB)
 app.get('/admin/user-entries', async (req, res) => {
   try {
-  const data = await UserEntry.find().sort({ timestamp: -1 });
-  // Filter to unique IPs only (latest entry per IP)
-  const uniqueIpMap = {};
-  for (const entry of data) {
-    if (!uniqueIpMap[entry.ip]) {
-      uniqueIpMap[entry.ip] = entry;
+    const data = await UserEntry.find().sort({ timestamp: -1 });
+    // Filter to unique IPs only (latest entry per IP)
+    const uniqueIpMap = {};
+    for (const entry of data) {
+      if (!uniqueIpMap[entry.ip]) {
+        uniqueIpMap[entry.ip] = entry;
+      }
     }
-  }
-  const uniqueEntries = Object.values(uniqueIpMap);
-  // Format timestamps
-  const formatted = uniqueEntries.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
-  res.json(formatted);
+    const uniqueEntries = Object.values(uniqueIpMap);
+    // Format timestamps to PK time for display
+    const formatted = uniqueEntries.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
+    res.json(formatted);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -148,9 +152,8 @@ app.listen(PORT, () => {
 app.post('/track/user-entry', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const sessionId = req.body.sessionId || null;
-    // Always use live PK time for timestamp
-    // Use dayjs for robust PK time
-    const timestamp = dayjs().tz('Asia/Karachi').format('DD-MM-YYYY, HH:mm:ss');
+  // Always use live PK time for timestamp (native)
+  const timestamp = formatPKTime(new Date());
   // Prevent duplicate user entry for same sessionId and ip
   if (sessionId) {
     const exists = await UserEntry.findOne({ ip, sessionId });
