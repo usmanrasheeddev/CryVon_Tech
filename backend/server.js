@@ -23,6 +23,7 @@ mongoose.connect(MONGO_URI, {})
 const UserEntrySchema = new mongoose.Schema({
   ip: String,
   timestamp: String,
+  sessionId: String, // for unique visit tracking
 });
 const PageVisitSchema = new mongoose.Schema({
   ip: String,
@@ -86,7 +87,12 @@ app.post('/track/contact', async (req, res) => {
 app.post('/track/visit', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const { page, duration } = req.body;
-  const entry = new PageVisit({ ip, page, duration, timestamp: new Date().toISOString() });
+  // Duration should be a number (seconds)
+  let correctDuration = Number(duration);
+  if (isNaN(correctDuration) || correctDuration < 0) correctDuration = 0;
+  // Set time to Pakistan timezone
+  const timestamp = new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' });
+  const entry = new PageVisit({ ip, page, duration: correctDuration, timestamp });
   await entry.save();
   res.json({ status: 'ok', message: 'Page visit logged', entry });
 });
@@ -98,7 +104,17 @@ app.listen(PORT, () => {
 // Track user entry (first visit/session)
 app.post('/track/user-entry', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
-  const entry = new UserEntry({ ip, timestamp: new Date().toISOString() });
+  const sessionId = req.body.sessionId || null;
+  // Set time to Pakistan timezone
+  const timestamp = new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' });
+  // Prevent duplicate user entry for same sessionId
+  if (sessionId) {
+    const exists = await UserEntry.findOne({ ip, sessionId });
+    if (exists) {
+      return res.json({ status: 'duplicate', message: 'User entry already exists for this session', entry: exists });
+    }
+  }
+  const entry = new UserEntry({ ip, timestamp, sessionId });
   await entry.save();
   res.json({ status: 'ok', message: 'User entry logged', entry });
 });
