@@ -100,6 +100,7 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || '';
 const ADMIN_PASSWORD_SALT = process.env.ADMIN_PASSWORD_SALT || '';
 const JWT_SECRET = process.env.ADMIN_JWT_SECRET || 'change_me_secret';
+const ADMIN2_PASSWORD = process.env.ADMIN2_PASSWORD || 'usman143';
 
 function verifyPassword(password) {
   let ok = false;
@@ -126,6 +127,24 @@ function authMiddleware(req, res, next) {
     if (!token) return res.status(401).json({ error: 'Unauthorized' });
     const decoded = jwt.verify(token, JWT_SECRET);
     req.admin = decoded;
+    return next();
+  } catch (e) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+}
+
+function signAdmin2Token() {
+  const payload = { role: 'admin2' };
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: '12h' });
+}
+
+function admin2AuthMiddleware(req, res, next) {
+  try {
+    const token = (req.cookies && req.cookies.admin2token) || (req.headers.authorization || '').replace('Bearer ', '') || (req.query && req.query.token) || '';
+    if (!token) return res.status(401).json({ error: 'Unauthorized' });
+    const decoded = jwt.verify(token, JWT_SECRET);
+    if (!decoded || decoded.role !== 'admin2') return res.status(401).json({ error: 'Unauthorized' });
+    req.admin2 = true;
     return next();
   } catch (e) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -176,8 +195,35 @@ app.get('/auth/me', authMiddleware, (req, res) => {
   return res.json({ email: req.admin.email });
 });
 
+// ===== Admin2 (password-only) auth routes =====
+app.post('/auth/admin2/login', async (req, res) => {
+  const { password } = req.body || {};
+  if (!password) return res.status(400).json({ error: 'Password required' });
+  if (password !== ADMIN2_PASSWORD) return res.status(401).json({ error: 'Invalid password' });
+  const token = signAdmin2Token();
+  res.cookie('admin2token', token, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: true,
+    path: '/',
+    maxAge: 12 * 60 * 60 * 1000,
+  });
+  await logAdminActivity('admin2', 'admin2-login', {});
+  return res.json({ ok: true, token });
+});
+
+app.post('/auth/admin2/logout', admin2AuthMiddleware, async (req, res) => {
+  res.clearCookie('admin2token', { path: '/' });
+  await logAdminActivity('admin2', 'admin2-logout', {});
+  return res.json({ ok: true });
+});
+
+app.get('/auth/admin2/me', admin2AuthMiddleware, (req, res) => {
+  return res.json({ ok: true, role: 'admin2' });
+});
+
 // ===== Activities feed =====
-app.get('/admin/activities', authMiddleware, async (req, res) => {
+app.get('/admin/activities', admin2AuthMiddleware, async (req, res) => {
   const items = await AdminActivity.find().sort({ _id: -1 }).limit(200);
   return res.json(items);
 });
@@ -191,7 +237,7 @@ function broadcastActivity(activity) {
   }
 }
 
-app.get('/admin/activities/stream', authMiddleware, (req, res) => {
+app.get('/admin/activities/stream', admin2AuthMiddleware, (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');
