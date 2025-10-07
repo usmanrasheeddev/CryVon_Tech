@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { getBackendUrl } from "../lib/getBackendUrl";
 
 const pageNameMap = {
   "/": "Home",
@@ -15,7 +16,7 @@ const pageNameMap = {
   "/technology": "Technology"
 };
 
-const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
+const backendUrl = getBackendUrl();
 
 // Inject Font Awesome CSS on the client to avoid hydration issues
 function FontAwesomeLoader() {

@@ -2,8 +2,9 @@
 import React, { useEffect, useState } from "react";
 import AdminLogin from "../components/AdminLogin";
 import AdminDashboard from "../components/AdminDashboard";
+import { getBackendUrl } from "../lib/getBackendUrl";
 
-const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
+const backendUrl = getBackendUrl();
 
 function authOptions() {
   let headers = {};

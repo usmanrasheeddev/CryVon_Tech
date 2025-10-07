@@ -23,7 +23,8 @@ export default function Contact() {
       });
 
     // Also send to backend tracking API
-  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
+  const { getBackendUrl } = await import("../lib/getBackendUrl");
+  const backendUrl = getBackendUrl();
   await fetch(`${backendUrl}/track/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
