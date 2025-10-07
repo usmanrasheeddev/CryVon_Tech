@@ -1,3 +1,15 @@
+function formatPKTime(date) {
+  return new Date(date).toLocaleString('en-GB', {
+    timeZone: 'Asia/Karachi',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  }).replace(/\//g, '-');
+}
 // ...existing code...
 const express = require('express');
 const cors = require('cors');
@@ -51,24 +63,30 @@ app.get('/', (req, res) => {
 // Admin endpoints to get tracking data (from DB)
 app.get('/admin/user-entries', async (req, res) => {
   try {
-    const data = await UserEntry.find().sort({ timestamp: -1 });
-    res.json(data);
+  const data = await UserEntry.find().sort({ timestamp: -1 });
+  // Format timestamps
+  const formatted = data.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
+  res.json(formatted);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 app.get('/admin/page-visits', async (req, res) => {
   try {
-    const data = await PageVisit.find().sort({ timestamp: -1 });
-    res.json(data);
+  const data = await PageVisit.find().sort({ timestamp: -1 });
+  // Format timestamps
+  const formatted = data.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
+  res.json(formatted);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 app.get('/admin/contact-submissions', async (req, res) => {
   try {
-    const data = await ContactSubmission.find().sort({ timestamp: -1 });
-    res.json(data);
+  const data = await ContactSubmission.find().sort({ timestamp: -1 });
+  // Format timestamps
+  const formatted = data.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
+  res.json(formatted);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -79,7 +97,7 @@ app.post('/track/contact', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const { name, email, message } = req.body;
   // Set time to Pakistan timezone
-  const timestamp = new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' });
+  const timestamp = formatPKTime(new Date());
   const entry = new ContactSubmission({ ip, name, email, message, timestamp });
   await entry.save();
   res.json({ status: 'ok', message: 'Contact submission logged', entry });
@@ -93,7 +111,7 @@ app.post('/track/visit', async (req, res) => {
   let correctDuration = Math.round(Number(duration));
   if (isNaN(correctDuration) || correctDuration < 0) correctDuration = 0;
   // Set time to Pakistan timezone
-  const timestamp = new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' });
+  const timestamp = formatPKTime(new Date());
   const entry = new PageVisit({ ip, page, duration: correctDuration, timestamp });
   await entry.save();
   res.json({ status: 'ok', message: 'Page visit logged', entry });
@@ -108,7 +126,17 @@ app.post('/track/user-entry', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const sessionId = req.body.sessionId || null;
   // Set time to Pakistan timezone
-  const timestamp = new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' });
+  const timestamp = formatPKTime(new Date());
+app.post('/admin/reset-data', async (req, res) => {
+  try {
+    await UserEntry.deleteMany({});
+    await PageVisit.deleteMany({});
+    await ContactSubmission.deleteMany({});
+    res.json({ status: 'ok', message: 'All analytics data reset.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
   // Prevent duplicate user entry for same sessionId and ip
   if (sessionId) {
     const exists = await UserEntry.findOne({ ip, sessionId });

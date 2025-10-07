@@ -1,3 +1,21 @@
+// Helper to format timestamp for display
+function formatTimestamp(ts) {
+  if (!ts) return '';
+  // Expecting DD-MM-YYYY HH:mm:ss from backend
+  return ts.replace(',', '');
+}
+  // Data reset function
+  const resetAllData = () => {
+    if (window.confirm('Are you sure you want to reset all analytics data?')) {
+      fetch(`${backendUrl}/admin/reset-data`, { method: 'POST' })
+        .then(res => res.json())
+        .then(() => {
+          fetchUserEntries();
+          fetchPageVisits();
+          fetchContactSubmissions();
+        });
+    }
+  };
 import React, { useEffect, useState, useRef } from 'react';
 
 const pageNameMap = {
@@ -1015,6 +1033,11 @@ export default function AdminDashboard() {
           {/* Content */}
           <div className="content">
             {/* Dashboard View */}
+            <div style={{ marginBottom: '24px', textAlign: 'right' }}>
+              <button className="btn-refresh" style={{ background: '#ef4444', color: 'white' }} onClick={resetAllData}>
+                <i className="fas fa-trash"></i> Reset All Data
+              </button>
+            </div>
             {activeView === 'dashboard' && (
               <>
                 <div className="dashboard-cards">
@@ -1074,7 +1097,7 @@ export default function AdminDashboard() {
                           <div className="data-item" key={idx}>
                             <div className="data-item-header">
                               <div className="data-item-title">{entry.ip}</div>
-                              <div className="data-item-time">{entry.timestamp}</div>
+                              <div className="data-item-time">{formatTimestamp(entry.timestamp)}</div>
                             </div>
                             <div className="data-item-details">User activity recorded</div>
                           </div>
@@ -1103,7 +1126,7 @@ export default function AdminDashboard() {
                             <div className="data-item" key={idx}>
                               <div className="data-item-header">
                                 <div className="data-item-title">{pageName}</div>
-                                <div className="data-item-time">{entry.timestamp}</div>
+                                <div className="data-item-time">{formatTimestamp(entry.timestamp)}</div>
                               </div>
                               <div className="data-item-details">
                                 <strong>IP:</strong> {entry.ip} • <strong>Duration:</strong> {entry.duration}s
@@ -1133,7 +1156,7 @@ export default function AdminDashboard() {
                           <div className="data-item" key={idx}>
                             <div className="data-item-header">
                               <div className="data-item-title">{entry.name}</div>
-                              <div className="data-item-time">{entry.timestamp}</div>
+                              <div className="data-item-time">{formatTimestamp(entry.timestamp)}</div>
                             </div>
                             <div className="data-item-details">
                               <strong>Email:</strong> {entry.email}<br/>
