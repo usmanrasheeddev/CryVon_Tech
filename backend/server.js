@@ -106,12 +106,21 @@ app.post('/track/contact', async (req, res) => {
 // Track page/link visit — saving to DB (preferred)
 app.post('/track/visit', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
-  const { page, duration } = req.body;
-  // Duration should be a number (seconds)
+  const { page, duration, sessionId } = req.body;
   let correctDuration = Math.round(Number(duration));
   if (isNaN(correctDuration) || correctDuration < 0) correctDuration = 0;
-  // Set time to Pakistan timezone
-  const timestamp = formatPKTime(new Date());
+  const now = new Date();
+  const timestamp = formatPKTime(now);
+  // Check for recent visit from same IP and page (within 1 minute)
+  const oneMinuteAgo = new Date(now.getTime() - 60 * 1000);
+  const recentVisit = await PageVisit.findOne({
+    ip,
+    page,
+    timestamp: { $gte: formatPKTime(oneMinuteAgo) }
+  });
+  if (recentVisit) {
+    return res.json({ status: 'duplicate', message: 'Recent visit already logged', entry: recentVisit });
+  }
   const entry = new PageVisit({ ip, page, duration: correctDuration, timestamp });
   await entry.save();
   res.json({ status: 'ok', message: 'Page visit logged', entry });
