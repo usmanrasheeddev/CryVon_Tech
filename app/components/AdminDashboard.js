@@ -31,6 +31,7 @@ export default function AdminDashboard() {
   const [darkMode, setDarkMode] = useState(false);
   const [messageQuery, setMessageQuery] = useState('');
   const [userQuery, setUserQuery] = useState('');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const messagesRef = useRef(null);
 
   // Helper functions
@@ -142,13 +143,37 @@ export default function AdminDashboard() {
         },
         options: {
           responsive: true,
+          maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'top' },
+            legend: { 
+              position: 'top',
+              labels: {
+                boxWidth: 12,
+                font: {
+                  size: window.innerWidth < 768 ? 10 : 12
+                }
+              }
+            },
             tooltip: { mode: 'index', intersect: false }
           },
           scales: {
-            y: { beginAtZero: true, grid: { drawBorder: false } },
-            x: { grid: { display: false } }
+            y: { 
+              beginAtZero: true, 
+              grid: { drawBorder: false },
+              ticks: {
+                font: {
+                  size: window.innerWidth < 768 ? 10 : 12
+                }
+              }
+            },
+            x: { 
+              grid: { display: false },
+              ticks: {
+                font: {
+                  size: window.innerWidth < 768 ? 10 : 12
+                }
+              }
+            }
           }
         }
       });
@@ -205,6 +230,17 @@ export default function AdminDashboard() {
     }, 80);
   };
 
+  // Close sidebar when clicking on menu item on mobile
+  const handleMenuClick = (viewId) => {
+    setActiveView(viewId);
+    if (window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
+    if (viewId === 'messages') {
+      setTimeout(() => messagesRef.current?.scrollIntoView({ behavior: 'smooth' }), 80);
+    }
+  };
+
   return (
     <>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -238,6 +274,7 @@ export default function AdminDashboard() {
           transition: all 0.3s ease;
           z-index: 1000;
           border-right: 1px solid #334155;
+          transform: translateX(0);
         }
         
         .sidebar-header {
@@ -287,13 +324,31 @@ export default function AdminDashboard() {
           text-align: center;
         }
         
+        /* Mobile Sidebar Overlay */
+        .sidebar-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.5);
+          z-index: 999;
+          display: none;
+        }
+        
+        .sidebar-overlay.active {
+          display: block;
+        }
+        
         /* Main Content */
         .main-content {
           flex: 1;
           margin-left: 260px;
           transition: all 0.3s ease;
+          width: calc(100% - 260px);
         }
         
+        /* Header */
         .header {
           height: 70px;
           background: white;
@@ -301,7 +356,7 @@ export default function AdminDashboard() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 0 32px;
+          padding: 0 24px;
           position: sticky;
           top: 0;
           z-index: 100;
@@ -310,6 +365,38 @@ export default function AdminDashboard() {
         .dark-mode .header {
           background: #1e293b;
           border-bottom-color: #334155;
+        }
+        
+        .header-left {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+        
+        .menu-toggle {
+          display: none;
+          background: none;
+          border: none;
+          font-size: 1.2rem;
+          color: #64748b;
+          cursor: pointer;
+          padding: 8px;
+          border-radius: 8px;
+          transition: all 0.2s ease;
+        }
+        
+        .menu-toggle:hover {
+          background: #f1f5f9;
+          color: #374151;
+        }
+        
+        .dark-mode .menu-toggle {
+          color: #94a3b8;
+        }
+        
+        .dark-mode .menu-toggle:hover {
+          background: #334155;
+          color: #e2e8f0;
         }
         
         .header-left h1 {
@@ -374,21 +461,21 @@ export default function AdminDashboard() {
         
         /* Content Area */
         .content {
-          padding: 32px;
+          padding: 24px;
         }
         
         /* Dashboard Cards */
         .dashboard-cards {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-          gap: 24px;
+          gap: 20px;
           margin-bottom: 32px;
         }
         
         .card {
           background: white;
           border-radius: 16px;
-          padding: 24px;
+          padding: 20px;
           transition: all 0.3s ease;
           border: 1px solid #e2e8f0;
           cursor: pointer;
@@ -412,13 +499,13 @@ export default function AdminDashboard() {
         }
         
         .card-icon {
-          width: 56px;
-          height: 56px;
+          width: 50px;
+          height: 50px;
           border-radius: 12px;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 1.5rem;
+          font-size: 1.3rem;
           color: white;
         }
         
@@ -435,7 +522,7 @@ export default function AdminDashboard() {
         }
         
         .card-content h3 {
-          font-size: 2rem;
+          font-size: 1.8rem;
           font-weight: 700;
           margin-bottom: 4px;
           color: #1e293b;
@@ -458,7 +545,7 @@ export default function AdminDashboard() {
         .data-sections {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-          gap: 24px;
+          gap: 20px;
           margin-bottom: 32px;
         }
         
@@ -475,11 +562,13 @@ export default function AdminDashboard() {
         }
         
         .data-card-header {
-          padding: 20px 24px;
+          padding: 20px;
           border-bottom: 1px solid #e2e8f0;
           display: flex;
           align-items: center;
           justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
         }
         
         .dark-mode .data-card-header {
@@ -506,7 +595,7 @@ export default function AdminDashboard() {
         }
         
         .data-item {
-          padding: 16px 24px;
+          padding: 16px 20px;
           border-bottom: 1px solid #f1f5f9;
           transition: all 0.2s ease;
         }
@@ -533,12 +622,14 @@ export default function AdminDashboard() {
           align-items: flex-start;
           margin-bottom: 8px;
           gap: 12px;
+          flex-wrap: wrap;
         }
         
         .data-item-title {
           font-weight: 600;
           color: #1e293b;
           flex: 1;
+          word-break: break-all;
         }
         
         .dark-mode .data-item-title {
@@ -546,7 +637,7 @@ export default function AdminDashboard() {
         }
         
         .data-item-time {
-          font-size: 0.8rem;
+          font-size: 0.75rem;
           color: #64748b;
           white-space: nowrap;
         }
@@ -556,9 +647,10 @@ export default function AdminDashboard() {
         }
         
         .data-item-details {
-          font-size: 0.85rem;
+          font-size: 0.8rem;
           color: #64748b;
           line-height: 1.5;
+          word-break: break-word;
         }
         
         .dark-mode .data-item-details {
@@ -569,8 +661,9 @@ export default function AdminDashboard() {
         .chart-container {
           background: white;
           border-radius: 16px;
-          padding: 24px;
+          padding: 20px;
           border: 1px solid #e2e8f0;
+          height: 400px;
         }
         
         .dark-mode .chart-container {
@@ -583,6 +676,8 @@ export default function AdminDashboard() {
           align-items: center;
           justify-content: space-between;
           margin-bottom: 20px;
+          flex-wrap: wrap;
+          gap: 12px;
         }
         
         .chart-header h3 {
@@ -595,6 +690,12 @@ export default function AdminDashboard() {
           color: #f1f5f9;
         }
         
+        .chart-wrapper {
+          position: relative;
+          height: 300px;
+          width: 100%;
+        }
+        
         /* Buttons and Inputs */
         .btn-refresh {
           padding: 8px 12px;
@@ -604,6 +705,7 @@ export default function AdminDashboard() {
           cursor: pointer;
           transition: all 0.2s ease;
           color: #64748b;
+          font-size: 0.8rem;
         }
         
         .btn-refresh:hover {
@@ -628,7 +730,8 @@ export default function AdminDashboard() {
           border-radius: 8px;
           background: white;
           color: #1e293b;
-          font-size: 0.9rem;
+          font-size: 0.85rem;
+          min-width: 120px;
         }
         
         .dark-mode input, .dark-mode select {
@@ -637,10 +740,18 @@ export default function AdminDashboard() {
           color: #e2e8f0;
         }
         
+        /* Search Container */
+        .search-container {
+          display: flex;
+          gap: 8px;
+          align-items: center;
+          flex-wrap: wrap;
+        }
+        
         /* Empty State */
         .empty-state {
           text-align: center;
-          padding: 48px 24px;
+          padding: 48px 20px;
           color: #64748b;
         }
         
@@ -649,7 +760,7 @@ export default function AdminDashboard() {
         }
         
         .empty-state i {
-          font-size: 3rem;
+          font-size: 2.5rem;
           margin-bottom: 16px;
           opacity: 0.5;
         }
@@ -678,52 +789,173 @@ export default function AdminDashboard() {
         .delay-3 { animation-delay: 0.3s; }
         .delay-4 { animation-delay: 0.4s; }
         
-        /* Responsive */
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+          .data-sections {
+            grid-template-columns: 1fr;
+          }
+        }
+        
         @media (max-width: 1024px) {
           .sidebar {
-            width: 80px;
+            transform: translateX(-100%);
           }
           
-          .sidebar-header h2, .menu-item span {
-            display: none;
+          .sidebar.mobile-open {
+            transform: translateX(0);
           }
           
           .main-content {
-            margin-left: 80px;
+            margin-left: 0;
+            width: 100%;
           }
           
-          .menu-item {
-            justify-content: center;
-            padding: 16px;
+          .menu-toggle {
+            display: block;
           }
           
-          .menu-item i {
-            margin-right: 0;
+          .sidebar-overlay.active {
+            display: block;
           }
         }
         
         @media (max-width: 768px) {
-          .dashboard-cards, .data-sections {
-            grid-template-columns: 1fr;
-          }
-          
           .content {
-            padding: 20px;
+            padding: 16px;
           }
           
           .header {
-            padding: 0 20px;
+            padding: 0 16px;
+            height: 60px;
+          }
+          
+          .dashboard-cards {
+            grid-template-columns: 1fr;
+            gap: 16px;
+          }
+          
+          .card {
+            padding: 16px;
+          }
+          
+          .card-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.1rem;
+          }
+          
+          .card-content h3 {
+            font-size: 1.5rem;
+          }
+          
+          .data-card-header {
+            padding: 16px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+          }
+          
+          .search-container {
+            width: 100%;
+          }
+          
+          .search-container input {
+            flex: 1;
+            min-width: auto;
           }
           
           .user-info {
             display: none;
           }
+          
+          .user-profile {
+            padding: 6px 12px;
+          }
+          
+          .chart-container {
+            padding: 16px;
+            height: 350px;
+          }
+          
+          .chart-wrapper {
+            height: 250px;
+          }
+          
+          .data-item {
+            padding: 12px 16px;
+          }
+          
+          .header-left h1 {
+            font-size: 1.3rem;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          .content {
+            padding: 12px;
+          }
+          
+          .header {
+            padding: 0 12px;
+          }
+          
+          .card {
+            padding: 12px;
+          }
+          
+          .data-card-header {
+            padding: 12px;
+          }
+          
+          .data-item {
+            padding: 10px 12px;
+          }
+          
+          .chart-container {
+            padding: 12px;
+            height: 300px;
+          }
+          
+          .chart-wrapper {
+            height: 200px;
+          }
+          
+          input, select {
+            font-size: 0.8rem;
+            padding: 6px 10px;
+          }
+          
+          .btn-refresh {
+            padding: 6px 10px;
+          }
+        }
+        
+        @media (max-width: 360px) {
+          .dashboard-cards {
+            grid-template-columns: 1fr;
+          }
+          
+          .card-content h3 {
+            font-size: 1.3rem;
+          }
+          
+          .card-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+          }
         }
       `}</style>
 
       <div className={`admin-container ${darkMode ? 'dark-mode' : ''}`}>
+        {/* Mobile Overlay */}
+        <div 
+          className={`sidebar-overlay ${sidebarOpen ? 'active' : ''}`}
+          onClick={() => setSidebarOpen(false)}
+        />
+        
         {/* Sidebar */}
-        <div className="sidebar">
+        <div className={`sidebar ${sidebarOpen ? 'mobile-open' : ''}`}>
           <div className="sidebar-header">
             <i className="fas fa-chart-line fa-lg"></i>
             <h2>Analytics</h2>
@@ -740,12 +972,7 @@ export default function AdminDashboard() {
               <div
                 key={item.id}
                 className={`menu-item ${activeView === item.id ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveView(item.id);
-                  if (item.id === 'messages') {
-                    setTimeout(() => messagesRef.current?.scrollIntoView({ behavior: 'smooth' }), 80);
-                  }
-                }}
+                onClick={() => handleMenuClick(item.id)}
               >
                 <i className={item.icon}></i>
                 <span>{item.label}</span>
@@ -759,6 +986,12 @@ export default function AdminDashboard() {
           {/* Header */}
           <div className="header">
             <div className="header-left">
+              <button 
+                className="menu-toggle"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+              >
+                <i className="fas fa-bars"></i>
+              </button>
               <h1>
                 {activeView === 'dashboard' && 'Dashboard Overview'}
                 {activeView === 'users' && 'User Management'}
@@ -922,17 +1155,20 @@ export default function AdminDashboard() {
                       <option value="90d">Last 90 Days</option>
                     </select>
                   </div>
-                  <canvas ref={chartRef} height="100"></canvas>
+                  <div className="chart-wrapper">
+                    <canvas ref={chartRef}></canvas>
+                  </div>
                 </div>
               </>
             )}
 
+            {/* Other views remain the same but with responsive improvements */}
             {/* Users View */}
             {activeView === 'users' && (
               <div className="data-card">
                 <div className="data-card-header">
                   <h3><i className="fas fa-users"></i> User Management</h3>
-                  <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                  <div className="search-container">
                     <input 
                       placeholder="Search by IP..." 
                       value={userQuery} 
@@ -960,7 +1196,7 @@ export default function AdminDashboard() {
                           <button 
                             className="btn-refresh"
                             onClick={() => navigator.clipboard?.writeText(u.ip)}
-                            style={{ fontSize: '0.8rem', padding: '4px 8px' }}
+                            style={{ fontSize: '0.75rem', padding: '4px 8px' }}
                           >
                             Copy IP
                           </button>
@@ -983,7 +1219,9 @@ export default function AdminDashboard() {
                     <option value="90d">Last 90 Days</option>
                   </select>
                 </div>
-                <canvas ref={chartRef} height="100"></canvas>
+                <div className="chart-wrapper">
+                  <canvas ref={chartRef}></canvas>
+                </div>
               </div>
             )}
 
@@ -992,7 +1230,7 @@ export default function AdminDashboard() {
               <div className="data-card">
                 <div className="data-card-header">
                   <h3><i className="fas fa-envelope"></i> Messages</h3>
-                  <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                  <div className="search-container">
                     <input 
                       placeholder="Search messages..." 
                       value={messageQuery} 
@@ -1036,11 +1274,11 @@ export default function AdminDashboard() {
                   <h3><i className="fas fa-cog"></i> Settings</h3>
                 </div>
                 <div className="data-card-content">
-                  <div style={{ padding: '20px 24px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ padding: '20px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
                       <div>
                         <h4 style={{ marginBottom: '4px', color: '#1e293b' }} className="dark-mode-text">Dark Mode</h4>
-                        <p style={{ color: '#64748b', fontSize: '0.9rem' }} className="dark-mode-text">
+                        <p style={{ color: '#64748b', fontSize: '0.85rem' }} className="dark-mode-text">
                           Toggle dark mode appearance
                         </p>
                       </div>
