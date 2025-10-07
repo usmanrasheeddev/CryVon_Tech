@@ -64,8 +64,16 @@ app.get('/', (req, res) => {
 app.get('/admin/user-entries', async (req, res) => {
   try {
   const data = await UserEntry.find().sort({ timestamp: -1 });
+  // Filter to unique IPs only (latest entry per IP)
+  const uniqueIpMap = {};
+  for (const entry of data) {
+    if (!uniqueIpMap[entry.ip]) {
+      uniqueIpMap[entry.ip] = entry;
+    }
+  }
+  const uniqueEntries = Object.values(uniqueIpMap);
   // Format timestamps
-  const formatted = data.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
+  const formatted = uniqueEntries.map(e => ({ ...e._doc, timestamp: formatPKTime(e.timestamp) }));
   res.json(formatted);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -135,8 +143,18 @@ app.listen(PORT, () => {
 app.post('/track/user-entry', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const sessionId = req.body.sessionId || null;
-  // Set time to Pakistan timezone
-  const timestamp = formatPKTime(new Date());
+    // Always use live PK time for timestamp
+    const now = new Date();
+    const timestamp = now.toLocaleString('en-GB', {
+      timeZone: 'Asia/Karachi',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    }).replace(/\//g, '-');
   // Prevent duplicate user entry for same sessionId and ip
   if (sessionId) {
     const exists = await UserEntry.findOne({ ip, sessionId });
