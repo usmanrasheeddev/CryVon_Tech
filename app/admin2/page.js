@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from 'react';
-
-const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
+import { getBackendUrl } from "../lib/getBackendUrl";
+const backendUrl = getBackendUrl();
 
 function authOptions() {
   let headers = {};
@@ -75,7 +75,7 @@ export default function AdminActivitiesPage() {
         <h1 style={{ fontSize: 22, fontWeight: 700 }}>Admin Activities</h1>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <span style={{ fontSize: 14, opacity: 0.9 }}>{email}</span>
-          <form method="post" onSubmit={(e) => { e.preventDefault(); fetch(`${backendUrl}/auth/logout`, { method: 'POST', credentials: 'include' }).then(() => { localStorage.removeItem('admin_jwt'); window.location.reload(); }); }}>
+          <form method="post" onSubmit={(e) => { e.preventDefault(); fetch(`${backendUrl}/auth/logout`, { method: 'POST', ...authOptions() }).then(() => { localStorage.removeItem('admin_jwt'); window.location.reload(); }); }}>
             <button style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', borderRadius: 8, border: '1px solid #7f1d1d' }}>Logout</button>
           </form>
         </div>
