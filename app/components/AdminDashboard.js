@@ -98,9 +98,18 @@ export default function AdminDashboard({ email }) {
   }
 
   // Data fetching
+  function authOptions() {
+    let headers = {};
+    try {
+      const t = localStorage.getItem('admin_jwt');
+      if (t) headers = { ...headers, Authorization: `Bearer ${t}` };
+    } catch (_) {}
+    return { credentials: 'include', headers };
+  }
+
   const fetchUserEntries = () => {
     setRefreshingUser(true);
-    fetch(`${backendUrl}/admin/user-entries`, { credentials: 'include' })
+    fetch(`${backendUrl}/admin/user-entries`, authOptions())
       .then(res => res.json())
       .then(data => setUserEntries(data))
       .catch(() => setUserEntries([]))
@@ -109,7 +118,7 @@ export default function AdminDashboard({ email }) {
 
   const fetchPageVisits = () => {
     setRefreshingVisit(true);
-    fetch(`${backendUrl}/admin/page-visits`, { credentials: 'include' })
+    fetch(`${backendUrl}/admin/page-visits`, authOptions())
       .then(res => res.json())
       .then(data => setPageVisits(data))
       .catch(() => setPageVisits([]))
@@ -118,7 +127,7 @@ export default function AdminDashboard({ email }) {
 
   const fetchContactSubmissions = () => {
     setRefreshingContact(true);
-    fetch(`${backendUrl}/admin/contact-submissions`, { credentials: 'include' })
+    fetch(`${backendUrl}/admin/contact-submissions`, authOptions())
       .then(res => res.json())
       .then(data => setContactSubmissions(data))
       .catch(() => setContactSubmissions([]))
@@ -128,7 +137,7 @@ export default function AdminDashboard({ email }) {
   // Data reset function
   const resetAllData = () => {
     if (window.confirm('Are you sure you want to reset all analytics data?')) {
-      fetch(`${backendUrl}/admin/reset-data`, { method: 'POST', credentials: 'include' })
+      fetch(`${backendUrl}/admin/reset-data`, { method: 'POST', ...authOptions() })
         .then(res => res.json())
         .then(() => {
           fetchUserEntries();
@@ -1107,7 +1116,7 @@ export default function AdminDashboard({ email }) {
               </div>
               <form method="post" onSubmit={(e) => {
                 e.preventDefault();
-                fetch(`${backendUrl}/auth/logout`, { method: 'POST', credentials: 'include' })
+                fetch(`${backendUrl}/auth/logout`, { method: 'POST', ...authOptions() })
                   .then(() => window.location.reload());
               }}>
                 <button className="btn-refresh" type="submit" title="Logout">
