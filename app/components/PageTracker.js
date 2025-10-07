@@ -4,10 +4,13 @@ import { useEffect } from "react";
 export default function PageTracker() {
   useEffect(() => {
     if (typeof window !== "undefined") {
-      let start = Date.now();
+      const start = Date.now();
+      let sent = false;
       const sendVisit = async () => {
+        if (sent) return;
+        sent = true;
         const page = window.location.pathname;
-        if (page === '/admin') return; // Do not track admin page visits
+        if (page === '/admin') return;
         const duration = Math.round((Date.now() - start) / 1000);
         await fetch("https://beautiful-hope-production-5cfa.up.railway.app/track/visit", {
           method: "POST",
@@ -16,7 +19,13 @@ export default function PageTracker() {
         });
       };
       window.addEventListener('beforeunload', sendVisit);
-      return () => window.removeEventListener('beforeunload', sendVisit);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') sendVisit();
+      });
+      return () => {
+        window.removeEventListener('beforeunload', sendVisit);
+        document.removeEventListener('visibilitychange', sendVisit);
+      };
     }
   }, []);
   return null;
