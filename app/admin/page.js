@@ -5,6 +5,15 @@ import AdminDashboard from "../components/AdminDashboard";
 
 const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
 
+function authOptions() {
+  let headers = {};
+  try {
+    const t = localStorage.getItem('admin_jwt');
+    if (t) headers = { ...headers, Authorization: `Bearer ${t}` };
+  } catch (_) {}
+  return { credentials: 'include', headers };
+}
+
 export default function AdminPage() {
   const [loggedIn, setLoggedIn] = useState(false);
   const [email, setEmail] = useState("");
@@ -12,7 +21,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     let mounted = true;
-    fetch(`${backendUrl}/auth/me`, { credentials: 'include' })
+    fetch(`${backendUrl}/auth/me`, authOptions())
       .then(async (res) => {
         if (!mounted) return;
         if (res.ok) {

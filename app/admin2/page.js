@@ -3,6 +3,15 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
 
+function authOptions() {
+  let headers = {};
+  try {
+    const t = localStorage.getItem('admin_jwt');
+    if (t) headers = { ...headers, Authorization: `Bearer ${t}` };
+  } catch (_) {}
+  return { credentials: 'include', headers };
+}
+
 export default function AdminActivitiesPage() {
   const [items, setItems] = useState([]);
   const [email, setEmail] = useState('');
@@ -13,7 +22,7 @@ export default function AdminActivitiesPage() {
   // Auth check
   useEffect(() => {
     let mounted = true;
-    fetch(`${backendUrl}/auth/me`, { credentials: 'include' })
+    fetch(`${backendUrl}/auth/me`, authOptions())
       .then(async (res) => {
         if (!mounted) return;
         if (!res.ok) {
@@ -30,7 +39,7 @@ export default function AdminActivitiesPage() {
   // Initial load
   useEffect(() => {
     if (checking || error) return;
-    fetch(`${backendUrl}/admin/activities`, { credentials: 'include' })
+    fetch(`${backendUrl}/admin/activities`, authOptions())
       .then(res => res.json())
       .then(data => setItems(data))
       .catch(() => setItems([]));
@@ -40,7 +49,7 @@ export default function AdminActivitiesPage() {
   useEffect(() => {
     if (checking || error) return;
     // Try cookie-based auth first; if the proxy strips cookies for EventSource, fall back to token query if available in localStorage
-    const token = localStorage.getItem('admin_jwt') || undefined;
+  const token = localStorage.getItem('admin_jwt') || undefined;
     const url = token ? `${backendUrl}/admin/activities/stream?token=${encodeURIComponent(token)}` : `${backendUrl}/admin/activities/stream`;
     const es = new EventSource(url, { withCredentials: true });
     es.onmessage = (ev) => {
