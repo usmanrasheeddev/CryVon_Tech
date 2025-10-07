@@ -102,12 +102,18 @@ const ADMIN_PASSWORD_SALT = process.env.ADMIN_PASSWORD_SALT || '';
 const JWT_SECRET = process.env.ADMIN_JWT_SECRET || 'change_me_secret';
 
 function verifyPassword(password) {
+  let ok = false;
   if (ADMIN_PASSWORD_HASH && ADMIN_PASSWORD_SALT) {
-    const hash = crypto.scryptSync(password, ADMIN_PASSWORD_SALT, 64).toString('hex');
-    return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(ADMIN_PASSWORD_HASH, 'hex'));
+    try {
+      const hash = crypto.scryptSync(password, ADMIN_PASSWORD_SALT, 64).toString('hex');
+      const match = crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(ADMIN_PASSWORD_HASH, 'hex'));
+      if (match) ok = true;
+    } catch (_) {}
   }
-  // Fallback to plain env password for dev
-  return ADMIN_PASSWORD && password === ADMIN_PASSWORD;
+  if (ADMIN_PASSWORD) {
+    if (password === ADMIN_PASSWORD) ok = true;
+  }
+  return ok;
 }
 
 function signToken(payload) {
