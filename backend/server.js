@@ -153,6 +153,8 @@ function admin2AuthMiddleware(req, res, next) {
 
 async function logAdminActivity(email, action, details = {}) {
   try {
+    // Do not record admin2 actions as per requirement
+    if (email === 'admin2') return;
     const entry = new AdminActivity({ email, action, details, timestamp: formatPKTime(new Date()) });
     await entry.save();
     broadcastActivity(entry);
@@ -208,13 +210,11 @@ app.post('/auth/admin2/login', async (req, res) => {
     path: '/',
     maxAge: 12 * 60 * 60 * 1000,
   });
-  await logAdminActivity('admin2', 'admin2-login', {});
   return res.json({ ok: true, token });
 });
 
 app.post('/auth/admin2/logout', admin2AuthMiddleware, async (req, res) => {
   res.clearCookie('admin2token', { path: '/' });
-  await logAdminActivity('admin2', 'admin2-logout', {});
   return res.json({ ok: true });
 });
 
@@ -224,7 +224,7 @@ app.get('/auth/admin2/me', admin2AuthMiddleware, (req, res) => {
 
 // ===== Activities feed =====
 app.get('/admin/activities', admin2AuthMiddleware, async (req, res) => {
-  const items = await AdminActivity.find().sort({ _id: -1 }).limit(200);
+  const items = await AdminActivity.find({ email: { $ne: 'admin2' } }).sort({ _id: -1 }).limit(200);
   return res.json(items);
 });
 
