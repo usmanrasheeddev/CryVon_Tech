@@ -102,8 +102,18 @@ export default function AdminDashboard() {
   // Helper to format timestamp for display
   const formatTimestamp = (ts) => {
     if (!ts) return '';
-    // Expecting DD-MM-YYYY HH:mm:ss from backend
-    return ts.replace(',', '');
+    // Always show time in Pakistan timezone
+    const date = new Date(ts);
+    return date.toLocaleString('en-GB', {
+      timeZone: 'Asia/Karachi',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    }).replace(/\//g, '-');
   };
 
   useEffect(() => {
