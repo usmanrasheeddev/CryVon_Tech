@@ -319,9 +319,11 @@ export default function AdminDashboard({ email }) {
 
   return (
     <>
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  {/* Inject Font Awesome CSS in head on client to avoid hydration issues */}
+  <FontAwesomeLoader />
       <style>{`
         * {
+
           margin: 0;
           padding: 0;
           box-sizing: border-box;
