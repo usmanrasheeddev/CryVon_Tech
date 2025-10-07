@@ -22,8 +22,9 @@ export default function Contact() {
         body: JSON.stringify(form),
       });
 
-      // Also send to backend tracking API
-  await fetch("https://beautiful-hope-production-5cfa.up.railway.app/track/contact", {
+    // Also send to backend tracking API
+  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
+  await fetch(`${backendUrl}/track/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

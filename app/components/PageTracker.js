@@ -1,6 +1,8 @@
 "use client";
 import { useEffect } from "react";
 
+const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
+
 export default function PageTracker() {
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -10,9 +12,9 @@ export default function PageTracker() {
         if (sent) return;
         sent = true;
         const page = window.location.pathname;
-        if (page === '/admin') return;
+        if (page === '/admin' || page === '/admin2') return;
         const duration = Math.round((Date.now() - start) / 1000);
-        await fetch("https://beautiful-hope-production-5cfa.up.railway.app/track/visit", {
+        await fetch(`${backendUrl}/track/visit`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ page, duration })

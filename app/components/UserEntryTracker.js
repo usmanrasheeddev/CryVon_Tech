@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-const TRACK_URL = "https://beautiful-hope-production-5cfa.up.railway.app/track/user-entry";
+const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
+const TRACK_URL = `${backendUrl}/track/user-entry`;
 const STORAGE_KEY = "userEntryLogged";
 const SESSION_ID_KEY = "sessionId";
 const VISITOR_ID_KEY = "visitorId";
