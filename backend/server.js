@@ -78,7 +78,9 @@ app.get('/admin/contact-submissions', async (req, res) => {
 app.post('/track/contact', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const { name, email, message } = req.body;
-  const entry = new ContactSubmission({ ip, name, email, message, timestamp: new Date().toISOString() });
+  // Set time to Pakistan timezone
+  const timestamp = new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' });
+  const entry = new ContactSubmission({ ip, name, email, message, timestamp });
   await entry.save();
   res.json({ status: 'ok', message: 'Contact submission logged', entry });
 });
@@ -88,7 +90,7 @@ app.post('/track/visit', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const { page, duration } = req.body;
   // Duration should be a number (seconds)
-  let correctDuration = Number(duration);
+  let correctDuration = Math.round(Number(duration));
   if (isNaN(correctDuration) || correctDuration < 0) correctDuration = 0;
   // Set time to Pakistan timezone
   const timestamp = new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' });
@@ -107,11 +109,18 @@ app.post('/track/user-entry', async (req, res) => {
   const sessionId = req.body.sessionId || null;
   // Set time to Pakistan timezone
   const timestamp = new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' });
-  // Prevent duplicate user entry for same sessionId
+  // Prevent duplicate user entry for same sessionId and ip
   if (sessionId) {
     const exists = await UserEntry.findOne({ ip, sessionId });
     if (exists) {
       return res.json({ status: 'duplicate', message: 'User entry already exists for this session', entry: exists });
+    }
+  } else {
+    // If no sessionId, prevent duplicate by ip and timestamp (same day)
+    const today = new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Karachi' });
+    const exists = await UserEntry.findOne({ ip, timestamp: { $regex: today } });
+    if (exists) {
+      return res.json({ status: 'duplicate', message: 'User entry already exists for today', entry: exists });
     }
   }
   const entry = new UserEntry({ ip, timestamp, sessionId });
