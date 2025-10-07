@@ -122,11 +122,32 @@ app.listen(PORT, () => {
 });
 
 // Track user entry (first visit/session)
+// Track user entry (first visit/session)
 app.post('/track/user-entry', async (req, res) => {
   const ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
   const sessionId = req.body.sessionId || null;
   // Set time to Pakistan timezone
   const timestamp = formatPKTime(new Date());
+  // Prevent duplicate user entry for same sessionId and ip
+  if (sessionId) {
+    const exists = await UserEntry.findOne({ ip, sessionId });
+    if (exists) {
+      return res.json({ status: 'duplicate', message: 'User entry already exists for this session', entry: exists });
+    }
+  } else {
+    // If no sessionId, prevent duplicate by ip and timestamp (same day)
+    const today = new Date().toLocaleDateString('en-GB', { timeZone: 'Asia/Karachi' });
+    const exists = await UserEntry.findOne({ ip, timestamp: { $regex: today } });
+    if (exists) {
+      return res.json({ status: 'duplicate', message: 'User entry already exists for today', entry: exists });
+    }
+  }
+  const entry = new UserEntry({ ip, timestamp, sessionId });
+  await entry.save();
+  res.json({ status: 'ok', message: 'User entry logged', entry });
+});
+
+// Admin endpoint to reset all analytics data
 app.post('/admin/reset-data', async (req, res) => {
   try {
     await UserEntry.deleteMany({});
@@ -136,22 +157,4 @@ app.post('/admin/reset-data', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
-});
-  // Prevent duplicate user entry for same sessionId and ip
-  if (sessionId) {
-    const exists = await UserEntry.findOne({ ip, sessionId });
-    if (exists) {
-      return res.json({ status: 'duplicate', message: 'User entry already exists for this session', entry: exists });
-    }
-  } else {
-    // If no sessionId, prevent duplicate by ip and timestamp (same day)
-    const today = new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Karachi' });
-    const exists = await UserEntry.findOne({ ip, timestamp: { $regex: today } });
-    if (exists) {
-      return res.json({ status: 'duplicate', message: 'User entry already exists for today', entry: exists });
-    }
-  }
-  const entry = new UserEntry({ ip, timestamp, sessionId });
-  await entry.save();
-  res.json({ status: 'ok', message: 'User entry logged', entry });
 });
