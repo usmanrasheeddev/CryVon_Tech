@@ -1,0 +1,98 @@
+"use client";
+import React, { useEffect, useRef, useState } from 'react';
+
+const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
+
+export default function AdminActivitiesPage() {
+  const [items, setItems] = useState([]);
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+  const [checking, setChecking] = useState(true);
+  const listRef = useRef(null);
+
+  // Auth check
+  useEffect(() => {
+    let mounted = true;
+    fetch(`${backendUrl}/auth/me`, { credentials: 'include' })
+      .then(async (res) => {
+        if (!mounted) return;
+        if (!res.ok) {
+          setError('Unauthorized');
+          return;
+        }
+        const data = await res.json();
+        setEmail(data.email);
+      })
+      .finally(() => mounted && setChecking(false));
+    return () => { mounted = false; };
+  }, []);
+
+  // Initial load
+  useEffect(() => {
+    if (checking || error) return;
+    fetch(`${backendUrl}/admin/activities`, { credentials: 'include' })
+      .then(res => res.json())
+      .then(data => setItems(data))
+      .catch(() => setItems([]));
+  }, [checking, error]);
+
+  // SSE stream
+  useEffect(() => {
+    if (checking || error) return;
+    // Try cookie-based auth first; if the proxy strips cookies for EventSource, fall back to token query if available in localStorage
+    const token = localStorage.getItem('admin_jwt') || undefined;
+    const url = token ? `${backendUrl}/admin/activities/stream?token=${encodeURIComponent(token)}` : `${backendUrl}/admin/activities/stream`;
+    const es = new EventSource(url, { withCredentials: true });
+    es.onmessage = (ev) => {
+      try {
+        const obj = JSON.parse(ev.data);
+        setItems(prev => [obj, ...prev].slice(0, 200));
+        // auto-scroll to top just once if listRef present
+        if (listRef.current) listRef.current.scrollTop = 0;
+      } catch (_) {}
+    };
+    es.onerror = () => {
+      // keep silent; browser will retry based on server-provided retry
+    };
+    return () => es.close();
+  }, [checking, error]);
+
+  if (checking) return null;
+  if (error) return <div style={{ padding: 24 }}>Unauthorized</div>;
+
+  return (
+    <div style={{ minHeight: '100vh', background: '#0f172a', color: '#e2e8f0', padding: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+        <h1 style={{ fontSize: 22, fontWeight: 700 }}>Admin Activities</h1>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <span style={{ fontSize: 14, opacity: 0.9 }}>{email}</span>
+          <form method="post" onSubmit={(e) => { e.preventDefault(); fetch(`${backendUrl}/auth/logout`, { method: 'POST', credentials: 'include' }).then(() => { localStorage.removeItem('admin_jwt'); window.location.reload(); }); }}>
+            <button style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', borderRadius: 8, border: '1px solid #7f1d1d' }}>Logout</button>
+          </form>
+        </div>
+      </div>
+      <div ref={listRef} style={{ background: '#111827', border: '1px solid #374151', borderRadius: 12, maxHeight: 600, overflowY: 'auto' }}>
+        {items.length === 0 ? (
+          <div style={{ padding: 24, opacity: 0.8 }}>No activities yet</div>
+        ) : (
+          items.map((it, idx) => (
+            <div key={it._id || idx} style={{ padding: 16, borderBottom: '1px solid #1f2937' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                <div style={{ fontWeight: 600 }}>{it.action}</div>
+                <div style={{ fontSize: 12, opacity: 0.8 }}>{it.timestamp}</div>
+              </div>
+              <div style={{ marginTop: 6, fontSize: 13, opacity: 0.9 }}>
+                <strong>User:</strong> {it.email}
+              </div>
+              {it.details ? (
+                <pre style={{ marginTop: 8, background: '#0b1220', padding: 12, borderRadius: 8, overflowX: 'auto', border: '1px solid #1f2937' }}>
+{JSON.stringify(it.details, null, 2)}
+                </pre>
+              ) : null}
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}

@@ -15,9 +15,9 @@ const pageNameMap = {
   "/technology": "Technology"
 };
 
-const backendUrl = 'https://beautiful-hope-production-5cfa.up.railway.app';
+const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ email }) {
   const chartRef = useRef(null);
   const chartInstanceRef = useRef(null);
   const [timeRange, setTimeRange] = useState('7d');
@@ -35,13 +35,34 @@ export default function AdminDashboard() {
   const messagesRef = useRef(null);
 
   // Helper functions
+  // Parse backend timestamps, including PK-formatted strings like "DD-MM-YYYY, HH:mm:ss"
+  function parseTimestamp(ts) {
+    if (!ts) return null;
+    if (typeof ts === 'string') {
+      const m = ts.match(/^(\d{2})-(\d{2})-(\d{4})[, ] ?(\d{2}):(\d{2}):(\d{2})$/);
+      if (m) {
+        const [, dd, mm, yyyy, HH, MM, SS] = m;
+        // Construct date in local timezone — sufficient for day bucketing
+        return new Date(Number(yyyy), Number(mm) - 1, Number(dd), Number(HH), Number(MM), Number(SS));
+      }
+      if (ts.includes('T')) return new Date(ts);
+      // Fallback best-effort
+      const d = new Date(ts);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    if (ts instanceof Date) return ts;
+    const d = new Date(ts);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
   function groupByDay(data, days) {
     const result = Array(days).fill(0);
     const now = new Date();
     data.forEach(item => {
-      const date = new Date(item.timestamp);
+      const date = parseTimestamp(item.timestamp);
+      if (!date || isNaN(date.getTime())) return;
       const diff = Math.floor((now - date) / (1000 * 60 * 60 * 24));
-      if (diff < days) {
+      if (diff >= 0 && diff < days) {
         result[days - diff - 1]++;
       }
     });
@@ -61,7 +82,7 @@ export default function AdminDashboard() {
   // Data fetching
   const fetchUserEntries = () => {
     setRefreshingUser(true);
-    fetch(`${backendUrl}/admin/user-entries`)
+    fetch(`${backendUrl}/admin/user-entries`, { credentials: 'include' })
       .then(res => res.json())
       .then(data => setUserEntries(data))
       .catch(() => setUserEntries([]))
@@ -70,7 +91,7 @@ export default function AdminDashboard() {
 
   const fetchPageVisits = () => {
     setRefreshingVisit(true);
-    fetch(`${backendUrl}/admin/page-visits`)
+    fetch(`${backendUrl}/admin/page-visits`, { credentials: 'include' })
       .then(res => res.json())
       .then(data => setPageVisits(data))
       .catch(() => setPageVisits([]))
@@ -79,7 +100,7 @@ export default function AdminDashboard() {
 
   const fetchContactSubmissions = () => {
     setRefreshingContact(true);
-    fetch(`${backendUrl}/admin/contact-submissions`)
+    fetch(`${backendUrl}/admin/contact-submissions`, { credentials: 'include' })
       .then(res => res.json())
       .then(data => setContactSubmissions(data))
       .catch(() => setContactSubmissions([]))
@@ -89,7 +110,7 @@ export default function AdminDashboard() {
   // Data reset function
   const resetAllData = () => {
     if (window.confirm('Are you sure you want to reset all analytics data?')) {
-      fetch(`${backendUrl}/admin/reset-data`, { method: 'POST' })
+      fetch(`${backendUrl}/admin/reset-data`, { method: 'POST', credentials: 'include' })
         .then(res => res.json())
         .then(() => {
           fetchUserEntries();
@@ -1060,10 +1081,19 @@ export default function AdminDashboard() {
               <div className="user-profile">
                 <div className="user-avatar">AD</div>
                 <div className="user-info">
-                  <div className="user-name">Admin User</div>
+                  <div className="user-name">{email || 'Admin User'}</div>
                   <div className="user-role">Administrator</div>
                 </div>
               </div>
+              <form method="post" onSubmit={(e) => {
+                e.preventDefault();
+                fetch(`${backendUrl}/auth/logout`, { method: 'POST', credentials: 'include' })
+                  .then(() => window.location.reload());
+              }}>
+                <button className="btn-refresh" type="submit" title="Logout">
+                  <i className="fas fa-sign-out-alt"></i>
+                </button>
+              </form>
             </div>
           </div>
 
