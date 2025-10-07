@@ -102,8 +102,23 @@ export default function AdminDashboard() {
   // Helper to format timestamp for display
   const formatTimestamp = (ts) => {
     if (!ts) return '';
-    // Always show time in Pakistan timezone
-    const date = new Date(ts);
+    // Robustly parse ISO or formatted string and show PK time
+    let date;
+    if (typeof ts === 'string' && ts.includes('T')) {
+      // ISO string from MongoDB
+      date = new Date(ts);
+    } else if (typeof ts === 'string') {
+      // Already formatted string, try to parse
+      const parts = ts.split(/[- :]/);
+      if (parts.length >= 6) {
+        // YYYY-MM-DD HH:mm:ss
+        date = new Date(`${parts[0]}-${parts[1]}-${parts[2]}T${parts[3]}:${parts[4]}:${parts[5]}`);
+      } else {
+        date = new Date(ts);
+      }
+    } else {
+      date = new Date(ts);
+    }
     return date.toLocaleString('en-GB', {
       timeZone: 'Asia/Karachi',
       year: 'numeric',
