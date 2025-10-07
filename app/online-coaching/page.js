@@ -234,7 +234,7 @@ const DemoConsultationModal = ({ isOpen, onClose }) => {
           </div>
           <h3 className="text-2xl font-bold text-white mb-2">Free Demo Consultation</h3>
           <p className="text-slate-300">
-            Let's discuss your goals and find the perfect learning path for you!
+            Let&apos;s discuss your goals and find the perfect learning path for you!
           </p>
         </div>
 
@@ -478,7 +478,7 @@ export default function OnlineCoachingPage() {
           <div className="text-center mt-12 p-8 bg-slate-800/40 rounded-2xl border border-slate-700">
             <h3 className="text-2xl font-bold mb-4">Not Sure Which Course is Right for You?</h3>
             <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
-              Get personalized guidance from our education consultants. We'll help you choose the perfect 
+              Get personalized guidance from our education consultants. We&apos;ll help you choose the perfect 
               learning path based on your goals, background, and career aspirations.
             </p>
             <button
