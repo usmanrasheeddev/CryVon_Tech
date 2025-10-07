@@ -102,16 +102,12 @@ export default function AdminDashboard() {
   // Helper to format timestamp for display
   const formatTimestamp = (ts) => {
     if (!ts) return '';
-    // Robustly parse ISO or formatted string and show PK time
     let date;
     if (typeof ts === 'string' && ts.includes('T')) {
-      // ISO string from MongoDB
       date = new Date(ts);
     } else if (typeof ts === 'string') {
-      // Already formatted string, try to parse
       const parts = ts.split(/[- :]/);
       if (parts.length >= 6) {
-        // YYYY-MM-DD HH:mm:ss
         date = new Date(`${parts[0]}-${parts[1]}-${parts[2]}T${parts[3]}:${parts[4]}:${parts[5]}`);
       } else {
         date = new Date(ts);
@@ -119,6 +115,7 @@ export default function AdminDashboard() {
     } else {
       date = new Date(ts);
     }
+    if (isNaN(date.getTime())) return '';
     return date.toLocaleString('en-GB', {
       timeZone: 'Asia/Karachi',
       year: 'numeric',
@@ -129,6 +126,15 @@ export default function AdminDashboard() {
       second: '2-digit',
       hour12: false
     }).replace(/\//g, '-');
+  };
+
+  // Format duration as "Xm Ys" if >= 60s
+  const formatDuration = (seconds) => {
+    if (typeof seconds !== 'number' || isNaN(seconds)) return '';
+    if (seconds < 60) return `${seconds}s`;
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}m ${s}s`;
   };
 
   useEffect(() => {
@@ -1151,7 +1157,7 @@ export default function AdminDashboard() {
                                 <div className="data-item-time">{formatTimestamp(entry.timestamp)}</div>
                               </div>
                               <div className="data-item-details">
-                                <strong>IP:</strong> {entry.ip} • <strong>Duration:</strong> {entry.duration}s
+                                <strong>IP:</strong> {entry.ip} • <strong>Duration:</strong> {formatDuration(entry.duration)}
                               </div>
                             </div>
                           );
