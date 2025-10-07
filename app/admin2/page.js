@@ -19,10 +19,10 @@ export default function AdminActivitiesPage() {
   const [checking, setChecking] = useState(true);
   const listRef = useRef(null);
 
-  // Auth check
+  // Auth check (admin2)
   useEffect(() => {
     let mounted = true;
-    fetch(`${backendUrl}/auth/me`, authOptions())
+    fetch(`${backendUrl}/auth/admin2/me`, authOptions())
       .then(async (res) => {
         if (!mounted) return;
         if (!res.ok) {
@@ -30,7 +30,7 @@ export default function AdminActivitiesPage() {
           return;
         }
         const data = await res.json();
-        setEmail(data.email);
+        setEmail(data.role || 'admin2');
       })
       .finally(() => mounted && setChecking(false));
     return () => { mounted = false; };
@@ -45,11 +45,18 @@ export default function AdminActivitiesPage() {
       .catch(() => setItems([]));
   }, [checking, error]);
 
+  // Redirect to login if unauthorized
+  useEffect(() => {
+    if (!checking && error) {
+      try { window.location.href = '/admin2/login'; } catch(_) {}
+    }
+  }, [checking, error]);
+
   // SSE stream
   useEffect(() => {
     if (checking || error) return;
     // Try cookie-based auth first; if the proxy strips cookies for EventSource, fall back to token query if available in localStorage
-  const token = localStorage.getItem('admin_jwt') || undefined;
+  const token = localStorage.getItem('admin2_jwt') || localStorage.getItem('admin_jwt') || undefined;
     const url = token ? `${backendUrl}/admin/activities/stream?token=${encodeURIComponent(token)}` : `${backendUrl}/admin/activities/stream`;
     const es = new EventSource(url, { withCredentials: true });
     es.onmessage = (ev) => {
@@ -67,7 +74,6 @@ export default function AdminActivitiesPage() {
   }, [checking, error]);
 
   if (checking) return null;
-  if (error) return <div style={{ padding: 24 }}>Unauthorized</div>;
 
   return (
     <div style={{ minHeight: '100vh', background: '#0f172a', color: '#e2e8f0', padding: 24 }}>
@@ -75,7 +81,7 @@ export default function AdminActivitiesPage() {
         <h1 style={{ fontSize: 22, fontWeight: 700 }}>Admin Activities</h1>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <span style={{ fontSize: 14, opacity: 0.9 }}>{email}</span>
-          <form method="post" onSubmit={(e) => { e.preventDefault(); fetch(`${backendUrl}/auth/logout`, { method: 'POST', ...authOptions() }).then(() => { localStorage.removeItem('admin_jwt'); window.location.reload(); }); }}>
+          <form method="post" onSubmit={(e) => { e.preventDefault(); fetch(`${backendUrl}/auth/admin2/logout`, { method: 'POST', ...authOptions() }).then(() => { localStorage.removeItem('admin2_jwt'); window.location.href='/admin2/login'; }); }}>
             <button style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', borderRadius: 8, border: '1px solid #7f1d1d' }}>Logout</button>
           </form>
         </div>
