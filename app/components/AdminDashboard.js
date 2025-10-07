@@ -1035,11 +1035,6 @@ export default function AdminDashboard() {
           {/* Content */}
           <div className="content">
             {/* Dashboard View */}
-            <div style={{ marginBottom: '24px', textAlign: 'right' }}>
-              <button className="btn-refresh" style={{ background: '#ef4444', color: 'white' }} onClick={resetAllData}>
-                <i className="fas fa-trash"></i> Reset All Data
-              </button>
-            </div>
             {activeView === 'dashboard' && (
               <>
                 <div className="dashboard-cards">
@@ -1334,6 +1329,11 @@ export default function AdminDashboard() {
                           style={{ display: 'none' }}
                         />
                       </label>
+                    </div>
+                    <div style={{ marginTop: '32px', textAlign: 'right' }}>
+                      <button className="btn-refresh" style={{ background: '#ef4444', color: 'white' }} onClick={resetAllData}>
+                        <i className="fas fa-trash"></i> Reset All Data
+                      </button>
                     </div>
                   </div>
                 </div>
