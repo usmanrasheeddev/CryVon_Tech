@@ -17,6 +17,24 @@ const pageNameMap = {
 
 const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://beautiful-hope-production-5cfa.up.railway.app';
 
+// Inject Font Awesome CSS on the client to avoid hydration issues
+function FontAwesomeLoader() {
+  React.useEffect(() => {
+    if (typeof document === 'undefined') return;
+    // Avoid duplicate injection
+    const existing = document.querySelector('link[data-fa-loader="true"]');
+    if (existing) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css';
+    link.crossOrigin = 'anonymous';
+    link.referrerPolicy = 'no-referrer';
+    link.setAttribute('data-fa-loader', 'true');
+    document.head.appendChild(link);
+  }, []);
+  return null;
+}
+
 export default function AdminDashboard({ email }) {
   const chartRef = useRef(null);
   const chartInstanceRef = useRef(null);
