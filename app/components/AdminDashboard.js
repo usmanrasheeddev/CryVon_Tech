@@ -1,21 +1,3 @@
-// Helper to format timestamp for display
-function formatTimestamp(ts) {
-  if (!ts) return '';
-  // Expecting DD-MM-YYYY HH:mm:ss from backend
-  return ts.replace(',', '');
-}
-  // Data reset function
-  const resetAllData = () => {
-    if (window.confirm('Are you sure you want to reset all analytics data?')) {
-      fetch(`${backendUrl}/admin/reset-data`, { method: 'POST' })
-        .then(res => res.json())
-        .then(() => {
-          fetchUserEntries();
-          fetchPageVisits();
-          fetchContactSubmissions();
-        });
-    }
-  };
 import React, { useEffect, useState, useRef } from 'react';
 
 const pageNameMap = {
@@ -102,6 +84,26 @@ export default function AdminDashboard() {
       .then(data => setContactSubmissions(data))
       .catch(() => setContactSubmissions([]))
       .finally(() => setTimeout(() => setRefreshingContact(false), 700));
+  };
+
+  // Data reset function
+  const resetAllData = () => {
+    if (window.confirm('Are you sure you want to reset all analytics data?')) {
+      fetch(`${backendUrl}/admin/reset-data`, { method: 'POST' })
+        .then(res => res.json())
+        .then(() => {
+          fetchUserEntries();
+          fetchPageVisits();
+          fetchContactSubmissions();
+        });
+    }
+  };
+
+  // Helper to format timestamp for display
+  const formatTimestamp = (ts) => {
+    if (!ts) return '';
+    // Expecting DD-MM-YYYY HH:mm:ss from backend
+    return ts.replace(',', '');
   };
 
   useEffect(() => {
