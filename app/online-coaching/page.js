@@ -1,4 +1,5 @@
-import React from 'react';
+"use client";
+import React, { useState } from 'react';
 import Link from 'next/link';
 
 const courses = [
@@ -220,49 +221,73 @@ const courses = [
   }
 ];
 
-const pricingTiers = [
-  {
-    name: 'Standard',
-    description: 'Perfect for individual learners',
-    features: [
-      'Access to all course materials',
-      'Weekly live sessions',
-      'Recorded lectures',
-      'Community access',
-      'Basic assignments'
-    ]
-  },
-  {
-    name: 'Professional',
-    description: 'Most popular - includes career support',
-    features: [
-      'Everything in Standard',
-      'One-on-one mentorship',
-      'Career coaching sessions',
-      'Project code reviews',
-      'Interview preparation',
-      'Job placement assistance',
-      'Certificate of completion'
-    ],
-    popular: true
-  },
-  {
-    name: 'Enterprise',
-    description: 'For teams & organizations',
-    features: [
-      'Everything in Professional',
-      'Customized curriculum',
-      'Dedicated account manager',
-      'Team progress tracking',
-      'On-demand workshops',
-      'Priority support'
-    ]
-  }
-];
+// Demo Consultation Modal Component
+const DemoConsultationModal = ({ isOpen, onClose }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+      <div className="bg-slate-800 rounded-2xl max-w-md w-full p-8 border border-slate-600">
+        <div className="text-center mb-6">
+          <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-2xl">🎯</span>
+          </div>
+          <h3 className="text-2xl font-bold text-white mb-2">Free Demo Consultation</h3>
+          <p className="text-slate-300">
+            Let's discuss your goals and find the perfect learning path for you!
+          </p>
+        </div>
+
+        <div className="space-y-4 mb-6">
+          <div className="flex items-center gap-3">
+            <span className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-sm">✓</span>
+            <span className="text-slate-300">Personalized course recommendations</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-sm">✓</span>
+            <span className="text-slate-300">Career path guidance</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-sm">✓</span>
+            <span className="text-slate-300">Curriculum walkthrough</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-sm">✓</span>
+            <span className="text-slate-300">Payment plan options</span>
+          </div>
+        </div>
+
+        <div className="flex gap-3">
+          <button
+            onClick={onClose}
+            className="flex-1 px-4 py-3 border border-slate-600 text-slate-300 font-semibold rounded-lg hover:border-slate-400 transition-colors duration-300"
+          >
+            Maybe Later
+          </button>
+          <Link
+            href="/contact#consultation"
+            className="flex-1 text-center px-4 py-3 bg-gradient-to-r from-blue-500 to-emerald-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-emerald-600 transition-all duration-300"
+            onClick={onClose}
+          >
+            Book Now
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default function OnlineCoachingPage() {
+  const [showDemoModal, setShowDemoModal] = useState(false);
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100">
+      {/* Demo Consultation Modal */}
+      <DemoConsultationModal 
+        isOpen={showDemoModal} 
+        onClose={() => setShowDemoModal(false)} 
+      />
+
       {/* Hero Section */}
       <section className="relative py-20 px-6">
         <div className="max-w-6xl mx-auto text-center">
@@ -280,12 +305,12 @@ export default function OnlineCoachingPage() {
             >
               Start Your Journey
             </Link>
-            <Link 
-              href="#courses" 
-              className="px-8 py-4 border border-slate-600 text-slate-300 font-semibold rounded-xl hover:border-slate-400 transition-all duration-300"
+            <button
+              onClick={() => setShowDemoModal(true)}
+              className="px-8 py-4 border border-blue-500 text-blue-400 font-semibold rounded-xl hover:bg-blue-500/10 transition-all duration-300 transform hover:-translate-y-1"
             >
-              Explore Courses
-            </Link>
+              Free Demo Consultation
+            </button>
           </div>
         </div>
       </section>
@@ -397,12 +422,12 @@ export default function OnlineCoachingPage() {
                   >
                     Details
                   </Link>
-                  <Link
-                    href="/contact#enroll"
+                  <button
+                    onClick={() => setShowDemoModal(true)}
                     className="flex-1 text-center px-4 py-2 bg-gradient-to-r from-blue-500 to-emerald-500 hover:from-blue-600 hover:to-emerald-600 font-semibold rounded-lg transition-all duration-300"
                   >
-                    Enroll
-                  </Link>
+                    Free Demo
+                  </button>
                 </div>
               </div>
             ))}
@@ -447,6 +472,21 @@ export default function OnlineCoachingPage() {
                 Get personalized career coaching, interview prep, and connections to hiring partners.
               </p>
             </div>
+          </div>
+
+          {/* Demo CTA Section */}
+          <div className="text-center mt-12 p-8 bg-slate-800/40 rounded-2xl border border-slate-700">
+            <h3 className="text-2xl font-bold mb-4">Not Sure Which Course is Right for You?</h3>
+            <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
+              Get personalized guidance from our education consultants. We'll help you choose the perfect 
+              learning path based on your goals, background, and career aspirations.
+            </p>
+            <button
+              onClick={() => setShowDemoModal(true)}
+              className="px-8 py-4 bg-gradient-to-r from-blue-500 to-emerald-500 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-emerald-600 transition-all duration-300 transform hover:-translate-y-1"
+            >
+              Book Free Consultation
+            </button>
           </div>
         </div>
       </section>
@@ -497,6 +537,17 @@ export default function OnlineCoachingPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Demo Button in Learning Section */}
+              <div className="mt-8">
+                <button
+                  onClick={() => setShowDemoModal(true)}
+                  className="px-6 py-3 border-2 border-blue-500 text-blue-400 font-semibold rounded-lg hover:bg-blue-500/10 transition-all duration-300 flex items-center gap-2"
+                >
+                  <span>🎯</span>
+                  Schedule Free Demo Session
+                </button>
+              </div>
             </div>
             
             <div className="bg-slate-800/40 rounded-2xl p-8 border border-slate-700">
@@ -523,12 +574,20 @@ export default function OnlineCoachingPage() {
               <div className="mt-8 p-6 bg-slate-700/50 rounded-xl">
                 <h4 className="font-semibold mb-3">Next Cohort Starts:</h4>
                 <div className="text-2xl font-bold text-emerald-400 mb-4">November 1, 2025</div>
-                <Link 
-                  href="/contact#enroll" 
-                  className="block w-full text-center px-6 py-3 bg-gradient-to-r from-blue-500 to-emerald-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-emerald-600 transition-all duration-300"
-                >
-                  Reserve Your Spot
-                </Link>
+                <div className="flex gap-3">
+                  <Link 
+                    href="/contact#enroll" 
+                    className="flex-1 text-center px-4 py-3 bg-gradient-to-r from-blue-500 to-emerald-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-emerald-600 transition-all duration-300"
+                  >
+                    Enroll Now
+                  </Link>
+                  <button
+                    onClick={() => setShowDemoModal(true)}
+                    className="flex-1 text-center px-4 py-3 border border-blue-500 text-blue-400 font-semibold rounded-lg hover:bg-blue-500/10 transition-all duration-300"
+                  >
+                    Free Demo
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -598,12 +657,20 @@ export default function OnlineCoachingPage() {
           
           <div className="text-center mt-12">
             <p className="text-slate-300 mb-6">Still have questions? We are here to help!</p>
-            <Link
-              href="/contact#enroll"
-              className="px-8 py-4 bg-gradient-to-r from-blue-500 to-emerald-500 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-emerald-600 transition-all duration-300 inline-block"
-            >
-              Contact Admissions Team
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                href="/contact#enroll"
+                className="px-8 py-4 bg-gradient-to-r from-blue-500 to-emerald-500 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-emerald-600 transition-all duration-300"
+              >
+                Contact Admissions Team
+              </Link>
+              <button
+                onClick={() => setShowDemoModal(true)}
+                className="px-8 py-4 border-2 border-blue-500 text-blue-400 font-semibold rounded-xl hover:bg-blue-500/10 transition-all duration-300"
+              >
+                Free Consultation Call
+              </button>
+            </div>
           </div>
         </div>
       </section>
