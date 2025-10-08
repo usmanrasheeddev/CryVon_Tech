@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from 'react';
 import { getBackendUrl } from "../lib/getBackendUrl";
+import Admin2LoginPage from './login/page';
 const backendUrl = getBackendUrl();
 
 function authOptions() {
@@ -59,12 +60,7 @@ export default function AdminActivitiesPage() {
       .catch(() => setItems([]));
   }, [checking, error]);
 
-  // Redirect to login if unauthorized
-  useEffect(() => {
-    if (!checking && error) {
-      try { window.location.href = '/admin2/login'; } catch(_) {}
-    }
-  }, [checking, error]);
+  // No redirect: if unauthorized, render the Login component inline (mirrors /admin behaviour)
 
   // SSE stream
   useEffect(() => {
@@ -88,6 +84,9 @@ export default function AdminActivitiesPage() {
   }, [checking, error]);
 
   if (checking) return null;
+
+  // If unauthorized, show the Admin2 login inline (user will be redirected back to /admin2 after successful login)
+  if (error) return <Admin2LoginPage />;
 
   return (
     <div style={{ minHeight: '100vh', background: '#0f172a', color: '#e2e8f0', padding: 24 }}>
