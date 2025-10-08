@@ -277,14 +277,19 @@ app.get('/admin/user-entries', authMiddleware, async (req, res) => {
 });
 app.get('/admin/page-visits', authMiddleware, async (req, res) => {
   try {
-  // Sort by creation time
-  const data = await PageVisit.find().sort({ _id: -1 });
-  // Format timestamps
-  const formatted = data.map(e => ({
-    ...e._doc,
-    timestamp: isPKFormatted(e.timestamp) ? e.timestamp : formatPKTime(e.timestamp)
-  }));
-  res.json(formatted);
+    // Sort by creation time
+    const data = await PageVisit.find().sort({ _id: -1 });
+    // Exclude internal/admin routes from visibility (admin2, admin, auth endpoints)
+    const filtered = data.filter(e => {
+      const p = (e.page || '').toString();
+      return !(p.startsWith('/admin2') || p.startsWith('/admin') || p.startsWith('/auth'));
+    });
+    // Format timestamps
+    const formatted = filtered.map(e => ({
+      ...e._doc,
+      timestamp: isPKFormatted(e.timestamp) ? e.timestamp : formatPKTime(e.timestamp)
+    }));
+    res.json(formatted);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
