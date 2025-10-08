@@ -253,6 +253,42 @@ export default function AdminDashboard({ email }) {
     })();
   }, []);
 
+  // Ensure session marker is cleared and backend logout attempted when the page is unloaded,
+  // hidden, or the browser/tab is closed. This helps force logout when user refreshes, closes
+  // the tab, or restarts the browser.
+  useEffect(() => {
+    const tryLogout = (sync = false) => {
+      try {
+        // best-effort server-side logout; use navigator.sendBeacon for unload if available
+        const url = `${backendUrl}/auth/logout`;
+        if (sync && navigator.sendBeacon) {
+          try { navigator.sendBeacon(url); } catch (_) {}
+        } else {
+          fetch(url, { method: 'POST', ...authOptions() }).catch(() => {});
+        }
+      } catch (_) {}
+      try { sessionStorage.removeItem('cv_admin_session'); } catch (_) {}
+      try { localStorage.removeItem('admin_jwt'); } catch (_) {}
+      try { localStorage.removeItem('admin2_jwt'); } catch (_) {}
+    };
+
+    const onPageHide = () => tryLogout(true);
+    const onBeforeUnload = () => tryLogout(true);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') tryLogout(true);
+    };
+
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('beforeunload', onBeforeUnload);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
+
   // Chart initialization
   useEffect(() => {
     let chart;
