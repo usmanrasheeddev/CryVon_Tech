@@ -554,13 +554,19 @@ export default function AdminDashboard({ email }) {
         .user-name {
           font-weight: 600;
           font-size: 0.9rem;
+          color: #2563eb; /* blue-600 */
         }
-        
+
         .user-role {
           font-size: 0.8rem;
           color: #64748b;
         }
-        
+
+        /* Lighter blue in dark mode for better contrast */
+        .dark-mode .user-name {
+          color: #60a5fa; /* blue-400 */
+        }
+
         .dark-mode .user-role {
           color: #94a3b8;
         }
@@ -1115,10 +1121,22 @@ export default function AdminDashboard({ email }) {
                   <div className="user-role">Administrator</div>
                 </div>
               </div>
-              <form method="post" onSubmit={(e) => {
+              <form method="post" onSubmit={async (e) => {
                 e.preventDefault();
-                fetch(`${backendUrl}/auth/logout`, { method: 'POST', ...authOptions() })
-                  .then(() => window.location.reload());
+                try {
+                  // Ask backend to clear server-side cookie/session. Ignore errors and proceed to clear client state.
+                  await fetch(`${backendUrl}/auth/logout`, { method: 'POST', ...authOptions() });
+                } catch (err) {
+                  // swallow network errors - we'll still clear local state
+                }
+                try { localStorage.removeItem('admin_jwt'); } catch (_) {}
+                try { localStorage.removeItem('admin2_jwt'); } catch (_) {}
+                // Redirect to the admin login route and force a reload as a fallback
+                try {
+                  window.location.replace('/admin');
+                } catch (_) {
+                  window.location.reload();
+                }
               }}>
                 <button className="btn-refresh" type="submit" title="Logout">
                   <i className="fas fa-sign-out-alt"></i>
@@ -1426,11 +1444,7 @@ export default function AdminDashboard({ email }) {
                         />
                       </label>
                     </div>
-                    <div style={{ marginTop: '32px', textAlign: 'right' }}>
-                      <button className="btn-refresh" style={{ background: '#ef4444', color: 'white' }} onClick={resetAllData}>
-                        <i className="fas fa-trash"></i> Reset All Data
-                      </button>
-                    </div>
+                    {/* Reset All Data button removed and moved to admin2 page */}
                   </div>
                 </div>
               </div>

@@ -48,10 +48,10 @@ export default function AdminLogin({ onLogin }) {
       setUserEmail(data.email);
       setShowWelcome(true);
       
-      // Wait for welcome animation to complete then call onLogin
+      // Wait for welcome animation to complete then call onLogin (5s)
       setTimeout(() => {
         onLogin(data.email, data.token);
-      }, 2500);
+      }, 5000);
       
     } catch (err) {
       setError(err.message || 'Login failed');

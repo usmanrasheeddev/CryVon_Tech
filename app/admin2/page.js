@@ -81,6 +81,19 @@ export default function AdminActivitiesPage() {
         <h1 style={{ fontSize: 22, fontWeight: 700 }}>Admin Activities</h1>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <span style={{ fontSize: 14, opacity: 0.9 }}>{email}</span>
+          <button
+            title="Reset admin page data"
+            style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', borderRadius: 8, border: '1px solid #7f1d1d' }}
+            onClick={async () => {
+              if (!window.confirm('Are you sure you want to reset admin page data? This cannot be undone.')) return;
+              try {
+                await fetch(`${backendUrl}/admin/reset-data`, { method: 'POST', ...authOptions() });
+              } catch (_) {}
+              // Refresh the activities list after reset
+              try { const res = await fetch(`${backendUrl}/admin/activities`, authOptions()); const data = await res.json(); setItems(Array.isArray(data) ? data : []); } catch (_) { setItems([]); }
+            }}
+          >Reset admin page data</button>
+
           <form method="post" onSubmit={(e) => { 
             e.preventDefault(); 
             fetch(`${backendUrl}/auth/admin2/logout`, { method: 'POST', ...authOptions() })

@@ -143,6 +143,38 @@ function AdminActivitiesPage() {
                                 lineNumber: 83,
                                 columnNumber: 11
                             }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                title: "Reset admin page data",
+                                style: {
+                                    padding: '6px 10px',
+                                    background: '#ef4444',
+                                    color: '#fff',
+                                    borderRadius: 8,
+                                    border: '1px solid #7f1d1d'
+                                },
+                                onClick: async ()=>{
+                                    if (!window.confirm('Are you sure you want to reset admin page data? This cannot be undone.')) return;
+                                    try {
+                                        await fetch(`${backendUrl}/admin/reset-data`, {
+                                            method: 'POST',
+                                            ...authOptions()
+                                        });
+                                    } catch (_) {}
+                                    // Refresh the activities list after reset
+                                    try {
+                                        const res = await fetch(`${backendUrl}/admin/activities`, authOptions());
+                                        const data = await res.json();
+                                        setItems(Array.isArray(data) ? data : []);
+                                    } catch (_) {
+                                        setItems([]);
+                                    }
+                                },
+                                children: "Reset admin page data"
+                            }, void 0, false, {
+                                fileName: "[project]/app/admin2/page.js",
+                                lineNumber: 84,
+                                columnNumber: 11
+                            }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                                 method: "post",
                                 onSubmit: (e)=>{
@@ -152,7 +184,8 @@ function AdminActivitiesPage() {
                                         ...authOptions()
                                     }).then(()=>{
                                         localStorage.removeItem('admin2_jwt');
-                                        window.location.href = '/admin2/login';
+                                        window.location.replace('/admin2/login');
+                                        setTimeout(()=>window.location.reload(), 100); // force reload for full state clear
                                     });
                                 },
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -166,12 +199,12 @@ function AdminActivitiesPage() {
                                     children: "Logout"
                                 }, void 0, false, {
                                     fileName: "[project]/app/admin2/page.js",
-                                    lineNumber: 85,
+                                    lineNumber: 106,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/admin2/page.js",
-                                lineNumber: 84,
+                                lineNumber: 97,
                                 columnNumber: 11
                             }, this)
                         ]
@@ -203,7 +236,7 @@ function AdminActivitiesPage() {
                     children: "No activities yet"
                 }, void 0, false, {
                     fileName: "[project]/app/admin2/page.js",
-                    lineNumber: 91,
+                    lineNumber: 112,
                     columnNumber: 11
                 }, this) : items.map((it, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         style: {
@@ -226,7 +259,7 @@ function AdminActivitiesPage() {
                                         children: it.action
                                     }, void 0, false, {
                                         fileName: "[project]/app/admin2/page.js",
-                                        lineNumber: 96,
+                                        lineNumber: 117,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -237,13 +270,13 @@ function AdminActivitiesPage() {
                                         children: it.timestamp
                                     }, void 0, false, {
                                         fileName: "[project]/app/admin2/page.js",
-                                        lineNumber: 97,
+                                        lineNumber: 118,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/admin2/page.js",
-                                lineNumber: 95,
+                                lineNumber: 116,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -257,7 +290,7 @@ function AdminActivitiesPage() {
                                         children: "User:"
                                     }, void 0, false, {
                                         fileName: "[project]/app/admin2/page.js",
-                                        lineNumber: 100,
+                                        lineNumber: 121,
                                         columnNumber: 17
                                     }, this),
                                     " ",
@@ -265,7 +298,7 @@ function AdminActivitiesPage() {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/admin2/page.js",
-                                lineNumber: 99,
+                                lineNumber: 120,
                                 columnNumber: 15
                             }, this),
                             it.details ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("pre", {
@@ -280,18 +313,18 @@ function AdminActivitiesPage() {
                                 children: JSON.stringify(it.details, null, 2)
                             }, void 0, false, {
                                 fileName: "[project]/app/admin2/page.js",
-                                lineNumber: 103,
+                                lineNumber: 124,
                                 columnNumber: 17
                             }, this) : null
                         ]
                     }, it._id || idx, true, {
                         fileName: "[project]/app/admin2/page.js",
-                        lineNumber: 94,
+                        lineNumber: 115,
                         columnNumber: 13
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/app/admin2/page.js",
-                lineNumber: 89,
+                lineNumber: 110,
                 columnNumber: 7
             }, this)
         ]
