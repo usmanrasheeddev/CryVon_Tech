@@ -201,6 +201,12 @@ export default function EnhancedUserTracker() {
       
       const payload = buildTrackingPayload(sessionId);
 
+      // Skip sending from internal admin/auth pages
+      const path = window.location.pathname || '';
+      if (path.startsWith('/admin') || path.startsWith('/admin2') || path.startsWith('/auth')) {
+        return;
+      }
+
       // Enhanced retry mechanism with exponential backoff
   const attemptSend = async (attempt = 0) => {
         if (attempt > MAX_RETRIES) return;
