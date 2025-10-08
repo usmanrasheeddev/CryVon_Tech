@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useState, useRef } from 'react';
 import { getBackendUrl } from "../lib/getBackendUrl";
 
@@ -52,6 +54,11 @@ export default function AdminDashboard({ email }) {
   const [userQuery, setUserQuery] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const messagesRef = useRef(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [confirmTarget, setConfirmTarget] = useState(null); // 'users' | 'visits' | 'contacts'
+  const [deleting, setDeleting] = useState(false);
+  const [toast, setToast] = useState(null); // { type: 'success'|'error', message }
+  const [isFullAdmin, setIsFullAdmin] = useState(false);
 
   // Helper functions
   // Parse backend timestamps, including PK-formatted strings like "DD-MM-YYYY, HH:mm:ss"
@@ -135,6 +142,35 @@ export default function AdminDashboard({ email }) {
       .finally(() => setTimeout(() => setRefreshingContact(false), 700));
   };
 
+  // Delete handlers for each dataset
+  const handleDelete = async (target) => {
+    // target: 'users' | 'visits' | 'contacts'
+    let url;
+    if (target === 'users') url = `${backendUrl}/admin/reset-user-entries`;
+    else if (target === 'visits') url = `${backendUrl}/admin/reset-page-visits`;
+    else if (target === 'contacts') url = `${backendUrl}/admin/reset-contact-submissions`;
+    else return;
+
+    setDeleting(true);
+    try {
+      const res = await fetch(url, { method: 'POST', ...authOptions() });
+      if (!res.ok) throw new Error('Server returned error');
+      setToast({ type: 'success', message: 'Deleted successfully' });
+      // refresh data locally
+      if (target === 'users') fetchUserEntries();
+      if (target === 'visits') fetchPageVisits();
+      if (target === 'contacts') fetchContactSubmissions();
+    } catch (err) {
+      setToast({ type: 'error', message: 'Delete failed' });
+    } finally {
+      setDeleting(false);
+      setConfirmOpen(false);
+      setConfirmTarget(null);
+      // auto-hide toast
+      setTimeout(() => setToast(null), 3500);
+    }
+  };
+
   // Data reset function
   const resetAllData = () => {
     if (window.confirm('Are you sure you want to reset all analytics data?')) {
@@ -194,6 +230,18 @@ export default function AdminDashboard({ email }) {
     fetchUserEntries();
     fetchPageVisits();
     fetchContactSubmissions();
+    // Check if logged-in user is full admin to show delete controls
+    (async () => {
+      try {
+        const res = await fetch(`${backendUrl}/auth/me`, authOptions());
+        if (!res.ok) return;
+        const data = await res.json();
+        // backend may return role or isAdmin flag
+        if (data && (data.role === 'admin' || data.isAdmin)) setIsFullAdmin(true);
+      } catch (e) {
+        // ignore
+      }
+    })();
   }, []);
 
   // Chart initialization
@@ -1192,9 +1240,21 @@ export default function AdminDashboard({ email }) {
                   <div className="data-card fade-in delay-3">
                     <div className="data-card-header">
                       <h3><i className="fas fa-users"></i> User Entries</h3>
-                      <button className="btn-refresh" onClick={fetchUserEntries} disabled={refreshingUser}>
-                        <i className={`fas fa-sync-alt${refreshingUser ? ' spin' : ''}`}></i>
-                      </button>
+                      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                        <button className="btn-refresh" onClick={fetchUserEntries} disabled={refreshingUser}>
+                          <i className={`fas fa-sync-alt${refreshingUser ? ' spin' : ''}`}></i>
+                        </button>
+                        {isFullAdmin && (
+                          <button
+                            className="btn-refresh"
+                            title="Delete user entries"
+                            onClick={() => { setConfirmTarget('users'); setConfirmOpen(true); }}
+                            style={{ padding: '6px 8px' }}
+                          >
+                            <i className="fas fa-trash-alt" style={{ color: '#ef4444' }}></i>
+                          </button>
+                        )}
+                      </div>
                     </div>
                     <div className="data-card-content" id="user-entries">
                       {userEntries.length === 0 ? (
@@ -1219,9 +1279,21 @@ export default function AdminDashboard({ email }) {
                   <div className="data-card fade-in delay-3">
                     <div className="data-card-header">
                       <h3><i className="fas fa-globe"></i> Page Visits</h3>
-                      <button className="btn-refresh" onClick={fetchPageVisits} disabled={refreshingVisit}>
-                        <i className={`fas fa-sync-alt${refreshingVisit ? ' spin' : ''}`}></i>
-                      </button>
+                      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                        <button className="btn-refresh" onClick={fetchPageVisits} disabled={refreshingVisit}>
+                          <i className={`fas fa-sync-alt${refreshingVisit ? ' spin' : ''}`}></i>
+                        </button>
+                        {isFullAdmin && (
+                          <button
+                            className="btn-refresh"
+                            title="Delete page visits"
+                            onClick={() => { setConfirmTarget('visits'); setConfirmOpen(true); }}
+                            style={{ padding: '6px 8px' }}
+                          >
+                            <i className="fas fa-trash-alt" style={{ color: '#ef4444' }}></i>
+                          </button>
+                        )}
+                      </div>
                     </div>
                     <div className="data-card-content" id="page-visits">
                       {pageVisits.length === 0 ? (
@@ -1251,9 +1323,21 @@ export default function AdminDashboard({ email }) {
                   <div className="data-card fade-in delay-4">
                     <div className="data-card-header">
                       <h3><i className="fas fa-envelope"></i> Contact Submissions</h3>
-                      <button className="btn-refresh" onClick={fetchContactSubmissions} disabled={refreshingContact}>
-                        <i className={`fas fa-sync-alt${refreshingContact ? ' spin' : ''}`}></i>
-                      </button>
+                      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                        <button className="btn-refresh" onClick={fetchContactSubmissions} disabled={refreshingContact}>
+                          <i className={`fas fa-sync-alt${refreshingContact ? ' spin' : ''}`}></i>
+                        </button>
+                        {isFullAdmin && (
+                          <button
+                            className="btn-refresh"
+                            title="Delete contact submissions"
+                            onClick={() => { setConfirmTarget('contacts'); setConfirmOpen(true); }}
+                            style={{ padding: '6px 8px' }}
+                          >
+                            <i className="fas fa-trash-alt" style={{ color: '#ef4444' }}></i>
+                          </button>
+                        )}
+                      </div>
                     </div>
                     <div className="data-card-content" id="contact-submissions">
                       {contactSubmissions.length === 0 ? (
@@ -1452,6 +1536,34 @@ export default function AdminDashboard({ email }) {
           </div>
         </div>
       </div>
+      {/* Confirmation Modal */}
+      {confirmOpen && (
+        <div style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000 }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.5)' }} onClick={() => { setConfirmOpen(false); setConfirmTarget(null); }} />
+          <div style={{ background: darkMode ? '#0f172a' : 'white', color: darkMode ? '#e2e8f0' : '#111827', borderRadius: 8, padding: 16, minWidth: 280, maxWidth: '90%', boxShadow: '0 10px 30px rgba(0,0,0,0.3)', zIndex: 2010 }}>
+            <div style={{ fontWeight: 700, marginBottom: 8 }}>Confirm delete</div>
+            <div style={{ fontSize: 13, marginBottom: 12 }}>
+              {confirmTarget === 'users' && 'Are you sure you want to delete all user entries?'}
+              {confirmTarget === 'visits' && 'Are you sure you want to delete all page visits?'}
+              {confirmTarget === 'contacts' && 'Are you sure you want to delete all contact submissions?'}
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <button className="btn-refresh" style={{ padding: '6px 10px' }} onClick={() => { setConfirmOpen(false); setConfirmTarget(null); }} disabled={deleting}>Cancel</button>
+              <button className="btn-refresh" style={{ padding: '6px 10px', background: '#ef4444', color: 'white', display: 'flex', alignItems: 'center', gap: 8 }} onClick={() => handleDelete(confirmTarget)} disabled={deleting}>
+                {deleting ? (<i className="fas fa-spinner spin"></i>) : 'OK'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Toast */}
+      {toast && (
+        <div style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 2200 }}>
+          <div style={{ background: toast.type === 'success' ? '#16a34a' : '#dc2626', color: 'white', padding: '8px 12px', borderRadius: 8, minWidth: 160, boxShadow: '0 6px 18px rgba(0,0,0,0.2)' }}>
+            {toast.message}
+          </div>
+        </div>
+      )}
     </>
   );
 }

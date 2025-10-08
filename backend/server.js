@@ -436,3 +436,40 @@ app.post('/admin/reset-data', authMiddleware, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+// Admin endpoints to reset specific datasets
+app.post('/admin/reset-user-entries', authMiddleware, async (req, res) => {
+  try {
+    await UserEntry.deleteMany({});
+    if (typeof logAdminActivity === 'function') {
+      await logAdminActivity((req.admin && req.admin.email) || 'system', 'delete-user-entries', {});
+    }
+    res.json({ status: 'ok', message: 'User entries reset.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/admin/reset-page-visits', authMiddleware, async (req, res) => {
+  try {
+    await PageVisit.deleteMany({});
+    if (typeof logAdminActivity === 'function') {
+      await logAdminActivity((req.admin && req.admin.email) || 'system', 'delete-page-visits', {});
+    }
+    res.json({ status: 'ok', message: 'Page visits reset.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/admin/reset-contact-submissions', authMiddleware, async (req, res) => {
+  try {
+    await ContactSubmission.deleteMany({});
+    if (typeof logAdminActivity === 'function') {
+      await logAdminActivity((req.admin && req.admin.email) || 'system', 'delete-contact-submissions', {});
+    }
+    res.json({ status: 'ok', message: 'Contact submissions reset.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
