@@ -12,8 +12,12 @@ export default function PageTracker() {
       const sendVisit = async () => {
         if (sent) return;
         sent = true;
-        const page = window.location.pathname;
-        if (page === '/admin' || page === '/admin2') return;
+  const page = window.location.pathname;
+  // Skip internal admin/auth routes entirely
+  if (page.startsWith('/admin') || page.startsWith('/admin2') || page.startsWith('/auth')) return;
+  // Also skip if referrer came from an admin/auth page
+  const ref = document.referrer ? (() => { try { return new URL(document.referrer).pathname; } catch { return ''; } })() : '';
+  if (ref && (ref.startsWith('/admin') || ref.startsWith('/admin2') || ref.startsWith('/auth'))) return;
         const duration = Math.round((Date.now() - start) / 1000);
         await fetch(`${backendUrl}/track/visit`, {
           method: "POST",

@@ -46,6 +46,16 @@ const MONGO_URI = process.env.MONGODB_URI;
 app.use(express.json());
 app.use(cookieParser());
 
+// Helper: determine if a path is an internal admin/auth route
+function isInternalAdminPath(p) {
+  try {
+    const pathStr = (p || '').toString();
+    return (/^\/(admin2|admin|auth)(\/|$)/).test(pathStr);
+  } catch (_) {
+    return false;
+  }
+}
+
 // Helper to get client IP consistently behind proxies
 function getClientIp(req) {
   const fwd = (req.headers['x-forwarded-for'] || '').toString();
@@ -312,7 +322,19 @@ app.get('/admin/contact-submissions', authMiddleware, async (req, res) => {
 // Track contact form submissions (save to DB)
 app.post('/track/contact', async (req, res) => {
   const ip = getClientIp(req);
-  const { name, email, message } = req.body;
+  const { name, email, message } = req.body || {};
+
+  // Skip tracking if the origin is an internal admin/auth route
+  const bodyPath = (req.body && (req.body.path || req.body.page)) || '';
+  let refPath = '';
+  try {
+    if (req.headers.referer) refPath = new URL(req.headers.referer).pathname;
+  } catch (_) {}
+  const originPath = bodyPath || refPath;
+  if (isInternalAdminPath(originPath)) {
+    return res.json({ status: 'ignored', message: 'Internal route, not tracked' });
+  }
+
   // Set time to Pakistan timezone
   const timestamp = formatPKTime(new Date());
   const entry = new ContactSubmission({ ip, name, email, message, timestamp });
@@ -323,7 +345,18 @@ app.post('/track/contact', async (req, res) => {
 // Track page/link visit — saving to DB (preferred)
 app.post('/track/visit', async (req, res) => {
   const ip = getClientIp(req);
-  const { page, duration, sessionId } = req.body;
+  const { page, duration } = req.body || {};
+
+  // Skip internal admin/auth pages
+  const bodyPath = page || (req.body && req.body.path) || '';
+  let refPath = '';
+  try {
+    if (req.headers.referer) refPath = new URL(req.headers.referer).pathname;
+  } catch (_) {}
+  const originPath = bodyPath || refPath;
+  if (isInternalAdminPath(originPath)) {
+    return res.json({ status: 'ignored', message: 'Internal route, not tracked' });
+  }
   let correctDuration = Math.round(Number(duration));
   if (isNaN(correctDuration) || correctDuration < 0) correctDuration = 0;
   const now = new Date();
@@ -351,7 +384,18 @@ app.listen(PORT, () => {
 // Track user entry (first visit/session)
 app.post('/track/user-entry', async (req, res) => {
   const ip = getClientIp(req);
-  const sessionId = req.body.sessionId || null;
+  const sessionId = (req.body && req.body.sessionId) || null;
+
+  // Skip tracking if origin is an internal admin/auth route
+  const bodyPath = (req.body && (req.body.path || req.body.page)) || '';
+  let refPath = '';
+  try {
+    if (req.headers.referer) refPath = new URL(req.headers.referer).pathname;
+  } catch (_) {}
+  const originPath = bodyPath || refPath;
+  if (isInternalAdminPath(originPath)) {
+    return res.json({ status: 'ignored', message: 'Internal route, not tracked' });
+  }
   // Always use live PK time for timestamp (native)
   const timestamp = formatPKTime(new Date());
   // Prevent duplicate user entry for same sessionId and ip
