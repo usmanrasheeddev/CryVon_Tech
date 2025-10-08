@@ -81,7 +81,15 @@ export default function AdminActivitiesPage() {
         <h1 style={{ fontSize: 22, fontWeight: 700 }}>Admin Activities</h1>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <span style={{ fontSize: 14, opacity: 0.9 }}>{email}</span>
-          <form method="post" onSubmit={(e) => { e.preventDefault(); fetch(`${backendUrl}/auth/admin2/logout`, { method: 'POST', ...authOptions() }).then(() => { localStorage.removeItem('admin2_jwt'); window.location.href='/admin2/login'; }); }}>
+          <form method="post" onSubmit={(e) => { 
+            e.preventDefault(); 
+            fetch(`${backendUrl}/auth/admin2/logout`, { method: 'POST', ...authOptions() })
+              .then(() => { 
+                localStorage.removeItem('admin2_jwt'); 
+                window.location.replace('/admin2/login'); 
+                setTimeout(() => window.location.reload(), 100); // force reload for full state clear
+              }); 
+          }}>
             <button style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', borderRadius: 8, border: '1px solid #7f1d1d' }}>Logout</button>
           </form>
         </div>
