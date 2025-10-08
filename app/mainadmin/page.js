@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import AdminActivitiesPage from '../admin2/page';
+import AdminActivitiesPage from '../components/AdminActivitiesPage';
 
 export default function MainAdminPage() {
   return <AdminActivitiesPage />;
