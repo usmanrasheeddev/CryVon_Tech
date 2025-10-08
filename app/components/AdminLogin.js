@@ -43,6 +43,7 @@ export default function AdminLogin({ onLogin }) {
       }
       
       try { if (data.token) localStorage.setItem('admin_jwt', data.token); } catch (_) {}
+      try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem('cv_admin_session', '1'); } catch (_) {}
       
       // Show welcome screen before proceeding
       setUserEmail(data.email);

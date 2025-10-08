@@ -39,9 +39,23 @@ export default function AdminPage() {
         } catch (_) {}
         try { localStorage.removeItem('admin_jwt'); } catch (_) {}
         try { localStorage.removeItem('admin2_jwt'); } catch (_) {}
+        try { sessionStorage.removeItem('cv_admin_session'); } catch (_) {}
         if (mounted) setChecking(false);
         return;
       }
+
+      // If there is no session marker (user closed page without logging out), force login
+      try {
+        const hasSession = (typeof sessionStorage !== 'undefined') && !!sessionStorage.getItem('cv_admin_session');
+        if (!hasSession) {
+          // Clear any tokens/cookies implicitly and show login
+          try { await fetch(`${backendUrl}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch (_) {}
+          try { localStorage.removeItem('admin_jwt'); } catch (_) {}
+          try { localStorage.removeItem('admin2_jwt'); } catch (_) {}
+          if (mounted) setChecking(false);
+          return;
+        }
+      } catch (_) {}
 
       try {
         const res = await fetch(`${backendUrl}/auth/me`, authOptions());
