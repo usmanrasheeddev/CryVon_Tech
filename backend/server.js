@@ -66,10 +66,14 @@ function getClientIp(req) {
   return req.ip || req.connection?.remoteAddress || req.socket?.remoteAddress || '';
 }
 
-// MongoDB connection
-mongoose.connect(MONGO_URI, {})
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.error('MongoDB connection error:', err));
+// MongoDB connection (optional for local testing)
+if (MONGO_URI) {
+  mongoose.connect(MONGO_URI, {})
+    .then(() => console.log('MongoDB connected'))
+    .catch(err => console.error('MongoDB connection error:', err));
+} else {
+  console.warn('MONGO_URI not set — skipping MongoDB connection. Running without DB for local/testing. Some features may be disabled.');
+}
 
 // Schemas
 const UserEntrySchema = new mongoose.Schema({

@@ -22,16 +22,42 @@ export default function AdminPage() {
 
   useEffect(() => {
     let mounted = true;
-    fetch(`${backendUrl}/auth/me`, authOptions())
-      .then(async (res) => {
+
+    // Detect a full page reload (not SPA navigation). If it's a reload, force logout so refresh logs out the admin.
+    const navEntries = (typeof performance !== 'undefined' && performance.getEntriesByType)
+      ? performance.getEntriesByType('navigation')
+      : null;
+    const navType = navEntries && navEntries[0] && navEntries[0].type
+      ? navEntries[0].type
+      : (typeof performance !== 'undefined' && performance.navigation && performance.navigation.type === 1 ? 'reload' : 'navigate');
+
+    (async () => {
+      if (navType === 'reload') {
+        try {
+          // Attempt server-side logout to clear cookie
+          await fetch(`${backendUrl}/auth/logout`, { method: 'POST', credentials: 'include' });
+        } catch (_) {}
+        try { localStorage.removeItem('admin_jwt'); } catch (_) {}
+        try { localStorage.removeItem('admin2_jwt'); } catch (_) {}
+        if (mounted) setChecking(false);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${backendUrl}/auth/me`, authOptions());
         if (!mounted) return;
         if (res.ok) {
           const data = await res.json();
           setEmail(data.email);
           setLoggedIn(true);
         }
-      })
-      .finally(() => mounted && setChecking(false));
+      } catch (_) {
+        // ignore network errors; will show login
+      } finally {
+        if (mounted) setChecking(false);
+      }
+    })();
+
     return () => { mounted = false; };
   }, []);
 
