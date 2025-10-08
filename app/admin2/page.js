@@ -45,6 +45,25 @@ export default function AdminActivitiesPage() {
   useEffect(() => {
     let mounted = true;
     (async () => {
+      // Detect a full page reload (not SPA navigation). If it's a reload, force logout so refresh logs out the admin2 user.
+      const navEntries = (typeof performance !== 'undefined' && performance.getEntriesByType)
+        ? performance.getEntriesByType('navigation')
+        : null;
+      const navType = navEntries && navEntries[0] && navEntries[0].type
+        ? navEntries[0].type
+        : (typeof performance !== 'undefined' && performance.navigation && performance.navigation.type === 1 ? 'reload' : 'navigate');
+
+      if (navType === 'reload') {
+        try { await fetch(`${backendUrl}/auth/admin2/logout`, { method: 'POST', credentials: 'include' }); } catch (_) {}
+        try { localStorage.removeItem('admin2_jwt'); } catch (_) {}
+        try { localStorage.removeItem('admin_jwt'); } catch (_) {}
+        try { sessionStorage.removeItem('cv_admin2_session'); } catch (_) {}
+        if (mounted) {
+          setError('Unauthorized');
+          setChecking(false);
+        }
+        return;
+      }
       try {
         const hasSession = (typeof sessionStorage !== 'undefined') && !!sessionStorage.getItem('cv_admin2_session');
         if (!hasSession) {
