@@ -724,6 +724,62 @@ function AdminDashboard(param) {
     const [toast, setToast] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null); // { type: 'success'|'error', message }
     const [isFullAdmin, setIsFullAdmin] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     // Helper functions
+    const TrashIcon = (param)=>{
+        let { size = 14 } = param;
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+            xmlns: "http://www.w3.org/2000/svg",
+            width: size,
+            height: size,
+            viewBox: "0 0 24 24",
+            fill: "none",
+            stroke: "currentColor",
+            strokeWidth: "2",
+            strokeLinecap: "round",
+            strokeLinejoin: "round",
+            "aria-hidden": "true",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polyline", {
+                    points: "3 6 5 6 21 6"
+                }, void 0, false, {
+                    fileName: "[project]/app/components/AdminDashboard.js",
+                    lineNumber: 66,
+                    columnNumber: 7
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                    d: "M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"
+                }, void 0, false, {
+                    fileName: "[project]/app/components/AdminDashboard.js",
+                    lineNumber: 67,
+                    columnNumber: 7
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                    d: "M10 11v6"
+                }, void 0, false, {
+                    fileName: "[project]/app/components/AdminDashboard.js",
+                    lineNumber: 68,
+                    columnNumber: 7
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                    d: "M14 11v6"
+                }, void 0, false, {
+                    fileName: "[project]/app/components/AdminDashboard.js",
+                    lineNumber: 69,
+                    columnNumber: 7
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                    d: "M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"
+                }, void 0, false, {
+                    fileName: "[project]/app/components/AdminDashboard.js",
+                    lineNumber: 70,
+                    columnNumber: 7
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/app/components/AdminDashboard.js",
+            lineNumber: 65,
+            columnNumber: 5
+        }, this);
+    };
     // Parse backend timestamps, including PK-formatted strings like "DD-MM-YYYY, HH:mm:ss"
     function parseTimestamp(ts) {
         if (!ts) return null;
@@ -894,33 +950,13 @@ function AdminDashboard(param) {
                 "AdminDashboard.useEffect": async ()=>{
                     try {
                         const res = await fetch("".concat(backendUrl, "/auth/me"), authOptions());
-                        if (res && res.ok) {
-                            const data = await res.json();
-                            // Accept multiple possible shapes from different envs
-                            const isAdminResp = data && (data.isAdmin || data.admin || data.role === 'admin' || Array.isArray(data.roles) && data.roles.includes('admin'));
-                            if (isAdminResp) {
-                                setIsFullAdmin(true);
-                                return;
-                            }
-                        }
+                        if (!res.ok) return;
+                        const data = await res.json();
+                        // backend may return role or isAdmin flag
+                        if (data && (data.role === 'admin' || data.isAdmin)) setIsFullAdmin(true);
                     } catch (e) {
-                    // ignore network errors
+                    // ignore
                     }
-                    // Fallbacks: if a JWT exists in localStorage assume admin in some deployments
-                    try {
-                        const t = localStorage.getItem('admin_jwt');
-                        if (t) {
-                            setIsFullAdmin(true);
-                            return;
-                        }
-                    } catch (_) {}
-                    // As a last resort, if the auth cookie exists (server-side login via cookie), assume admin
-                    try {
-                        const cookies = document.cookie || '';
-                        if (cookies.includes('admintoken=') || cookies.includes('admin2token=')) {
-                            setIsFullAdmin(true);
-                        }
-                    } catch (_) {}
                 }
             })["AdminDashboard.useEffect"]();
         }
@@ -1095,14 +1131,14 @@ function AdminDashboard(param) {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(FontAwesomeLoader, {}, void 0, false, {
                 fileName: "[project]/app/components/AdminDashboard.js",
-                lineNumber: 421,
+                lineNumber: 408,
                 columnNumber: 3
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("style", {
                 children: "\n        * {\n\n          margin: 0;\n          padding: 0;\n          box-sizing: border-box;\n          font-family: 'Segoe UI', system-ui, sans-serif;\n        }\n        \n        .admin-container {\n          display: flex;\n          min-height: 100vh;\n          background: #f8fafc;\n          transition: all 0.3s ease;\n        }\n        \n        .dark-mode {\n          background: #0f172a !important;\n          color: #e2e8f0;\n        }\n        \n        /* Sidebar */\n        .sidebar {\n          width: 260px;\n          background: #1e293b;\n          color: white;\n          position: fixed;\n          height: 100vh;\n          transition: all 0.3s ease;\n          z-index: 1000;\n          border-right: 1px solid #334155;\n          transform: translateX(0);\n        }\n        \n        .sidebar-header {\n          padding: 24px;\n          display: flex;\n          align-items: center;\n          gap: 12px;\n          border-bottom: 1px solid #334155;\n        }\n        \n        .sidebar-header h2 {\n          font-size: 1.4rem;\n          font-weight: 600;\n          background: linear-gradient(135deg, #60a5fa, #3b82f6);\n          -webkit-background-clip: text;\n          -webkit-text-fill-color: transparent;\n        }\n        \n        .sidebar-menu {\n          padding: 20px 0;\n        }\n        \n        .menu-item {\n          padding: 14px 24px;\n          display: flex;\n          align-items: center;\n          gap: 12px;\n          cursor: pointer;\n          transition: all 0.2s ease;\n          border-left: 3px solid transparent;\n          color: #cbd5e1;\n        }\n        \n        .menu-item:hover {\n          background: #334155;\n          color: white;\n        }\n        \n        .menu-item.active {\n          background: #334155;\n          border-left-color: #3b82f6;\n          color: white;\n        }\n        \n        .menu-item i {\n          width: 20px;\n          text-align: center;\n        }\n        \n        /* Mobile Sidebar Overlay */\n        .sidebar-overlay {\n          position: fixed;\n          top: 0;\n          left: 0;\n          right: 0;\n          bottom: 0;\n          background: rgba(0, 0, 0, 0.5);\n          z-index: 999;\n          display: none;\n        }\n        \n        .sidebar-overlay.active {\n          display: block;\n        }\n        \n        /* Main Content */\n        .main-content {\n          flex: 1;\n          margin-left: 260px;\n          transition: all 0.3s ease;\n          width: calc(100% - 260px);\n        }\n        \n        /* Header */\n        .header {\n          height: 70px;\n          background: white;\n          border-bottom: 1px solid #e2e8f0;\n          display: flex;\n          align-items: center;\n          justify-content: space-between;\n          padding: 0 24px;\n          position: sticky;\n          top: 0;\n          z-index: 100;\n        }\n        \n        .dark-mode .header {\n          background: #1e293b;\n          border-bottom-color: #334155;\n        }\n        \n        .header-left {\n          display: flex;\n          align-items: center;\n          gap: 16px;\n        }\n        \n        .menu-toggle {\n          display: none;\n          background: none;\n          border: none;\n          font-size: 1.2rem;\n          color: #64748b;\n          cursor: pointer;\n          padding: 8px;\n          border-radius: 8px;\n          transition: all 0.2s ease;\n        }\n        \n        .menu-toggle:hover {\n          background: #f1f5f9;\n          color: #374151;\n        }\n        \n        .dark-mode .menu-toggle {\n          color: #94a3b8;\n        }\n        \n        .dark-mode .menu-toggle:hover {\n          background: #334155;\n          color: #e2e8f0;\n        }\n        \n        .header-left h1 {\n          font-size: 1.5rem;\n          font-weight: 600;\n          color: #1e293b;\n        }\n        \n        .dark-mode .header-left h1 {\n          color: #f1f5f9;\n        }\n        \n        .header-right {\n          display: flex;\n          align-items: center;\n          gap: 16px;\n        }\n        \n        .user-profile {\n          display: flex;\n          align-items: center;\n          gap: 12px;\n          padding: 8px 16px;\n          border-radius: 12px;\n          background: #f8fafc;\n        }\n        \n        .dark-mode .user-profile {\n          background: #334155;\n        }\n        \n        .user-avatar {\n          width: 40px;\n          height: 40px;\n          border-radius: 50%;\n          background: linear-gradient(135deg, #3b82f6, #1d4ed8);\n          display: flex;\n          align-items: center;\n          justify-content: center;\n          color: white;\n          font-weight: 600;\n          font-size: 0.9rem;\n        }\n        \n        .user-info {\n          line-height: 1.4;\n        }\n        \n        .user-name {\n          font-weight: 600;\n          font-size: 0.9rem;\n          color: #2563eb; /* blue-600 */\n        }\n\n        .user-role {\n          font-size: 0.8rem;\n          color: #64748b;\n        }\n\n        /* Lighter blue in dark mode for better contrast */\n        .dark-mode .user-name {\n          color: #60a5fa; /* blue-400 */\n        }\n\n        .dark-mode .user-role {\n          color: #94a3b8;\n        }\n        \n        /* Content Area */\n        .content {\n          padding: 24px;\n        }\n        \n        /* Dashboard Cards */\n        .dashboard-cards {\n          display: grid;\n          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));\n          gap: 20px;\n          margin-bottom: 32px;\n        }\n        \n        .card {\n          background: white;\n          border-radius: 16px;\n          padding: 20px;\n          transition: all 0.3s ease;\n          border: 1px solid #e2e8f0;\n          cursor: pointer;\n        }\n        \n        .card:hover {\n          transform: translateY(-4px);\n          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);\n        }\n        \n        .dark-mode .card {\n          background: #1e293b;\n          border-color: #334155;\n        }\n        \n        .card-header {\n          display: flex;\n          align-items: center;\n          justify-content: space-between;\n          margin-bottom: 16px;\n        }\n        \n        .card-icon {\n          width: 50px;\n          height: 50px;\n          border-radius: 12px;\n          display: flex;\n          align-items: center;\n          justify-content: center;\n          font-size: 1.3rem;\n          color: white;\n        }\n        \n        .card-icon.user {\n          background: linear-gradient(135deg, #3b82f6, #1d4ed8);\n        }\n        \n        .card-icon.visit {\n          background: linear-gradient(135deg, #ec4899, #be185d);\n        }\n        \n        .card-icon.contact {\n          background: linear-gradient(135deg, #06b6d4, #0891b2);\n        }\n        \n        .card-content h3 {\n          font-size: 1.8rem;\n          font-weight: 700;\n          margin-bottom: 4px;\n          color: #1e293b;\n        }\n        \n        .dark-mode .card-content h3 {\n          color: #f1f5f9;\n        }\n        \n        .card-content p {\n          color: #64748b;\n          font-size: 0.9rem;\n        }\n        \n        .dark-mode .card-content p {\n          color: #94a3b8;\n        }\n        \n        /* Data Sections */\n        .data-sections {\n          display: grid;\n          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));\n          gap: 20px;\n          margin-bottom: 32px;\n        }\n        \n        .data-card {\n          background: white;\n          border-radius: 16px;\n          border: 1px solid #e2e8f0;\n          overflow: hidden;\n        }\n        \n        .dark-mode .data-card {\n          background: #1e293b;\n          border-color: #334155;\n        }\n        \n        .data-card-header {\n          padding: 20px;\n          border-bottom: 1px solid #e2e8f0;\n          display: flex;\n          align-items: center;\n          justify-content: space-between;\n          flex-wrap: wrap;\n          gap: 12px;\n        }\n        \n        .dark-mode .data-card-header {\n          border-bottom-color: #334155;\n        }\n        \n        .data-card-header h3 {\n          font-size: 1.1rem;\n          font-weight: 600;\n          color: #1e293b;\n          display: flex;\n          align-items: center;\n          gap: 8px;\n        }\n        \n        .dark-mode .data-card-header h3 {\n          color: #f1f5f9;\n        }\n        \n        .data-card-content {\n          padding: 0;\n          max-height: 400px;\n          overflow-y: auto;\n        }\n        \n        .data-item {\n          padding: 16px 20px;\n          border-bottom: 1px solid #f1f5f9;\n          transition: all 0.2s ease;\n        }\n        \n        .dark-mode .data-item {\n          border-bottom-color: #334155;\n        }\n        \n        .data-item:hover {\n          background: #f8fafc;\n        }\n        \n        .dark-mode .data-item:hover {\n          background: #334155;\n        }\n        \n        .data-item:last-child {\n          border-bottom: none;\n        }\n        \n        .data-item-header {\n          display: flex;\n          justify-content: space-between;\n          align-items: flex-start;\n          margin-bottom: 8px;\n          gap: 12px;\n          flex-wrap: wrap;\n        }\n        \n        .data-item-title {\n          font-weight: 600;\n          color: #1e293b;\n          flex: 1;\n          word-break: break-all;\n        }\n        \n        .dark-mode .data-item-title {\n          color: #f1f5f9;\n        }\n        \n        .data-item-time {\n          font-size: 0.75rem;\n          color: #64748b;\n          white-space: nowrap;\n        }\n        \n        .dark-mode .data-item-time {\n          color: #94a3b8;\n        }\n        \n        .data-item-details {\n          font-size: 0.8rem;\n          color: #64748b;\n          line-height: 1.5;\n          word-break: break-word;\n        }\n        \n        .dark-mode .data-item-details {\n          color: #94a3b8;\n        }\n        \n        /* Chart */\n        .chart-container {\n          background: white;\n          border-radius: 16px;\n          padding: 20px;\n          border: 1px solid #e2e8f0;\n          height: 400px;\n        }\n        \n        .dark-mode .chart-container {\n          background: #1e293b;\n          border-color: #334155;\n        }\n        \n        .chart-header {\n          display: flex;\n          align-items: center;\n          justify-content: space-between;\n          margin-bottom: 20px;\n          flex-wrap: wrap;\n          gap: 12px;\n        }\n        \n        .chart-header h3 {\n          font-size: 1.1rem;\n          font-weight: 600;\n          color: #1e293b;\n        }\n        \n        .dark-mode .chart-header h3 {\n          color: #f1f5f9;\n        }\n        \n        .chart-wrapper {\n          position: relative;\n          height: 300px;\n          width: 100%;\n        }\n        \n        /* Buttons and Inputs */\n        .btn-refresh {\n          padding: 8px 12px;\n          border: 1px solid #e2e8f0;\n          background: white;\n          border-radius: 8px;\n          cursor: pointer;\n          transition: all 0.2s ease;\n          color: #64748b;\n          font-size: 0.8rem;\n        }\n        \n        .btn-refresh:hover {\n          background: #f8fafc;\n          color: #374151;\n        }\n        \n        .dark-mode .btn-refresh {\n          background: #334155;\n          border-color: #475569;\n          color: #94a3b8;\n        }\n        \n        .dark-mode .btn-refresh:hover {\n          background: #475569;\n          color: #e2e8f0;\n        }\n        \n        input, select {\n          padding: 8px 12px;\n          border: 1px solid #e2e8f0;\n          border-radius: 8px;\n          background: white;\n          color: #1e293b;\n          font-size: 0.85rem;\n          min-width: 120px;\n        }\n        \n        .dark-mode input, .dark-mode select {\n          background: #334155;\n          border-color: #475569;\n          color: #e2e8f0;\n        }\n        \n        /* Search Container */\n        .search-container {\n          display: flex;\n          gap: 8px;\n          align-items: center;\n          flex-wrap: wrap;\n        }\n        \n        /* Empty State */\n        .empty-state {\n          text-align: center;\n          padding: 48px 20px;\n          color: #64748b;\n        }\n        \n        .dark-mode .empty-state {\n          color: #94a3b8;\n        }\n        \n        .empty-state i {\n          font-size: 2.5rem;\n          margin-bottom: 16px;\n          opacity: 0.5;\n        }\n        \n        /* Animations */\n        .spin {\n          animation: spin 0.8s linear infinite;\n        }\n        \n        @keyframes spin {\n          0% { transform: rotate(0deg); }\n          100% { transform: rotate(360deg); }\n        }\n        \n        .fade-in {\n          animation: fadeIn 0.5s ease forwards;\n        }\n        \n        @keyframes fadeIn {\n          from { opacity: 0; transform: translateY(20px); }\n          to { opacity: 1; transform: translateY(0); }\n        }\n        \n        .delay-1 { animation-delay: 0.1s; }\n        .delay-2 { animation-delay: 0.2s; }\n        .delay-3 { animation-delay: 0.3s; }\n        .delay-4 { animation-delay: 0.4s; }\n        \n        /* Responsive Design */\n        @media (max-width: 1200px) {\n          .data-sections {\n            grid-template-columns: 1fr;\n          }\n        }\n        \n        @media (max-width: 1024px) {\n          .sidebar {\n            transform: translateX(-100%);\n          }\n          \n          .sidebar.mobile-open {\n            transform: translateX(0);\n          }\n          \n          .main-content {\n            margin-left: 0;\n            width: 100%;\n          }\n          \n          .menu-toggle {\n            display: block;\n          }\n          \n          .sidebar-overlay.active {\n            display: block;\n          }\n        }\n        \n        @media (max-width: 768px) {\n          .content {\n            padding: 16px;\n          }\n          \n          .header {\n            padding: 0 16px;\n            height: 60px;\n          }\n          \n          .dashboard-cards {\n            grid-template-columns: 1fr;\n            gap: 16px;\n          }\n          \n          .card {\n            padding: 16px;\n          }\n          \n          .card-icon {\n            width: 45px;\n            height: 45px;\n            font-size: 1.1rem;\n          }\n          \n          .card-content h3 {\n            font-size: 1.5rem;\n          }\n          \n          .data-card-header {\n            padding: 16px;\n            flex-direction: column;\n            align-items: flex-start;\n            gap: 12px;\n          }\n          \n          .search-container {\n            width: 100%;\n          }\n          \n          .search-container input {\n            flex: 1;\n            min-width: auto;\n          }\n          \n          .user-info {\n            display: none;\n          }\n          \n          .user-profile {\n            padding: 6px 12px;\n          }\n          \n          .chart-container {\n            padding: 16px;\n            height: 350px;\n          }\n          \n          .chart-wrapper {\n            height: 250px;\n          }\n          \n          .data-item {\n            padding: 12px 16px;\n          }\n          \n          .header-left h1 {\n            font-size: 1.3rem;\n          }\n        }\n        \n        @media (max-width: 480px) {\n          .content {\n            padding: 12px;\n          }\n          \n          .header {\n            padding: 0 12px;\n          }\n          \n          .card {\n            padding: 12px;\n          }\n          \n          .data-card-header {\n            padding: 12px;\n          }\n          \n          .data-item {\n            padding: 10px 12px;\n          }\n          \n          .chart-container {\n            padding: 12px;\n            height: 300px;\n          }\n          \n          .chart-wrapper {\n            height: 200px;\n          }\n          \n          input, select {\n            font-size: 0.8rem;\n            padding: 6px 10px;\n          }\n          \n          .btn-refresh {\n            padding: 6px 10px;\n          }\n        }\n        \n        @media (max-width: 360px) {\n          .dashboard-cards {\n            grid-template-columns: 1fr;\n          }\n          \n          .card-content h3 {\n            font-size: 1.3rem;\n          }\n          \n          .card-icon {\n            width: 40px;\n            height: 40px;\n            font-size: 1rem;\n          }\n        }\n      "
             }, void 0, false, {
                 fileName: "[project]/app/components/AdminDashboard.js",
-                lineNumber: 422,
+                lineNumber: 409,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1113,7 +1149,7 @@ function AdminDashboard(param) {
                         onClick: ()=>setSidebarOpen(false)
                     }, void 0, false, {
                         fileName: "[project]/app/components/AdminDashboard.js",
-                        lineNumber: 1134,
+                        lineNumber: 1121,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1126,20 +1162,20 @@ function AdminDashboard(param) {
                                         className: "fas fa-chart-line fa-lg"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1142,
+                                        lineNumber: 1129,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                         children: "Analytics"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1143,
+                                        lineNumber: 1130,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                lineNumber: 1141,
+                                lineNumber: 1128,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1178,31 +1214,31 @@ function AdminDashboard(param) {
                                                 className: item.icon
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1159,
+                                                lineNumber: 1146,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: item.label
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1160,
+                                                lineNumber: 1147,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, item.id, true, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1154,
+                                        lineNumber: 1141,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                lineNumber: 1146,
+                                lineNumber: 1133,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/components/AdminDashboard.js",
-                        lineNumber: 1140,
+                        lineNumber: 1127,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1221,12 +1257,12 @@ function AdminDashboard(param) {
                                                     className: "fas fa-bars"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                    lineNumber: 1175,
+                                                    lineNumber: 1162,
                                                     columnNumber: 17
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1171,
+                                                lineNumber: 1158,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -1239,13 +1275,13 @@ function AdminDashboard(param) {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1177,
+                                                lineNumber: 1164,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1170,
+                                        lineNumber: 1157,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1259,7 +1295,7 @@ function AdminDashboard(param) {
                                                         children: "AD"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1188,
+                                                        lineNumber: 1175,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1270,7 +1306,7 @@ function AdminDashboard(param) {
                                                                 children: email || 'Admin User'
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1190,
+                                                                lineNumber: 1177,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1278,19 +1314,19 @@ function AdminDashboard(param) {
                                                                 children: "Administrator"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1191,
+                                                                lineNumber: 1178,
                                                                 columnNumber: 19
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1189,
+                                                        lineNumber: 1176,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1187,
+                                                lineNumber: 1174,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -1327,29 +1363,29 @@ function AdminDashboard(param) {
                                                         className: "fas fa-sign-out-alt"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1212,
+                                                        lineNumber: 1199,
                                                         columnNumber: 19
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                    lineNumber: 1211,
+                                                    lineNumber: 1198,
                                                     columnNumber: 17
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1194,
+                                                lineNumber: 1181,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1186,
+                                        lineNumber: 1173,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                lineNumber: 1169,
+                                lineNumber: 1156,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1372,17 +1408,17 @@ function AdminDashboard(param) {
                                                                         className: "fas fa-user"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1227,
+                                                                        lineNumber: 1214,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1226,
+                                                                    lineNumber: 1213,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1225,
+                                                                lineNumber: 1212,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1392,26 +1428,26 @@ function AdminDashboard(param) {
                                                                         children: userCount
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1231,
+                                                                        lineNumber: 1218,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                         children: "Total User Entries"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1232,
+                                                                        lineNumber: 1219,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1230,
+                                                                lineNumber: 1217,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1224,
+                                                        lineNumber: 1211,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1426,17 +1462,17 @@ function AdminDashboard(param) {
                                                                         className: "fas fa-eye"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1239,
+                                                                        lineNumber: 1226,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1238,
+                                                                    lineNumber: 1225,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1237,
+                                                                lineNumber: 1224,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1446,26 +1482,26 @@ function AdminDashboard(param) {
                                                                         children: visitCount
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1243,
+                                                                        lineNumber: 1230,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                         children: "Total Page Visits"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1244,
+                                                                        lineNumber: 1231,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1242,
+                                                                lineNumber: 1229,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1236,
+                                                        lineNumber: 1223,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1480,17 +1516,17 @@ function AdminDashboard(param) {
                                                                         className: "fas fa-envelope"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1251,
+                                                                        lineNumber: 1238,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1250,
+                                                                    lineNumber: 1237,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1249,
+                                                                lineNumber: 1236,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1500,32 +1536,32 @@ function AdminDashboard(param) {
                                                                         children: contactCount
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1255,
+                                                                        lineNumber: 1242,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                         children: "Contact Submissions"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1256,
+                                                                        lineNumber: 1243,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1254,
+                                                                lineNumber: 1241,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1248,
+                                                        lineNumber: 1235,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1223,
+                                                lineNumber: 1210,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1543,14 +1579,14 @@ function AdminDashboard(param) {
                                                                                 className: "fas fa-users"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1264,
+                                                                                lineNumber: 1251,
                                                                                 columnNumber: 27
                                                                             }, this),
                                                                             " User Entries"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1264,
+                                                                        lineNumber: 1251,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1568,12 +1604,12 @@ function AdminDashboard(param) {
                                                                                     className: "fas fa-sync-alt".concat(refreshingUser ? ' spin' : '')
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                    lineNumber: 1267,
+                                                                                    lineNumber: 1254,
                                                                                     columnNumber: 27
                                                                                 }, this)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1266,
+                                                                                lineNumber: 1253,
                                                                                 columnNumber: 25
                                                                             }, this),
                                                                             isFullAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1586,31 +1622,39 @@ function AdminDashboard(param) {
                                                                                 style: {
                                                                                     padding: '6px 8px'
                                                                                 },
-                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
-                                                                                    className: "fas fa-trash-alt",
+                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                                     style: {
-                                                                                        color: '#ef4444'
-                                                                                    }
+                                                                                        color: '#ef4444',
+                                                                                        display: 'inline-flex',
+                                                                                        alignItems: 'center'
+                                                                                    },
+                                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TrashIcon, {
+                                                                                        size: 14
+                                                                                    }, void 0, false, {
+                                                                                        fileName: "[project]/app/components/AdminDashboard.js",
+                                                                                        lineNumber: 1263,
+                                                                                        columnNumber: 110
+                                                                                    }, this)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                    lineNumber: 1276,
+                                                                                    lineNumber: 1263,
                                                                                     columnNumber: 29
                                                                                 }, this)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1270,
+                                                                                lineNumber: 1257,
                                                                                 columnNumber: 27
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1265,
+                                                                        lineNumber: 1252,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1263,
+                                                                lineNumber: 1250,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1623,20 +1667,20 @@ function AdminDashboard(param) {
                                                                             className: "fas fa-users"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1284,
+                                                                            lineNumber: 1271,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                             children: "No user entries yet"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1285,
+                                                                            lineNumber: 1272,
                                                                             columnNumber: 27
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1283,
+                                                                    lineNumber: 1270,
                                                                     columnNumber: 25
                                                                 }, this) : userEntries.map((entry, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                         className: "data-item",
@@ -1649,7 +1693,7 @@ function AdminDashboard(param) {
                                                                                         children: entry.ip
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1291,
+                                                                                        lineNumber: 1278,
                                                                                         columnNumber: 31
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1657,13 +1701,13 @@ function AdminDashboard(param) {
                                                                                         children: formatTimestamp(entry.timestamp)
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1292,
+                                                                                        lineNumber: 1279,
                                                                                         columnNumber: 31
                                                                                     }, this)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1290,
+                                                                                lineNumber: 1277,
                                                                                 columnNumber: 29
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1671,24 +1715,24 @@ function AdminDashboard(param) {
                                                                                 children: "User activity recorded"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1294,
+                                                                                lineNumber: 1281,
                                                                                 columnNumber: 29
                                                                             }, this)
                                                                         ]
                                                                     }, idx, true, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1289,
+                                                                        lineNumber: 1276,
                                                                         columnNumber: 27
                                                                     }, this))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1281,
+                                                                lineNumber: 1268,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1262,
+                                                        lineNumber: 1249,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1703,14 +1747,14 @@ function AdminDashboard(param) {
                                                                                 className: "fas fa-globe"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1303,
+                                                                                lineNumber: 1290,
                                                                                 columnNumber: 27
                                                                             }, this),
                                                                             " Page Visits"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1303,
+                                                                        lineNumber: 1290,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1728,12 +1772,12 @@ function AdminDashboard(param) {
                                                                                     className: "fas fa-sync-alt".concat(refreshingVisit ? ' spin' : '')
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                    lineNumber: 1306,
+                                                                                    lineNumber: 1293,
                                                                                     columnNumber: 27
                                                                                 }, this)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1305,
+                                                                                lineNumber: 1292,
                                                                                 columnNumber: 25
                                                                             }, this),
                                                                             isFullAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1746,31 +1790,39 @@ function AdminDashboard(param) {
                                                                                 style: {
                                                                                     padding: '6px 8px'
                                                                                 },
-                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
-                                                                                    className: "fas fa-trash-alt",
+                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                                     style: {
-                                                                                        color: '#ef4444'
-                                                                                    }
+                                                                                        color: '#ef4444',
+                                                                                        display: 'inline-flex',
+                                                                                        alignItems: 'center'
+                                                                                    },
+                                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TrashIcon, {
+                                                                                        size: 14
+                                                                                    }, void 0, false, {
+                                                                                        fileName: "[project]/app/components/AdminDashboard.js",
+                                                                                        lineNumber: 1302,
+                                                                                        columnNumber: 110
+                                                                                    }, this)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                    lineNumber: 1315,
+                                                                                    lineNumber: 1302,
                                                                                     columnNumber: 29
                                                                                 }, this)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1309,
+                                                                                lineNumber: 1296,
                                                                                 columnNumber: 27
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1304,
+                                                                        lineNumber: 1291,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1302,
+                                                                lineNumber: 1289,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1783,20 +1835,20 @@ function AdminDashboard(param) {
                                                                             className: "fas fa-eye"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1323,
+                                                                            lineNumber: 1310,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                             children: "No page visits yet"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1324,
+                                                                            lineNumber: 1311,
                                                                             columnNumber: 27
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1322,
+                                                                    lineNumber: 1309,
                                                                     columnNumber: 25
                                                                 }, this) : pageVisits.map((entry, idx)=>{
                                                                     const pageName = pageNameMap[entry.page] || entry.page;
@@ -1811,7 +1863,7 @@ function AdminDashboard(param) {
                                                                                         children: pageName
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1332,
+                                                                                        lineNumber: 1319,
                                                                                         columnNumber: 33
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1819,13 +1871,13 @@ function AdminDashboard(param) {
                                                                                         children: formatTimestamp(entry.timestamp)
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1333,
+                                                                                        lineNumber: 1320,
                                                                                         columnNumber: 33
                                                                                     }, this)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1331,
+                                                                                lineNumber: 1318,
                                                                                 columnNumber: 31
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1835,7 +1887,7 @@ function AdminDashboard(param) {
                                                                                         children: "IP:"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1336,
+                                                                                        lineNumber: 1323,
                                                                                         columnNumber: 33
                                                                                     }, this),
                                                                                     " ",
@@ -1845,7 +1897,7 @@ function AdminDashboard(param) {
                                                                                         children: "Duration:"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1336,
+                                                                                        lineNumber: 1323,
                                                                                         columnNumber: 67
                                                                                     }, this),
                                                                                     " ",
@@ -1853,25 +1905,25 @@ function AdminDashboard(param) {
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1335,
+                                                                                lineNumber: 1322,
                                                                                 columnNumber: 31
                                                                             }, this)
                                                                         ]
                                                                     }, idx, true, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1330,
+                                                                        lineNumber: 1317,
                                                                         columnNumber: 29
                                                                     }, this);
                                                                 })
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1320,
+                                                                lineNumber: 1307,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1301,
+                                                        lineNumber: 1288,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1886,14 +1938,14 @@ function AdminDashboard(param) {
                                                                                 className: "fas fa-envelope"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1347,
+                                                                                lineNumber: 1334,
                                                                                 columnNumber: 27
                                                                             }, this),
                                                                             " Contact Submissions"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1347,
+                                                                        lineNumber: 1334,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1911,12 +1963,12 @@ function AdminDashboard(param) {
                                                                                     className: "fas fa-sync-alt".concat(refreshingContact ? ' spin' : '')
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                    lineNumber: 1350,
+                                                                                    lineNumber: 1337,
                                                                                     columnNumber: 27
                                                                                 }, this)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1349,
+                                                                                lineNumber: 1336,
                                                                                 columnNumber: 25
                                                                             }, this),
                                                                             isFullAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1929,31 +1981,39 @@ function AdminDashboard(param) {
                                                                                 style: {
                                                                                     padding: '6px 8px'
                                                                                 },
-                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
-                                                                                    className: "fas fa-trash-alt",
+                                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                                     style: {
-                                                                                        color: '#ef4444'
-                                                                                    }
+                                                                                        color: '#ef4444',
+                                                                                        display: 'inline-flex',
+                                                                                        alignItems: 'center'
+                                                                                    },
+                                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TrashIcon, {
+                                                                                        size: 14
+                                                                                    }, void 0, false, {
+                                                                                        fileName: "[project]/app/components/AdminDashboard.js",
+                                                                                        lineNumber: 1346,
+                                                                                        columnNumber: 110
+                                                                                    }, this)
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                    lineNumber: 1359,
+                                                                                    lineNumber: 1346,
                                                                                     columnNumber: 29
                                                                                 }, this)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1353,
+                                                                                lineNumber: 1340,
                                                                                 columnNumber: 27
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1348,
+                                                                        lineNumber: 1335,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1346,
+                                                                lineNumber: 1333,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1966,20 +2026,20 @@ function AdminDashboard(param) {
                                                                             className: "fas fa-envelope"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1367,
+                                                                            lineNumber: 1354,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                             children: "No contact submissions yet"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1368,
+                                                                            lineNumber: 1355,
                                                                             columnNumber: 27
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1366,
+                                                                    lineNumber: 1353,
                                                                     columnNumber: 25
                                                                 }, this) : contactSubmissions.map((entry, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                         className: "data-item",
@@ -1992,7 +2052,7 @@ function AdminDashboard(param) {
                                                                                         children: entry.name
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1374,
+                                                                                        lineNumber: 1361,
                                                                                         columnNumber: 31
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2000,13 +2060,13 @@ function AdminDashboard(param) {
                                                                                         children: formatTimestamp(entry.timestamp)
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1375,
+                                                                                        lineNumber: 1362,
                                                                                         columnNumber: 31
                                                                                     }, this)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1373,
+                                                                                lineNumber: 1360,
                                                                                 columnNumber: 29
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2016,21 +2076,21 @@ function AdminDashboard(param) {
                                                                                         children: "Email:"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1378,
+                                                                                        lineNumber: 1365,
                                                                                         columnNumber: 31
                                                                                     }, this),
                                                                                     " ",
                                                                                     entry.email,
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1378,
+                                                                                        lineNumber: 1365,
                                                                                         columnNumber: 68
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
                                                                                         children: "Message:"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                        lineNumber: 1379,
+                                                                                        lineNumber: 1366,
                                                                                         columnNumber: 31
                                                                                     }, this),
                                                                                     " ",
@@ -2038,30 +2098,30 @@ function AdminDashboard(param) {
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                                lineNumber: 1377,
+                                                                                lineNumber: 1364,
                                                                                 columnNumber: 29
                                                                             }, this)
                                                                         ]
                                                                     }, idx, true, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1372,
+                                                                        lineNumber: 1359,
                                                                         columnNumber: 27
                                                                     }, this))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1364,
+                                                                lineNumber: 1351,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1345,
+                                                        lineNumber: 1332,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1261,
+                                                lineNumber: 1248,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2074,7 +2134,7 @@ function AdminDashboard(param) {
                                                                 children: "Activity Overview"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1390,
+                                                                lineNumber: 1377,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -2086,7 +2146,7 @@ function AdminDashboard(param) {
                                                                         children: "Last 7 Days"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1392,
+                                                                        lineNumber: 1379,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2094,7 +2154,7 @@ function AdminDashboard(param) {
                                                                         children: "Last 30 Days"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1393,
+                                                                        lineNumber: 1380,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2102,19 +2162,19 @@ function AdminDashboard(param) {
                                                                         children: "Last 90 Days"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1394,
+                                                                        lineNumber: 1381,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1391,
+                                                                lineNumber: 1378,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1389,
+                                                        lineNumber: 1376,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2123,18 +2183,18 @@ function AdminDashboard(param) {
                                                             ref: chartRef
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                            lineNumber: 1398,
+                                                            lineNumber: 1385,
                                                             columnNumber: 21
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1397,
+                                                        lineNumber: 1384,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1388,
+                                                lineNumber: 1375,
                                                 columnNumber: 17
                                             }, this)
                                         ]
@@ -2151,14 +2211,14 @@ function AdminDashboard(param) {
                                                                 className: "fas fa-users"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1409,
+                                                                lineNumber: 1396,
                                                                 columnNumber: 23
                                                             }, this),
                                                             " User Management"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1409,
+                                                        lineNumber: 1396,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2170,7 +2230,7 @@ function AdminDashboard(param) {
                                                                 onChange: (e)=>setUserQuery(e.target.value)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1411,
+                                                                lineNumber: 1398,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2180,24 +2240,24 @@ function AdminDashboard(param) {
                                                                     className: "fas fa-sync-alt".concat(refreshingUser ? ' spin' : '')
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1417,
+                                                                    lineNumber: 1404,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1416,
+                                                                lineNumber: 1403,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1410,
+                                                        lineNumber: 1397,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1408,
+                                                lineNumber: 1395,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2211,20 +2271,20 @@ function AdminDashboard(param) {
                                                                 className: "fas fa-users"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1425,
+                                                                lineNumber: 1412,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                 children: "No users found"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1426,
+                                                                lineNumber: 1413,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1424,
+                                                        lineNumber: 1411,
                                                         columnNumber: 21
                                                     }, this) : filteredUsers.map((u, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                             className: "data-item",
@@ -2237,7 +2297,7 @@ function AdminDashboard(param) {
                                                                             children: u.ip
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1432,
+                                                                            lineNumber: 1419,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2245,13 +2305,13 @@ function AdminDashboard(param) {
                                                                             children: formatTimestamp(u.timestamp)
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1433,
+                                                                            lineNumber: 1420,
                                                                             columnNumber: 27
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1431,
+                                                                    lineNumber: 1418,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2269,30 +2329,30 @@ function AdminDashboard(param) {
                                                                         children: "Copy IP"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1436,
+                                                                        lineNumber: 1423,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1435,
+                                                                    lineNumber: 1422,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, i, true, {
                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                            lineNumber: 1430,
+                                                            lineNumber: 1417,
                                                             columnNumber: 23
                                                         }, this))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1421,
+                                                lineNumber: 1408,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1407,
+                                        lineNumber: 1394,
                                         columnNumber: 15
                                     }, this),
                                     activeView === 'analytics' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2305,7 +2365,7 @@ function AdminDashboard(param) {
                                                         children: "Analytics Overview"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1455,
+                                                        lineNumber: 1442,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -2317,7 +2377,7 @@ function AdminDashboard(param) {
                                                                 children: "Last 7 Days"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1457,
+                                                                lineNumber: 1444,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2325,7 +2385,7 @@ function AdminDashboard(param) {
                                                                 children: "Last 30 Days"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1458,
+                                                                lineNumber: 1445,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2333,19 +2393,19 @@ function AdminDashboard(param) {
                                                                 children: "Last 90 Days"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1459,
+                                                                lineNumber: 1446,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1456,
+                                                        lineNumber: 1443,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1454,
+                                                lineNumber: 1441,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2354,18 +2414,18 @@ function AdminDashboard(param) {
                                                     ref: chartRef
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                    lineNumber: 1463,
+                                                    lineNumber: 1450,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1462,
+                                                lineNumber: 1449,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1453,
+                                        lineNumber: 1440,
                                         columnNumber: 15
                                     }, this),
                                     activeView === 'messages' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2380,14 +2440,14 @@ function AdminDashboard(param) {
                                                                 className: "fas fa-envelope"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1472,
+                                                                lineNumber: 1459,
                                                                 columnNumber: 23
                                                             }, this),
                                                             " Messages"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1472,
+                                                        lineNumber: 1459,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2399,7 +2459,7 @@ function AdminDashboard(param) {
                                                                 onChange: (e)=>setMessageQuery(e.target.value)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1474,
+                                                                lineNumber: 1461,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2409,24 +2469,24 @@ function AdminDashboard(param) {
                                                                     className: "fas fa-sync-alt".concat(refreshingContact ? ' spin' : '')
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1480,
+                                                                    lineNumber: 1467,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1479,
+                                                                lineNumber: 1466,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1473,
+                                                        lineNumber: 1460,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1471,
+                                                lineNumber: 1458,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2439,20 +2499,20 @@ function AdminDashboard(param) {
                                                             className: "fas fa-envelope"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                            lineNumber: 1487,
+                                                            lineNumber: 1474,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                             children: "No messages found"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                            lineNumber: 1488,
+                                                            lineNumber: 1475,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                    lineNumber: 1486,
+                                                    lineNumber: 1473,
                                                     columnNumber: 21
                                                 }, this) : filteredMessages.map((m, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("details", {
                                                         className: "data-item",
@@ -2474,7 +2534,7 @@ function AdminDashboard(param) {
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1495,
+                                                                            lineNumber: 1482,
                                                                             columnNumber: 29
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2482,18 +2542,18 @@ function AdminDashboard(param) {
                                                                             children: m.timestamp
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1496,
+                                                                            lineNumber: 1483,
                                                                             columnNumber: 29
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                                    lineNumber: 1494,
+                                                                    lineNumber: 1481,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1493,
+                                                                lineNumber: 1480,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2506,21 +2566,21 @@ function AdminDashboard(param) {
                                                                         children: "Message:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1500,
+                                                                        lineNumber: 1487,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     " ",
                                                                     m.message,
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1500,
+                                                                        lineNumber: 1487,
                                                                         columnNumber: 64
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
                                                                         children: "IP:"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1501,
+                                                                        lineNumber: 1488,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     " ",
@@ -2528,24 +2588,24 @@ function AdminDashboard(param) {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1499,
+                                                                lineNumber: 1486,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, idx, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1492,
+                                                        lineNumber: 1479,
                                                         columnNumber: 23
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1484,
+                                                lineNumber: 1471,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1470,
+                                        lineNumber: 1457,
                                         columnNumber: 15
                                     }, this),
                                     activeView === 'settings' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2559,19 +2619,19 @@ function AdminDashboard(param) {
                                                             className: "fas fa-cog"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                            lineNumber: 1514,
+                                                            lineNumber: 1501,
                                                             columnNumber: 23
                                                         }, this),
                                                         " Settings"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                    lineNumber: 1514,
+                                                    lineNumber: 1501,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1513,
+                                                lineNumber: 1500,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2600,7 +2660,7 @@ function AdminDashboard(param) {
                                                                         children: "Dark Mode"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1520,
+                                                                        lineNumber: 1507,
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2612,13 +2672,13 @@ function AdminDashboard(param) {
                                                                         children: "Toggle dark mode appearance"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1521,
+                                                                        lineNumber: 1508,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1519,
+                                                                lineNumber: 1506,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -2651,12 +2711,12 @@ function AdminDashboard(param) {
                                                                             }
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                                                            lineNumber: 1534,
+                                                                            lineNumber: 1521,
                                                                             columnNumber: 27
                                                                         }, this)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1526,
+                                                                        lineNumber: 1513,
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2668,53 +2728,53 @@ function AdminDashboard(param) {
                                                                         }
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                                        lineNumber: 1545,
+                                                                        lineNumber: 1532,
                                                                         columnNumber: 25
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                                lineNumber: 1525,
+                                                                lineNumber: 1512,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                                        lineNumber: 1518,
+                                                        lineNumber: 1505,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/AdminDashboard.js",
-                                                    lineNumber: 1517,
+                                                    lineNumber: 1504,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                                lineNumber: 1516,
+                                                lineNumber: 1503,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1512,
+                                        lineNumber: 1499,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                lineNumber: 1219,
+                                lineNumber: 1206,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/components/AdminDashboard.js",
-                        lineNumber: 1167,
+                        lineNumber: 1154,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/components/AdminDashboard.js",
-                lineNumber: 1132,
+                lineNumber: 1119,
                 columnNumber: 7
             }, this),
             confirmOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2739,7 +2799,7 @@ function AdminDashboard(param) {
                         }
                     }, void 0, false, {
                         fileName: "[project]/app/components/AdminDashboard.js",
-                        lineNumber: 1564,
+                        lineNumber: 1551,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2762,7 +2822,7 @@ function AdminDashboard(param) {
                                 children: "Confirm delete"
                             }, void 0, false, {
                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                lineNumber: 1566,
+                                lineNumber: 1553,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2777,7 +2837,7 @@ function AdminDashboard(param) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                lineNumber: 1567,
+                                lineNumber: 1554,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2800,7 +2860,7 @@ function AdminDashboard(param) {
                                         children: "Cancel"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1573,
+                                        lineNumber: 1560,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2819,30 +2879,30 @@ function AdminDashboard(param) {
                                             className: "fas fa-spinner spin"
                                         }, void 0, false, {
                                             fileName: "[project]/app/components/AdminDashboard.js",
-                                            lineNumber: 1575,
+                                            lineNumber: 1562,
                                             columnNumber: 30
                                         }, this) : 'OK'
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/AdminDashboard.js",
-                                        lineNumber: 1574,
+                                        lineNumber: 1561,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/AdminDashboard.js",
-                                lineNumber: 1572,
+                                lineNumber: 1559,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/components/AdminDashboard.js",
-                        lineNumber: 1565,
+                        lineNumber: 1552,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/components/AdminDashboard.js",
-                lineNumber: 1563,
+                lineNumber: 1550,
                 columnNumber: 9
             }, this),
             toast && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2864,12 +2924,12 @@ function AdminDashboard(param) {
                     children: toast.message
                 }, void 0, false, {
                     fileName: "[project]/app/components/AdminDashboard.js",
-                    lineNumber: 1584,
+                    lineNumber: 1571,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/components/AdminDashboard.js",
-                lineNumber: 1583,
+                lineNumber: 1570,
                 columnNumber: 9
             }, this)
         ]
