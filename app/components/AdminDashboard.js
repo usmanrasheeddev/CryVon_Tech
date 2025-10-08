@@ -1188,6 +1188,7 @@ export default function AdminDashboard({ email }) {
                 }
                 try { localStorage.removeItem('admin_jwt'); } catch (_) {}
                 try { localStorage.removeItem('admin2_jwt'); } catch (_) {}
+                try { sessionStorage.removeItem('cv_admin_session'); } catch (_) {}
                 // Redirect to the admin login route and force a reload as a fallback
                 try {
                   window.location.replace('/admin');
