@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useState, useRef } from 'react';
 import { getBackendUrl } from "../lib/getBackendUrl";
 
@@ -56,6 +58,7 @@ export default function AdminDashboard({ email }) {
   const [confirmTarget, setConfirmTarget] = useState(null); // 'users' | 'visits' | 'contacts'
   const [deleting, setDeleting] = useState(false);
   const [toast, setToast] = useState(null); // { type: 'success'|'error', message }
+  const [isFullAdmin, setIsFullAdmin] = useState(false);
 
   // Helper functions
   // Parse backend timestamps, including PK-formatted strings like "DD-MM-YYYY, HH:mm:ss"
@@ -227,6 +230,18 @@ export default function AdminDashboard({ email }) {
     fetchUserEntries();
     fetchPageVisits();
     fetchContactSubmissions();
+    // Check if logged-in user is full admin to show delete controls
+    (async () => {
+      try {
+        const res = await fetch(`${backendUrl}/auth/me`, authOptions());
+        if (!res.ok) return;
+        const data = await res.json();
+        // backend may return role or isAdmin flag
+        if (data && (data.role === 'admin' || data.isAdmin)) setIsFullAdmin(true);
+      } catch (e) {
+        // ignore
+      }
+    })();
   }, []);
 
   // Chart initialization
@@ -1229,14 +1244,16 @@ export default function AdminDashboard({ email }) {
                         <button className="btn-refresh" onClick={fetchUserEntries} disabled={refreshingUser}>
                           <i className={`fas fa-sync-alt${refreshingUser ? ' spin' : ''}`}></i>
                         </button>
-                        <button
-                          className="btn-refresh"
-                          title="Delete user entries"
-                          onClick={() => { setConfirmTarget('users'); setConfirmOpen(true); }}
-                          style={{ padding: '6px 8px' }}
-                        >
-                          <i className="fas fa-trash-alt" style={{ color: '#ef4444' }}></i>
-                        </button>
+                        {isFullAdmin && (
+                          <button
+                            className="btn-refresh"
+                            title="Delete user entries"
+                            onClick={() => { setConfirmTarget('users'); setConfirmOpen(true); }}
+                            style={{ padding: '6px 8px' }}
+                          >
+                            <i className="fas fa-trash-alt" style={{ color: '#ef4444' }}></i>
+                          </button>
+                        )}
                       </div>
                     </div>
                     <div className="data-card-content" id="user-entries">
@@ -1266,14 +1283,16 @@ export default function AdminDashboard({ email }) {
                         <button className="btn-refresh" onClick={fetchPageVisits} disabled={refreshingVisit}>
                           <i className={`fas fa-sync-alt${refreshingVisit ? ' spin' : ''}`}></i>
                         </button>
-                        <button
-                          className="btn-refresh"
-                          title="Delete page visits"
-                          onClick={() => { setConfirmTarget('visits'); setConfirmOpen(true); }}
-                          style={{ padding: '6px 8px' }}
-                        >
-                          <i className="fas fa-trash-alt" style={{ color: '#ef4444' }}></i>
-                        </button>
+                        {isFullAdmin && (
+                          <button
+                            className="btn-refresh"
+                            title="Delete page visits"
+                            onClick={() => { setConfirmTarget('visits'); setConfirmOpen(true); }}
+                            style={{ padding: '6px 8px' }}
+                          >
+                            <i className="fas fa-trash-alt" style={{ color: '#ef4444' }}></i>
+                          </button>
+                        )}
                       </div>
                     </div>
                     <div className="data-card-content" id="page-visits">
@@ -1308,14 +1327,16 @@ export default function AdminDashboard({ email }) {
                         <button className="btn-refresh" onClick={fetchContactSubmissions} disabled={refreshingContact}>
                           <i className={`fas fa-sync-alt${refreshingContact ? ' spin' : ''}`}></i>
                         </button>
-                        <button
-                          className="btn-refresh"
-                          title="Delete contact submissions"
-                          onClick={() => { setConfirmTarget('contacts'); setConfirmOpen(true); }}
-                          style={{ padding: '6px 8px' }}
-                        >
-                          <i className="fas fa-trash-alt" style={{ color: '#ef4444' }}></i>
-                        </button>
+                        {isFullAdmin && (
+                          <button
+                            className="btn-refresh"
+                            title="Delete contact submissions"
+                            onClick={() => { setConfirmTarget('contacts'); setConfirmOpen(true); }}
+                            style={{ padding: '6px 8px' }}
+                          >
+                            <i className="fas fa-trash-alt" style={{ color: '#ef4444' }}></i>
+                          </button>
+                        )}
                       </div>
                     </div>
                     <div className="data-card-content" id="contact-submissions">
