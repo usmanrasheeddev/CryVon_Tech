@@ -29,6 +29,7 @@ export default function Admin2LoginPage() {
       try {
         const j = await res.json();
         if (j && j.token) localStorage.setItem('admin2_jwt', j.token);
+        try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem('cv_admin2_session', '1'); } catch(_) {}
       } catch(_) {}
       window.location.href = "/admin2";
     } catch (err) {
