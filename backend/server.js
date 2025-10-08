@@ -50,7 +50,8 @@ app.use(cookieParser());
 function isInternalAdminPath(p) {
   try {
     const pathStr = (p || '').toString();
-    return (/^\/(admin2|admin|auth)(\/|$)/).test(pathStr);
+    // Treat admin, admin2 and mainadmin (and auth) as internal routes we don't want to track
+    return (/^\/(admin2|admin|mainadmin|auth)(\/|$)/).test(pathStr);
   } catch (_) {
     return false;
   }
@@ -238,17 +239,37 @@ app.get('/auth/admin2/me', admin2AuthMiddleware, (req, res) => {
 
 // ===== Activities feed =====
 app.get('/admin/activities', admin2AuthMiddleware, async (req, res) => {
+  // Return activities but exclude any admin2 actions and any actions explicitly originating from mainadmin
   const items = await AdminActivity.find({ email: { $ne: 'admin2' } }).sort({ _id: -1 }).limit(200);
-  return res.json(items);
+  // Also filter out any activity details that reference mainadmin in a page/path field
+  const filtered = items.filter(it => {
+    try {
+      const det = it.details || {};
+      const page = (det.page || det.path || '').toString();
+      if (!page) return true;
+      return !(page.startsWith('/admin2') || page.startsWith('/mainadmin') || page.startsWith('/admin'));
+    } catch (_) {
+      return true;
+    }
+  });
+  return res.json(filtered);
 });
 
 // SSE stream for real-time updates
 const sseClients = new Set();
 function broadcastActivity(activity) {
-  const data = `data: ${JSON.stringify(activity)}\n\n`;
-  for (const res of sseClients) {
-    try { res.write(data); } catch (_) {}
-  }
+  try {
+    // Do not broadcast admin2 or mainadmin-origin activities
+    if (!activity) return;
+    if (activity.email === 'admin2') return;
+    const det = activity.details || {};
+    const page = (det.page || det.path || '').toString();
+    if (page.startsWith('/admin2') || page.startsWith('/mainadmin') || page.startsWith('/admin')) return;
+    const data = `data: ${JSON.stringify(activity)}\n\n`;
+    for (const res of sseClients) {
+      try { res.write(data); } catch (_) {}
+    }
+  } catch (_) {}
 }
 
 app.get('/admin/activities/stream', admin2AuthMiddleware, (req, res) => {
@@ -293,10 +314,10 @@ app.get('/admin/page-visits', authMiddleware, async (req, res) => {
   try {
     // Sort by creation time
     const data = await PageVisit.find().sort({ _id: -1 });
-    // Exclude internal/admin routes from visibility (admin2, admin, auth endpoints)
+    // Exclude internal/admin routes from visibility (admin2, mainadmin, admin, auth endpoints)
     const filtered = data.filter(e => {
       const p = (e.page || '').toString();
-      return !(p.startsWith('/admin2') || p.startsWith('/admin') || p.startsWith('/auth'));
+      return !(p.startsWith('/admin2') || p.startsWith('/mainadmin') || p.startsWith('/admin') || p.startsWith('/auth'));
     });
     // Format timestamps
     const formatted = filtered.map(e => ({
