@@ -22,8 +22,18 @@ export default function AdminActivitiesPage() {
   // Auth check (admin2)
   useEffect(() => {
     let mounted = true;
-    fetch(`${backendUrl}/auth/admin2/me`, authOptions())
-      .then(async (res) => {
+    (async () => {
+      // If session marker missing, redirect to login to prevent cookie-only auth persisting
+      try {
+        const hasSession = (typeof sessionStorage !== 'undefined') && !!sessionStorage.getItem('cv_admin2_session');
+        if (!hasSession) {
+          setError('Unauthorized');
+          setChecking(false);
+          return;
+        }
+      } catch (_) {}
+      try {
+        const res = await fetch(`${backendUrl}/auth/admin2/me`, authOptions());
         if (!mounted) return;
         if (!res.ok) {
           setError('Unauthorized');
@@ -31,8 +41,12 @@ export default function AdminActivitiesPage() {
         }
         const data = await res.json();
         setEmail(data.role || 'admin2');
-      })
-      .finally(() => mounted && setChecking(false));
+      } catch (e) {
+        setError('Unauthorized');
+      } finally {
+        if (mounted) setChecking(false);
+      }
+    })();
     return () => { mounted = false; };
   }, []);
 
@@ -98,9 +112,10 @@ export default function AdminActivitiesPage() {
             e.preventDefault(); 
             fetch(`${backendUrl}/auth/admin2/logout`, { method: 'POST', ...authOptions() })
               .then(() => { 
-                localStorage.removeItem('admin2_jwt'); 
-                window.location.replace('/admin2/login'); 
-                setTimeout(() => window.location.reload(), 100); // force reload for full state clear
+                  localStorage.removeItem('admin2_jwt'); 
+                  try { sessionStorage.removeItem('cv_admin2_session'); } catch(_) {}
+                  window.location.replace('/admin2/login'); 
+                  setTimeout(() => window.location.reload(), 100); // force reload for full state clear
               }); 
           }}>
             <button style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', borderRadius: 8, border: '1px solid #7f1d1d' }}>Logout</button>
