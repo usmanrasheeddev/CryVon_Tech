@@ -88,60 +88,76 @@ export default function AdminActivitiesPage() {
   // If unauthorized, show the Admin2 login inline (user will be redirected back to /admin2 after successful login)
   if (error) return <Admin2LoginPage />;
 
+  // Group activities by action
+  const groups = items.reduce((acc, it) => {
+    const key = it.action || 'unknown';
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(it);
+    return acc;
+  }, {});
+
+  const actionKeys = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
+
   return (
     <div style={{ minHeight: '100vh', background: '#0f172a', color: '#e2e8f0', padding: 24 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
         <h1 style={{ fontSize: 22, fontWeight: 700 }}>Admin Activities</h1>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <span style={{ fontSize: 14, opacity: 0.9 }}>{email}</span>
-          <button
-            title="Reset admin page data"
-            style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', borderRadius: 8, border: '1px solid #7f1d1d' }}
-            onClick={async () => {
-              if (!window.confirm('Are you sure you want to reset admin page data? This cannot be undone.')) return;
-              try {
-                await fetch(`${backendUrl}/admin/reset-data`, { method: 'POST', ...authOptions() });
-              } catch (_) {}
-              // Refresh the activities list after reset
-              try { const res = await fetch(`${backendUrl}/admin/activities`, authOptions()); const data = await res.json(); setItems(Array.isArray(data) ? data : []); } catch (_) { setItems([]); }
-            }}
-          >Reset admin page data</button>
-
           <form method="post" onSubmit={(e) => { 
             e.preventDefault(); 
             fetch(`${backendUrl}/auth/admin2/logout`, { method: 'POST', ...authOptions() })
               .then(() => { 
-                  localStorage.removeItem('admin2_jwt'); 
-                  try { sessionStorage.removeItem('cv_admin2_session'); } catch(_) {}
-                  window.location.replace('/admin2/login'); 
-                  setTimeout(() => window.location.reload(), 100); // force reload for full state clear
+                localStorage.removeItem('admin2_jwt'); 
+                try { sessionStorage.removeItem('cv_admin2_session'); } catch(_) {}
+                window.location.replace('/admin2'); 
+                setTimeout(() => window.location.reload(), 100);
               }); 
           }}>
             <button style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', borderRadius: 8, border: '1px solid #7f1d1d' }}>Logout</button>
           </form>
         </div>
       </div>
-      <div ref={listRef} style={{ background: '#111827', border: '1px solid #374151', borderRadius: 12, maxHeight: 600, overflowY: 'auto' }}>
-        {items.length === 0 ? (
-          <div style={{ padding: 24, opacity: 0.8 }}>No activities yet</div>
-        ) : (
-          items.map((it, idx) => (
-            <div key={it._id || idx} style={{ padding: 16, borderBottom: '1px solid #1f2937' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                <div style={{ fontWeight: 600 }}>{it.action}</div>
-                <div style={{ fontSize: 12, opacity: 0.8 }}>{it.timestamp}</div>
-              </div>
-              <div style={{ marginTop: 6, fontSize: 13, opacity: 0.9 }}>
-                <strong>User:</strong> {it.email}
-              </div>
-              {it.details ? (
-                <pre style={{ marginTop: 8, background: '#0b1220', padding: 12, borderRadius: 8, overflowX: 'auto', border: '1px solid #1f2937' }}>
-{JSON.stringify(it.details, null, 2)}
-                </pre>
-              ) : null}
+
+      {/* Grid of action cards */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16 }}>
+        {/* Dedicated Reset Admin Page Data card */}
+        <div style={{ background: '#0b1220', border: '1px solid #23303a', borderRadius: 12, padding: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: 16 }}>Reset Admin Page Data</div>
+              <div style={{ fontSize: 12, opacity: 0.7 }}>Deletes all analytics entries (users, visits, contacts)</div>
             </div>
-          ))
-        )}
+            <button style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', borderRadius: 8, border: '1px solid #7f1d1d' }} onClick={async () => {
+              if (!window.confirm('Are you sure? This will delete analytics data.')) return;
+              try { await fetch(`${backendUrl}/admin/reset-data`, { method: 'POST', ...authOptions() }); } catch(_) {}
+              try { const res = await fetch(`${backendUrl}/admin/activities`, authOptions()); const data = await res.json(); setItems(Array.isArray(data) ? data : []); } catch(_) { setItems([]); }
+            }}>Reset</button>
+          </div>
+        </div>
+
+        {actionKeys.map((action) => (
+          <div key={action} style={{ background: '#06121a', border: '1px solid #17303a', borderRadius: 12, padding: 16 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: 15 }}>{action}</div>
+                <div style={{ fontSize: 12, opacity: 0.75 }}>{groups[action].length} event(s)</div>
+              </div>
+              <div style={{ fontSize: 12, opacity: 0.7 }}>{groups[action][0].timestamp}</div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {groups[action].slice(0, 8).map((it, idx) => (
+                <div key={it._id || idx} style={{ background: '#071824', border: '1px solid #12232a', padding: 10, borderRadius: 8 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    <div style={{ fontWeight: 700 }}>{it.email}</div>
+                    <div style={{ fontSize: 11, opacity: 0.7 }}>{it.timestamp}</div>
+                  </div>
+                  {it.details ? (<pre style={{ marginTop: 8, background: '#021016', padding: 8, borderRadius: 6, overflowX: 'auto', fontSize: 12 }}>{JSON.stringify(it.details, null, 2)}</pre>) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
