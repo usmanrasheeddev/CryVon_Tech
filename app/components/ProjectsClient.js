@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import Image from 'next/image';
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [showMore, setShowMore] = useState(false);
   const projectsRef = useRef(null);
 
   const projectsData = [
@@ -14,9 +17,28 @@ export default function Projects() {
   category: "web",
   description: "Islamic education platform for online Qur'an courses, scholar profiles, certificates, and community outreach.",
   fullDescription: "A Step towards Haq is a non‑profit Islamic education platform focused on making Qur'an learning accessible. The site features a course catalog, scholar profiles, certificate information, and a contact channel. It delivers a responsive, mobile‑first user experience with a hero slider, clear navigation, and fast static deployment on Netlify.",
-  technologies: ["Bootstrap 5", "Swiper.js", "Font Awesome", "HTML5", "CSS3", "Netlify"],
+  technologies: ["EJS/React", "PostgreSQL", "REST APIs", "Bootstrap 5", "Node.js", "Express.js", "Swiper.js", "Font Awesome", "HTML5", "CSS3", "Netlify"],
   result: "Launched a responsive education platform with course discovery, certificates, and user onboarding.",
   image: "https://asteptowardhaq.netlify.app/assets/images/main-slider/main.png",
+  screenshots: [
+    "/s01.png",
+    "/s02.png",
+    "/s03.png",
+    "/s04.png",
+    "/s05.png",
+    "/certificate.png"
+  ],
+  more: {
+    title: "Course Management System (Referral-Based)",
+    overview: "Developed a smart course management platform featuring an integrated referral system, automated certification, and real-time notification handling.",
+    features: [
+      "Referral system with multi-level referral tree (admin view)",
+      "Chain broken notification alerts",
+      "Auto-generated course completion certificates",
+      "Admin dashboard to manage users, courses, and referral data"
+    ],
+    techStack: ["Express.js", "PostgreSQL", "Node.js", "REST APIs", "Authentication", "EJS/React"]
+  },
   features: [
     "Course Catalog & Enrollment CTA",
     "Scholar Profiles",
@@ -116,13 +138,41 @@ export default function Projects() {
 
   const openProjectDetail = (project) => {
     setSelectedProject(project);
+    setCurrentSlide(0);
+    setShowMore(false);
     document.body.style.overflow = 'hidden';
   };
 
   const closeProjectDetail = () => {
     setSelectedProject(null);
+    setShowMore(false);
     document.body.style.overflow = 'auto';
   };
+
+  // Auto-play slides when modal open and screenshots available
+  useEffect(() => {
+    if (!selectedProject || !Array.isArray(selectedProject.screenshots) || selectedProject.screenshots.length < 2) return;
+    const total = selectedProject.screenshots.length;
+    const id = setInterval(() => {
+      setCurrentSlide((s) => (s + 1) % total);
+    }, 3000);
+    return () => clearInterval(id);
+  }, [selectedProject]);
+
+  // Keyboard navigation for slides (left/right arrows)
+  useEffect(() => {
+    if (!selectedProject || !Array.isArray(selectedProject.screenshots) || selectedProject.screenshots.length < 2) return;
+    const total = selectedProject.screenshots.length;
+    const onKey = (e) => {
+      if (e.key === 'ArrowLeft') {
+        setCurrentSlide((s) => (s - 1 + total) % total);
+      } else if (e.key === 'ArrowRight') {
+        setCurrentSlide((s) => (s + 1) % total);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedProject]);
 
   return (
     <section id="projects" className="py-20 bg-slate-900 text-slate-100 overflow-hidden">
@@ -266,13 +316,55 @@ export default function Projects() {
               {/* Project Header */}
               <div className="mb-8">
                 <div className="h-64 rounded-xl mb-6 relative overflow-hidden">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center"
-                    style={{ backgroundImage: selectedProject?.image ? `url(${selectedProject.image})` : 'none' }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
-                  {!selectedProject?.image && (
-                    <div className="absolute inset-0 flex items-center justify-center text-5xl">🚀</div>
+                  {Array.isArray(selectedProject?.screenshots) && selectedProject.screenshots.length > 0 ? (
+                    <>
+                      {/* Slides Track */}
+                      <div
+                        className="absolute inset-0 flex transition-transform duration-700 ease-in-out"
+                        style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                      >
+                        {selectedProject.screenshots.map((src, i) => (
+                          <div key={i} className="relative min-w-full h-full">
+                            <Image
+                              src={src}
+                              alt={`project-slide-${i + 1}`}
+                              fill
+                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 800px"
+                              priority={i === 0}
+                              className="object-cover"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      {/* Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
+                      {/* Arrows */}
+                      <button
+                        aria-label="Previous slide"
+                        onClick={() => setCurrentSlide((s) => (s - 1 + selectedProject.screenshots.length) % selectedProject.screenshots.length)}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/70 text-white border border-slate-700/60 backdrop-blur-sm transition"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M12.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L8.414 10l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd"/></svg>
+                      </button>
+                      <button
+                        aria-label="Next slide"
+                        onClick={() => setCurrentSlide((s) => (s + 1) % selectedProject.screenshots.length)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/70 text-white border border-slate-700/60 backdrop-blur-sm transition"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <div
+                        className="absolute inset-0 bg-cover bg-center"
+                        style={{ backgroundImage: selectedProject?.image ? `url(${selectedProject.image})` : 'none' }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
+                      {!selectedProject?.image && (
+                        <div className="absolute inset-0 flex items-center justify-center text-5xl">🚀</div>
+                      )}
+                    </>
                   )}
                 </div>
                 
@@ -333,6 +425,48 @@ export default function Projects() {
                       </li>
                     ))}
                   </ul>
+
+                  {/* More details toggle */}
+                  {selectedProject.more && (
+                    <div className="mt-8">
+                      <button
+                        onClick={() => setShowMore((v) => !v)}
+                        className="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-slate-700/50 hover:bg-slate-700 transition border border-slate-600/50"
+                        aria-expanded={showMore}
+                        aria-controls="more-details"
+                      >
+                        <span className="font-semibold">More details</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" className={`h-5 w-5 transition-transform ${showMore ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.586l3.71-3.356a.75.75 0 011.04 1.08l-4.23 3.826a.75.75 0 01-1.04 0L5.25 8.29a.75.75 0 01-.02-1.08z" clipRule="evenodd"/></svg>
+                      </button>
+                      {showMore && (
+                        <div id="more-details" className="mt-4 space-y-5">
+                          <div>
+                            <h5 className="text-lg font-semibold mb-1">{selectedProject.more.title}</h5>
+                            <p className="text-slate-300">{selectedProject.more.overview}</p>
+                          </div>
+                          <div>
+                            <h6 className="font-semibold mb-2">Highlights</h6>
+                            <ul className="space-y-2">
+                              {selectedProject.more.features.map((f, idx) => (
+                                <li key={idx} className="flex items-start">
+                                  <span className="mt-0.5 mr-2">🔹</span>
+                                  <span className="text-slate-300">{f}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div>
+                            <h6 className="font-semibold mb-2">Tech Stack</h6>
+                            <div className="flex flex-wrap gap-2">
+                              {selectedProject.more.techStack.map((t, idx) => (
+                                <span key={idx} className="px-2 py-1 bg-slate-700/60 border border-slate-600/60 rounded-md text-xs text-slate-200">{t}</span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
               
