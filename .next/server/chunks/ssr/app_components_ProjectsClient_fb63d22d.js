@@ -367,14 +367,14 @@ function Projects() {
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "jsx-80b7db41fdf29c9d" + " " + "w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 absolute inset-0"
+                                                className: "jsx-80b7db41fdf29c9d" + " " + "w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 absolute inset-0 pointer-events-none"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/ProjectsClient.js",
                                                 lineNumber: 267,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "jsx-80b7db41fdf29c9d" + " " + "w-full h-full bg-slate-800/30 group-hover:scale-110 transition-transform duration-700"
+                                                className: "jsx-80b7db41fdf29c9d" + " " + "w-full h-full bg-slate-800/30 group-hover:scale-110 transition-transform duration-700 pointer-events-none"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/ProjectsClient.js",
                                                 lineNumber: 268,
@@ -383,7 +383,7 @@ function Projects() {
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "jsx-80b7db41fdf29c9d" + " " + "absolute bottom-4 left-4",
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "jsx-80b7db41fdf29c9d" + " " + "px-3 py-1 bg-slate-900/80 text-xs text-slate-300 rounded-full backdrop-blur-sm",
+                                                    className: "jsx-80b7db41fdf29c9d" + " " + "px-3 py-1 bg-slate-900/80 text-xs text-slate-300 rounded-full backdrop-blur-sm pointer-events-none",
                                                     children: project.category.toUpperCase()
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
@@ -621,6 +621,7 @@ function Projects() {
                                                         className: "jsx-80b7db41fdf29c9d" + " " + "absolute inset-0 flex transition-transform duration-700 ease-in-out",
                                                         children: selectedProject.screenshots.map((src, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                 onClick: ()=>openLightbox(i),
+                                                                onTouchStart: ()=>openLightbox(i),
                                                                 title: "Click to view full image",
                                                                 className: "jsx-80b7db41fdf29c9d" + " " + "relative min-w-full h-full cursor-zoom-in",
                                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -632,7 +633,7 @@ function Projects() {
                                                                     className: "object-cover"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                                    lineNumber: 369,
+                                                                    lineNumber: 370,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             }, i, false, {
@@ -646,10 +647,10 @@ function Projects() {
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "jsx-80b7db41fdf29c9d" + " " + "absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"
+                                                        className: "jsx-80b7db41fdf29c9d" + " " + "absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 pointer-events-none"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                                        lineNumber: 381,
+                                                        lineNumber: 382,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -668,17 +669,17 @@ function Projects() {
                                                                 className: "jsx-80b7db41fdf29c9d"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/ProjectsClient.js",
-                                                                lineNumber: 388,
+                                                                lineNumber: 389,
                                                                 columnNumber: 125
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 388,
+                                                            lineNumber: 389,
                                                             columnNumber: 25
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                                        lineNumber: 383,
+                                                        lineNumber: 384,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -697,17 +698,17 @@ function Projects() {
                                                                 className: "jsx-80b7db41fdf29c9d"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/ProjectsClient.js",
-                                                                lineNumber: 395,
+                                                                lineNumber: 396,
                                                                 columnNumber: 125
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 395,
+                                                            lineNumber: 396,
                                                             columnNumber: 25
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                                        lineNumber: 390,
+                                                        lineNumber: 391,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
@@ -717,17 +718,20 @@ function Projects() {
                                                         style: {
                                                             backgroundImage: selectedProject?.image ? `url(${selectedProject.image})` : 'none'
                                                         },
-                                                        className: "jsx-80b7db41fdf29c9d" + " " + "absolute inset-0 bg-cover bg-center"
+                                                        onClick: ()=>openLightbox(0),
+                                                        onTouchStart: ()=>openLightbox(0),
+                                                        title: "Click to view full image",
+                                                        className: "jsx-80b7db41fdf29c9d" + " " + "absolute inset-0 bg-cover bg-center cursor-zoom-in"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                                        lineNumber: 400,
+                                                        lineNumber: 401,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "jsx-80b7db41fdf29c9d" + " " + "absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"
+                                                        className: "jsx-80b7db41fdf29c9d" + " " + "absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 pointer-events-none"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                                        lineNumber: 404,
+                                                        lineNumber: 408,
                                                         columnNumber: 23
                                                     }, this),
                                                     !selectedProject?.image && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -735,7 +739,7 @@ function Projects() {
                                                         children: "🚀"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                                        lineNumber: 406,
+                                                        lineNumber: 410,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
@@ -756,37 +760,12 @@ function Projects() {
                                                             children: "Client"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 414,
-                                                            columnNumber: 21
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "jsx-80b7db41fdf29c9d" + " " + "font-medium",
-                                                            children: selectedProject.client
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 415,
-                                                            columnNumber: 21
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 413,
-                                                    columnNumber: 19
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "jsx-80b7db41fdf29c9d" + " " + "bg-slate-700/30 p-4 rounded-lg",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
-                                                            className: "jsx-80b7db41fdf29c9d" + " " + "text-slate-400 text-sm mb-1",
-                                                            children: "Duration"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/app/components/ProjectsClient.js",
                                                             lineNumber: 418,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                             className: "jsx-80b7db41fdf29c9d" + " " + "font-medium",
-                                                            children: selectedProject.duration
+                                                            children: selectedProject.client
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
                                                             lineNumber: 419,
@@ -803,15 +782,15 @@ function Projects() {
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
                                                             className: "jsx-80b7db41fdf29c9d" + " " + "text-slate-400 text-sm mb-1",
-                                                            children: "Category"
+                                                            children: "Duration"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
                                                             lineNumber: 422,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "jsx-80b7db41fdf29c9d" + " " + "font-medium capitalize",
-                                                            children: selectedProject.category
+                                                            className: "jsx-80b7db41fdf29c9d" + " " + "font-medium",
+                                                            children: selectedProject.duration
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
                                                             lineNumber: 423,
@@ -822,11 +801,36 @@ function Projects() {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
                                                     lineNumber: 421,
                                                     columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "jsx-80b7db41fdf29c9d" + " " + "bg-slate-700/30 p-4 rounded-lg",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
+                                                            className: "jsx-80b7db41fdf29c9d" + " " + "text-slate-400 text-sm mb-1",
+                                                            children: "Category"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/components/ProjectsClient.js",
+                                                            lineNumber: 426,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "jsx-80b7db41fdf29c9d" + " " + "font-medium capitalize",
+                                                            children: selectedProject.category
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/components/ProjectsClient.js",
+                                                            lineNumber: 427,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/app/components/ProjectsClient.js",
+                                                    lineNumber: 425,
+                                                    columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                            lineNumber: 412,
+                                            lineNumber: 416,
                                             columnNumber: 17
                                         }, this)
                                     ]
@@ -846,7 +850,7 @@ function Projects() {
                                                     children: "Project Overview"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 431,
+                                                    lineNumber: 435,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -854,7 +858,7 @@ function Projects() {
                                                     children: selectedProject.fullDescription
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 432,
+                                                    lineNumber: 436,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -862,7 +866,7 @@ function Projects() {
                                                     children: "Key Results"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 436,
+                                                    lineNumber: 440,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -882,12 +886,12 @@ function Projects() {
                                                                 className: "jsx-80b7db41fdf29c9d"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/ProjectsClient.js",
-                                                                lineNumber: 439,
+                                                                lineNumber: 443,
                                                                 columnNumber: 23
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 438,
+                                                            lineNumber: 442,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -895,19 +899,19 @@ function Projects() {
                                                             children: selectedProject.result
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 441,
+                                                            lineNumber: 445,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 437,
+                                                    lineNumber: 441,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                            lineNumber: 430,
+                                            lineNumber: 434,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -918,7 +922,7 @@ function Projects() {
                                                     children: "Technologies Used"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 446,
+                                                    lineNumber: 450,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -928,12 +932,12 @@ function Projects() {
                                                             children: tech
                                                         }, i, false, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 449,
+                                                            lineNumber: 453,
                                                             columnNumber: 23
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 447,
+                                                    lineNumber: 451,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -941,7 +945,7 @@ function Projects() {
                                                     children: "Key Features"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 458,
+                                                    lineNumber: 462,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -961,12 +965,12 @@ function Projects() {
                                                                         className: "jsx-80b7db41fdf29c9d"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                                                        lineNumber: 463,
+                                                                        lineNumber: 467,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                                    lineNumber: 462,
+                                                                    lineNumber: 466,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -974,18 +978,18 @@ function Projects() {
                                                                     children: feature
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                                    lineNumber: 465,
+                                                                    lineNumber: 469,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, i, true, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 461,
+                                                            lineNumber: 465,
                                                             columnNumber: 23
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 459,
+                                                    lineNumber: 463,
                                                     columnNumber: 19
                                                 }, this),
                                                 selectedProject.more && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1002,7 +1006,7 @@ function Projects() {
                                                                     children: "More details"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                                    lineNumber: 479,
+                                                                    lineNumber: 483,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
@@ -1017,18 +1021,18 @@ function Projects() {
                                                                         className: "jsx-80b7db41fdf29c9d"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                                                        lineNumber: 480,
+                                                                        lineNumber: 484,
                                                                         columnNumber: 180
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                                    lineNumber: 480,
+                                                                    lineNumber: 484,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 473,
+                                                            lineNumber: 477,
                                                             columnNumber: 23
                                                         }, this),
                                                         showMore && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1043,61 +1047,12 @@ function Projects() {
                                                                             children: selectedProject.more.title
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                                            lineNumber: 485,
+                                                                            lineNumber: 489,
                                                                             columnNumber: 29
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                             className: "jsx-80b7db41fdf29c9d" + " " + "text-slate-300",
                                                                             children: selectedProject.more.overview
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/app/components/ProjectsClient.js",
-                                                                            lineNumber: 486,
-                                                                            columnNumber: 29
-                                                                        }, this)
-                                                                    ]
-                                                                }, void 0, true, {
-                                                                    fileName: "[project]/app/components/ProjectsClient.js",
-                                                                    lineNumber: 484,
-                                                                    columnNumber: 27
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                    className: "jsx-80b7db41fdf29c9d",
-                                                                    children: [
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h6", {
-                                                                            className: "jsx-80b7db41fdf29c9d" + " " + "font-semibold mb-2",
-                                                                            children: "Highlights"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/app/components/ProjectsClient.js",
-                                                                            lineNumber: 489,
-                                                                            columnNumber: 29
-                                                                        }, this),
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-                                                                            className: "jsx-80b7db41fdf29c9d" + " " + "space-y-2",
-                                                                            children: selectedProject.more.features.map((f, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                                                                    className: "jsx-80b7db41fdf29c9d" + " " + "flex items-start",
-                                                                                    children: [
-                                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                                            className: "jsx-80b7db41fdf29c9d" + " " + "mt-0.5 mr-2",
-                                                                                            children: "🔹"
-                                                                                        }, void 0, false, {
-                                                                                            fileName: "[project]/app/components/ProjectsClient.js",
-                                                                                            lineNumber: 493,
-                                                                                            columnNumber: 35
-                                                                                        }, this),
-                                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                                            className: "jsx-80b7db41fdf29c9d" + " " + "text-slate-300",
-                                                                                            children: f
-                                                                                        }, void 0, false, {
-                                                                                            fileName: "[project]/app/components/ProjectsClient.js",
-                                                                                            lineNumber: 494,
-                                                                                            columnNumber: 35
-                                                                                        }, this)
-                                                                                    ]
-                                                                                }, idx, true, {
-                                                                                    fileName: "[project]/app/components/ProjectsClient.js",
-                                                                                    lineNumber: 492,
-                                                                                    columnNumber: 33
-                                                                                }, this))
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/ProjectsClient.js",
                                                                             lineNumber: 490,
@@ -1114,10 +1069,59 @@ function Projects() {
                                                                     children: [
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h6", {
                                                                             className: "jsx-80b7db41fdf29c9d" + " " + "font-semibold mb-2",
+                                                                            children: "Highlights"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/components/ProjectsClient.js",
+                                                                            lineNumber: 493,
+                                                                            columnNumber: 29
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
+                                                                            className: "jsx-80b7db41fdf29c9d" + " " + "space-y-2",
+                                                                            children: selectedProject.more.features.map((f, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                                                                    className: "jsx-80b7db41fdf29c9d" + " " + "flex items-start",
+                                                                                    children: [
+                                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                            className: "jsx-80b7db41fdf29c9d" + " " + "mt-0.5 mr-2",
+                                                                                            children: "🔹"
+                                                                                        }, void 0, false, {
+                                                                                            fileName: "[project]/app/components/ProjectsClient.js",
+                                                                                            lineNumber: 497,
+                                                                                            columnNumber: 35
+                                                                                        }, this),
+                                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                            className: "jsx-80b7db41fdf29c9d" + " " + "text-slate-300",
+                                                                                            children: f
+                                                                                        }, void 0, false, {
+                                                                                            fileName: "[project]/app/components/ProjectsClient.js",
+                                                                                            lineNumber: 498,
+                                                                                            columnNumber: 35
+                                                                                        }, this)
+                                                                                    ]
+                                                                                }, idx, true, {
+                                                                                    fileName: "[project]/app/components/ProjectsClient.js",
+                                                                                    lineNumber: 496,
+                                                                                    columnNumber: 33
+                                                                                }, this))
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/components/ProjectsClient.js",
+                                                                            lineNumber: 494,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/components/ProjectsClient.js",
+                                                                    lineNumber: 492,
+                                                                    columnNumber: 27
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "jsx-80b7db41fdf29c9d",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h6", {
+                                                                            className: "jsx-80b7db41fdf29c9d" + " " + "font-semibold mb-2",
                                                                             children: "Tech Stack"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                                            lineNumber: 500,
+                                                                            lineNumber: 504,
                                                                             columnNumber: 29
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1127,42 +1131,42 @@ function Projects() {
                                                                                     children: t
                                                                                 }, idx, false, {
                                                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                                                    lineNumber: 503,
+                                                                                    lineNumber: 507,
                                                                                     columnNumber: 33
                                                                                 }, this))
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                                            lineNumber: 501,
+                                                                            lineNumber: 505,
                                                                             columnNumber: 29
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                                    lineNumber: 499,
+                                                                    lineNumber: 503,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                                            lineNumber: 483,
+                                                            lineNumber: 487,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                                    lineNumber: 472,
+                                                    lineNumber: 476,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                            lineNumber: 445,
+                                            lineNumber: 449,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                    lineNumber: 429,
+                                    lineNumber: 433,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1178,7 +1182,7 @@ function Projects() {
                                             children: "Visit Live Project"
                                         }, void 0, false, {
                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                            lineNumber: 516,
+                                            lineNumber: 520,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1187,13 +1191,13 @@ function Projects() {
                                             children: "Close"
                                         }, void 0, false, {
                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                            lineNumber: 526,
+                                            lineNumber: 530,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                    lineNumber: 515,
+                                    lineNumber: 519,
                                     columnNumber: 15
                                 }, this)
                             ]
@@ -1227,7 +1231,7 @@ function Projects() {
                             priority: true
                         }, void 0, false, {
                             fileName: "[project]/app/components/ProjectsClient.js",
-                            lineNumber: 542,
+                            lineNumber: 546,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1244,17 +1248,17 @@ function Projects() {
                                     className: "jsx-80b7db41fdf29c9d"
                                 }, void 0, false, {
                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                    lineNumber: 556,
+                                    lineNumber: 560,
                                     columnNumber: 115
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/components/ProjectsClient.js",
-                                lineNumber: 556,
+                                lineNumber: 560,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/components/ProjectsClient.js",
-                            lineNumber: 551,
+                            lineNumber: 555,
                             columnNumber: 13
                         }, this),
                         selectedProject.screenshots.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -1275,17 +1279,17 @@ function Projects() {
                                             className: "jsx-80b7db41fdf29c9d"
                                         }, void 0, false, {
                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                            lineNumber: 566,
+                                            lineNumber: 570,
                                             columnNumber: 119
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                        lineNumber: 566,
+                                        lineNumber: 570,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                    lineNumber: 561,
+                                    lineNumber: 565,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1304,17 +1308,17 @@ function Projects() {
                                             className: "jsx-80b7db41fdf29c9d"
                                         }, void 0, false, {
                                             fileName: "[project]/app/components/ProjectsClient.js",
-                                            lineNumber: 573,
+                                            lineNumber: 577,
                                             columnNumber: 119
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/ProjectsClient.js",
-                                        lineNumber: 573,
+                                        lineNumber: 577,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/components/ProjectsClient.js",
-                                    lineNumber: 568,
+                                    lineNumber: 572,
                                     columnNumber: 17
                                 }, this)
                             ]
@@ -1328,18 +1332,18 @@ function Projects() {
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/components/ProjectsClient.js",
-                            lineNumber: 578,
+                            lineNumber: 582,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/components/ProjectsClient.js",
-                    lineNumber: 541,
+                    lineNumber: 545,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/components/ProjectsClient.js",
-                lineNumber: 540,
+                lineNumber: 544,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$styled$2d$jsx$2f$style$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
