@@ -764,6 +764,10 @@
     top: 25%;
   }
 
+  .top-4 {
+    top: calc(var(--spacing) * 4);
+  }
+
   .-right-20 {
     right: calc(var(--spacing) * -20);
   }
@@ -778,6 +782,10 @@
 
   .right-3 {
     right: calc(var(--spacing) * 3);
+  }
+
+  .right-4 {
+    right: calc(var(--spacing) * 4);
   }
 
   .-bottom-20 {
@@ -802,6 +810,10 @@
 
   .left-0 {
     left: calc(var(--spacing) * 0);
+  }
+
+  .left-1\/2 {
+    left: 50%;
   }
 
   .left-1\/4 {
@@ -830,6 +842,14 @@
 
   .z-50 {
     z-index: 50;
+  }
+
+  .z-\[60\] {
+    z-index: 60;
+  }
+
+  .z-\[65\] {
+    z-index: 65;
   }
 
   .container {
@@ -1089,6 +1109,10 @@
     height: calc(var(--spacing) * 96);
   }
 
+  .h-\[80vh\] {
+    height: 80vh;
+  }
+
   .h-full {
     height: 100%;
   }
@@ -1221,6 +1245,11 @@
     flex-grow: 1;
   }
 
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
   .-translate-x-2 {
     --tw-translate-x: calc(var(--spacing) * -2);
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -1273,6 +1302,10 @@
 
   .cursor-not-allowed {
     cursor: not-allowed;
+  }
+
+  .cursor-zoom-in {
+    cursor: zoom-in;
   }
 
   .grid-cols-1 {
@@ -1786,6 +1819,16 @@
     }
   }
 
+  .bg-black\/90 {
+    background-color: rgba(0, 0, 0, .9);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-black\/90 {
+      background-color: color-mix(in oklab, var(--color-black) 90%, transparent);
+    }
+  }
+
   .bg-blue-400 {
     background-color: var(--color-blue-400);
   }
@@ -2049,6 +2092,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-slate-900\/50 {
       background-color: color-mix(in oklab, var(--color-slate-900) 50%, transparent);
+    }
+  }
+
+  .bg-slate-900\/60 {
+    background-color: rgba(15, 23, 43, .6);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-900\/60 {
+      background-color: color-mix(in oklab, var(--color-slate-900) 60%, transparent);
     }
   }
 
@@ -2660,6 +2713,10 @@
 
   .bg-center {
     background-position: center;
+  }
+
+  .object-contain {
+    object-fit: contain;
   }
 
   .object-cover {
@@ -3417,6 +3474,18 @@
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-slate-900\/70:hover {
         background-color: color-mix(in oklab, var(--color-slate-900) 70%, transparent);
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:bg-slate-900\/80:hover {
+      background-color: rgba(15, 23, 43, .8);
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-slate-900\/80:hover {
+        background-color: color-mix(in oklab, var(--color-slate-900) 80%, transparent);
       }
     }
   }

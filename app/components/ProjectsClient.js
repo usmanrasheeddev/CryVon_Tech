@@ -8,6 +8,8 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showMore, setShowMore] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
   const projectsRef = useRef(null);
 
   const projectsData = [
@@ -140,28 +142,49 @@ export default function Projects() {
     setSelectedProject(project);
     setCurrentSlide(0);
     setShowMore(false);
+    setIsLightboxOpen(false);
     document.body.style.overflow = 'hidden';
   };
 
   const closeProjectDetail = () => {
     setSelectedProject(null);
     setShowMore(false);
+    setIsLightboxOpen(false);
     document.body.style.overflow = 'auto';
+  };
+
+  const openLightbox = (index = 0) => {
+    setLightboxIndex(index);
+    setIsLightboxOpen(true);
+  };
+
+  const closeLightbox = () => {
+    setIsLightboxOpen(false);
   };
 
   // Auto-play slides when modal open and screenshots available
   useEffect(() => {
-    if (!selectedProject || !Array.isArray(selectedProject.screenshots) || selectedProject.screenshots.length < 2) return;
+    if (
+      !selectedProject ||
+      isLightboxOpen ||
+      !Array.isArray(selectedProject.screenshots) ||
+      selectedProject.screenshots.length < 2
+    ) return;
     const total = selectedProject.screenshots.length;
     const id = setInterval(() => {
       setCurrentSlide((s) => (s + 1) % total);
     }, 3000);
     return () => clearInterval(id);
-  }, [selectedProject]);
+  }, [selectedProject, isLightboxOpen]);
 
   // Keyboard navigation for slides (left/right arrows)
   useEffect(() => {
-    if (!selectedProject || !Array.isArray(selectedProject.screenshots) || selectedProject.screenshots.length < 2) return;
+    if (
+      !selectedProject ||
+      isLightboxOpen ||
+      !Array.isArray(selectedProject.screenshots) ||
+      selectedProject.screenshots.length < 2
+    ) return;
     const total = selectedProject.screenshots.length;
     const onKey = (e) => {
       if (e.key === 'ArrowLeft') {
@@ -172,7 +195,20 @@ export default function Projects() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [selectedProject]);
+  }, [selectedProject, isLightboxOpen]);
+
+  // Keyboard navigation for Lightbox (ESC + arrows)
+  useEffect(() => {
+    if (!isLightboxOpen || !selectedProject || !Array.isArray(selectedProject.screenshots)) return;
+    const total = selectedProject.screenshots.length;
+    const onKey = (e) => {
+      if (e.key === 'Escape') return closeLightbox();
+      if (e.key === 'ArrowLeft') setLightboxIndex((i) => (i - 1 + total) % total);
+      if (e.key === 'ArrowRight') setLightboxIndex((i) => (i + 1) % total);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isLightboxOpen, selectedProject]);
 
   return (
     <section id="projects" className="py-20 bg-slate-900 text-slate-100 overflow-hidden">
@@ -324,7 +360,12 @@ export default function Projects() {
                         style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                       >
                         {selectedProject.screenshots.map((src, i) => (
-                          <div key={i} className="relative min-w-full h-full">
+                          <div
+                            key={i}
+                            className="relative min-w-full h-full cursor-zoom-in"
+                            onClick={() => openLightbox(i)}
+                            title="Click to view full image"
+                          >
                             <Image
                               src={src}
                               alt={`project-slide-${i + 1}`}
@@ -494,6 +535,52 @@ export default function Projects() {
         </div>
       )}
 
+      {/* Lightbox Overlay */}
+      {selectedProject && isLightboxOpen && Array.isArray(selectedProject.screenshots) && (
+        <div className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
+          <div className="relative w-full max-w-6xl h-[80vh]">
+            <Image
+              src={selectedProject.screenshots[lightboxIndex]}
+              alt={`full-image-${lightboxIndex + 1}`}
+              fill
+              sizes="100vw"
+              className="object-contain"
+              priority
+            />
+            {/* Close Button */}
+            <button
+              onClick={closeLightbox}
+              aria-label="Close image"
+              className="absolute top-4 right-4 p-2 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white border border-slate-700/60 backdrop-blur-sm"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6.225 4.811a1 1 0 011.414 0L12 9.172l4.361-4.361a1 1 0 111.414 1.414L13.414 10.586l4.361 4.361a1 1 0 01-1.414 1.414L12 12l-4.361 4.361a1 1 0 01-1.414-1.414l4.361-4.361-4.361-4.361a1 1 0 010-1.414z"/></svg>
+            </button>
+            {/* Arrows */}
+            {selectedProject.screenshots.length > 1 && (
+              <>
+                <button
+                  aria-label="Previous image"
+                  onClick={() => setLightboxIndex((i) => (i - 1 + selectedProject.screenshots.length) % selectedProject.screenshots.length)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-[65] p-3 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white border border-slate-700/60 backdrop-blur-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M12.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L8.414 10l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd"/></svg>
+                </button>
+                <button
+                  aria-label="Next image"
+                  onClick={() => setLightboxIndex((i) => (i + 1) % selectedProject.screenshots.length)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-[65] p-3 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white border border-slate-700/60 backdrop-blur-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
+                </button>
+              </>
+            )}
+            {/* Counter */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-slate-200 text-sm bg-slate-900/50 px-3 py-1 rounded-full border border-slate-700/60">
+              {lightboxIndex + 1} / {selectedProject.screenshots.length}
+            </div>
+          </div>
+        </div>
+      )}
       <style jsx>{`
         @keyframes fadeInUp {
           from {
