@@ -10,17 +10,25 @@ export default function Projects() {
   const projectsData = [
    {
   id: 1,
-  title: "Data Analytics",
-  category: "data",
-  description: "Professional data analysis and business intelligence services.",
-  fullDescription: "We provide end-to-end data analysis solutions that help businesses make informed decisions. Our services include data cleaning, visualization, predictive analytics, and reporting. By turning raw data into actionable insights, we enable companies to optimize operations and improve strategy.",
-  technologies: ["Python", "SQL", "Excel", "Power BI", "Tableau"],
-  result: "Helped clients increase efficiency and decision-making accuracy by 40%",
-  image: "/api/placeholder/400/250",
-  features: ["Data Cleaning & Preparation", "Visualization Dashboards", "Predictive Analytics", "Custom Reports"],
-  client: "Multiple SME & Enterprise Clients",
-  duration: "Ongoing",
-  link: "#"
+  title: "A Step towards Haq",
+  category: "web",
+  description: "Islamic education platform for online Qur'an courses, scholar profiles, certificates, and community outreach.",
+  fullDescription: "A Step towards Haq is a non‑profit Islamic education platform focused on making Qur'an learning accessible. The site features a course catalog, scholar profiles, certificate information, and a contact channel. It delivers a responsive, mobile‑first user experience with a hero slider, clear navigation, and fast static deployment on Netlify.",
+  technologies: ["Bootstrap 5", "Swiper.js", "Font Awesome", "HTML5", "CSS3", "Netlify"],
+  result: "Launched a responsive education platform with course discovery, certificates, and user onboarding.",
+  image: "https://asteptowardhaq.netlify.app/assets/images/main-slider/main.png",
+  features: [
+    "Course Catalog & Enrollment CTA",
+    "Scholar Profiles",
+    "Certificates & Verification Info",
+    "Responsive UI with Swiper Hero",
+    "Contact & Support",
+    "User Login/Profile",
+    "SEO‑friendly static deployment"
+  ],
+  client: "A Step towards Haq",
+  duration: "3 months",
+  link: "https://asteptowardhaq.netlify.app/"
 },
 
     {
@@ -164,6 +172,12 @@ export default function Projects() {
             >
               {/* Project Image */}
               <div className="h-48 overflow-hidden relative">
+                {/* Background Image Layer */}
+                <div
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: project.image ? `url(${project.image})` : 'none' }}
+                />
+                {/* Overlays */}
                 <div className="w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 absolute inset-0"></div>
                 <div className="w-full h-full bg-slate-800/30 group-hover:scale-110 transition-transform duration-700"></div>
                 <div className="absolute bottom-4 left-4">
@@ -251,8 +265,15 @@ export default function Projects() {
             <div className="p-6">
               {/* Project Header */}
               <div className="mb-8">
-                <div className="h-64 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl mb-6 flex items-center justify-center">
-                  <div className="text-5xl">🚀</div>
+                <div className="h-64 rounded-xl mb-6 relative overflow-hidden">
+                  <div
+                    className="absolute inset-0 bg-cover bg-center"
+                    style={{ backgroundImage: selectedProject?.image ? `url(${selectedProject.image})` : 'none' }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
+                  {!selectedProject?.image && (
+                    <div className="absolute inset-0 flex items-center justify-center text-5xl">🚀</div>
+                  )}
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
@@ -317,7 +338,14 @@ export default function Projects() {
               
               {/* Action Buttons */}
               <div className="flex gap-4 mt-8 pt-6 border-t border-slate-700/50">
-                <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 flex-1">
+                <button 
+                  onClick={() => {
+                    if (selectedProject?.link) {
+                      window.open(selectedProject.link, '_blank', 'noopener,noreferrer');
+                    }
+                  }}
+                  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 flex-1"
+                >
                   Visit Live Project
                 </button>
                 <button 
