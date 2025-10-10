@@ -12,6 +12,14 @@ export default function Projects() {
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const projectsRef = useRef(null);
 
+  // Derived media state for the currently selected project
+  const projectScreens = Array.isArray(selectedProject?.screenshots)
+    ? selectedProject.screenshots.filter(Boolean)
+    : [];
+  const hasScreens = projectScreens.length > 0;
+  const fallbackImage = selectedProject?.image || '';
+  const lightboxSources = hasScreens ? projectScreens : (fallbackImage ? [fallbackImage] : []);
+
   const projectsData = [
    {
   id: 1,
@@ -54,6 +62,8 @@ export default function Projects() {
   duration: "3 months",
   link: "https://asteptowardhaq.netlify.app/"
 },
+
+    
 
     {
       id: 2,
@@ -154,8 +164,11 @@ export default function Projects() {
   };
 
   const openLightbox = (index = 0) => {
-    setLightboxIndex(index);
-    setIsLightboxOpen(true);
+    // Only open if there is at least one valid image source
+    if ((Array.isArray(selectedProject?.screenshots) && selectedProject.screenshots.filter(Boolean).length > 0) || selectedProject?.image) {
+      setLightboxIndex(index);
+      setIsLightboxOpen(true);
+    }
   };
 
   const closeLightbox = () => {
@@ -164,28 +177,18 @@ export default function Projects() {
 
   // Auto-play slides when modal open and screenshots available
   useEffect(() => {
-    if (
-      !selectedProject ||
-      isLightboxOpen ||
-      !Array.isArray(selectedProject.screenshots) ||
-      selectedProject.screenshots.length < 2
-    ) return;
-    const total = selectedProject.screenshots.length;
+    if (!selectedProject || isLightboxOpen || !hasScreens || projectScreens.length < 2) return;
+    const total = projectScreens.length;
     const id = setInterval(() => {
       setCurrentSlide((s) => (s + 1) % total);
     }, 3000);
     return () => clearInterval(id);
-  }, [selectedProject, isLightboxOpen]);
+  }, [selectedProject, isLightboxOpen, hasScreens, projectScreens.length]);
 
   // Keyboard navigation for slides (left/right arrows)
   useEffect(() => {
-    if (
-      !selectedProject ||
-      isLightboxOpen ||
-      !Array.isArray(selectedProject.screenshots) ||
-      selectedProject.screenshots.length < 2
-    ) return;
-    const total = selectedProject.screenshots.length;
+    if (!selectedProject || isLightboxOpen || !hasScreens || projectScreens.length < 2) return;
+    const total = projectScreens.length;
     const onKey = (e) => {
       if (e.key === 'ArrowLeft') {
         setCurrentSlide((s) => (s - 1 + total) % total);
@@ -195,12 +198,12 @@ export default function Projects() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [selectedProject, isLightboxOpen]);
+  }, [selectedProject, isLightboxOpen, hasScreens, projectScreens.length]);
 
   // Keyboard navigation for Lightbox (ESC + arrows)
   useEffect(() => {
-    if (!isLightboxOpen || !selectedProject || !Array.isArray(selectedProject.screenshots)) return;
-    const total = selectedProject.screenshots.length;
+    if (!isLightboxOpen || !selectedProject || lightboxSources.length < 2) return;
+    const total = lightboxSources.length;
     const onKey = (e) => {
       if (e.key === 'Escape') return closeLightbox();
       if (e.key === 'ArrowLeft') setLightboxIndex((i) => (i - 1 + total) % total);
@@ -208,7 +211,7 @@ export default function Projects() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isLightboxOpen, selectedProject]);
+  }, [isLightboxOpen, selectedProject, lightboxSources.length]);
 
   return (
     <section id="projects" className="py-20 bg-slate-900 text-slate-100 overflow-hidden">
@@ -352,14 +355,14 @@ export default function Projects() {
               {/* Project Header */}
               <div className="mb-8">
                 <div className="h-64 rounded-xl mb-6 relative overflow-hidden">
-                  {Array.isArray(selectedProject?.screenshots) && selectedProject.screenshots.length > 0 ? (
+                  {hasScreens ? (
                     <>
                       {/* Slides Track */}
                       <div
                         className="absolute inset-0 flex transition-transform duration-700 ease-in-out"
                         style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                       >
-                        {selectedProject.screenshots.map((src, i) => (
+                        {projectScreens.map((src, i) => (
                           <div
                             key={i}
                             className="relative min-w-full h-full cursor-zoom-in"
@@ -383,14 +386,14 @@ export default function Projects() {
                       {/* Arrows */}
                       <button
                         aria-label="Previous slide"
-                        onClick={() => setCurrentSlide((s) => (s - 1 + selectedProject.screenshots.length) % selectedProject.screenshots.length)}
+                        onClick={() => setCurrentSlide((s) => (s - 1 + projectScreens.length) % projectScreens.length)}
                         className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/70 text-white border border-slate-700/60 backdrop-blur-sm transition"
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M12.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L8.414 10l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd"/></svg>
                       </button>
                       <button
                         aria-label="Next slide"
-                        onClick={() => setCurrentSlide((s) => (s + 1) % selectedProject.screenshots.length)}
+                        onClick={() => setCurrentSlide((s) => (s + 1) % projectScreens.length)}
                         className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/70 text-white border border-slate-700/60 backdrop-blur-sm transition"
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
@@ -400,13 +403,13 @@ export default function Projects() {
                     <>
                       <div
                         className="absolute inset-0 bg-cover bg-center cursor-zoom-in"
-                        style={{ backgroundImage: selectedProject?.image ? `url(${selectedProject.image})` : 'none' }}
-                        onClick={() => openLightbox(0)}
-                        onTouchStart={() => openLightbox(0)}
+                        style={{ backgroundImage: fallbackImage ? `url(${fallbackImage})` : 'none' }}
+                        onClick={() => fallbackImage && openLightbox(0)}
+                        onTouchStart={() => fallbackImage && openLightbox(0)}
                         title="Click to view full image"
                       />
                       <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 pointer-events-none" />
-                      {!selectedProject?.image && (
+                      {!fallbackImage && (
                         <div className="absolute inset-0 flex items-center justify-center text-5xl">🚀</div>
                       )}
                     </>
@@ -516,7 +519,7 @@ export default function Projects() {
               </div>
               
               {/* Action Buttons */}
-              <div className="flex gap-4 mt-8 pt-6 border-t border-slate-700/50">
+              <div className="flex flex-col sm:flex-row gap-4 mt-8 pt-6 border-t border-slate-700/50">
                 <button 
                   onClick={() => {
                     if (selectedProject?.link) {
@@ -527,6 +530,14 @@ export default function Projects() {
                 >
                   Visit Live Project
                 </button>
+                {selectedProject?.github && (
+                  <button 
+                    onClick={() => window.open(selectedProject.github, '_blank', 'noopener,noreferrer')}
+                    className="px-6 py-3 bg-slate-700 text-slate-200 rounded-lg hover:bg-slate-600 transition-all duration-300 flex-1"
+                  >
+                    View Source on GitHub
+                  </button>
+                )}
                 <button 
                   onClick={closeProjectDetail}
                   className="px-6 py-3 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition-all duration-300"
@@ -540,11 +551,11 @@ export default function Projects() {
       )}
 
       {/* Lightbox Overlay */}
-      {selectedProject && isLightboxOpen && Array.isArray(selectedProject.screenshots) && (
+      {selectedProject && isLightboxOpen && lightboxSources.length > 0 && (
         <div className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
           <div className="relative w-full max-w-6xl h-[80vh]">
             <Image
-              src={selectedProject.screenshots[lightboxIndex]}
+              src={lightboxSources[lightboxIndex]}
               alt={`full-image-${lightboxIndex + 1}`}
               fill
               sizes="100vw"
@@ -560,18 +571,18 @@ export default function Projects() {
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6.225 4.811a1 1 0 011.414 0L12 9.172l4.361-4.361a1 1 0 111.414 1.414L13.414 10.586l4.361 4.361a1 1 0 01-1.414 1.414L12 12l-4.361 4.361a1 1 0 01-1.414-1.414l4.361-4.361-4.361-4.361a1 1 0 010-1.414z"/></svg>
             </button>
             {/* Arrows */}
-            {selectedProject.screenshots.length > 1 && (
+            {lightboxSources.length > 1 && (
               <>
                 <button
                   aria-label="Previous image"
-                  onClick={() => setLightboxIndex((i) => (i - 1 + selectedProject.screenshots.length) % selectedProject.screenshots.length)}
+                  onClick={() => setLightboxIndex((i) => (i - 1 + lightboxSources.length) % lightboxSources.length)}
                   className="absolute left-3 top-1/2 -translate-y-1/2 z-[65] p-3 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white border border-slate-700/60 backdrop-blur-sm"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M12.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L8.414 10l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd"/></svg>
                 </button>
                 <button
                   aria-label="Next image"
-                  onClick={() => setLightboxIndex((i) => (i + 1) % selectedProject.screenshots.length)}
+                  onClick={() => setLightboxIndex((i) => (i + 1) % lightboxSources.length)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 z-[65] p-3 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white border border-slate-700/60 backdrop-blur-sm"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
@@ -580,7 +591,7 @@ export default function Projects() {
             )}
             {/* Counter */}
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-slate-200 text-sm bg-slate-900/50 px-3 py-1 rounded-full border border-slate-700/60">
-              {lightboxIndex + 1} / {selectedProject.screenshots.length}
+              {lightboxIndex + 1} / {lightboxSources.length}
             </div>
           </div>
         </div>
