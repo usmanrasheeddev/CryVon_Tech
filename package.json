@@ -33,6 +33,7 @@
     "@types/react": "19.1.12",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
+    "puppeteer": "^24.24.0",
     "tailwindcss": "^4"
   }
 }

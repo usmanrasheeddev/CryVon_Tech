@@ -1,17 +1,18 @@
 {
   "pages": {
     "/admin/page": [
-      "static/chunks/ff1a16fafef87110.js",
-      "static/chunks/7dd66bdf8a7e5707.js",
-      "static/chunks/14aac1be2c97ff41.css",
-      "static/chunks/16d05673faccc33c.js",
-      "static/chunks/5a155b8d0d428d1f.js",
-      "static/chunks/f7a3fb139390e2fe.js",
-      "static/chunks/be0181a504c3dd6f.js",
-      "static/chunks/569f8ca39997ccda.js",
-      "static/chunks/c19da6693934fea1.js",
-      "static/chunks/8082ab48faca5ea1.js",
-      "static/chunks/turbopack-3c31201170ed224f.js"
+      "static/chunks/504003311425f84c.js",
+      "static/chunks/db40686d3c8a0b66.js",
+      "static/chunks/2473c16c0c2f6b5f.css",
+      "static/chunks/24d8eeb959414280.css",
+      "static/chunks/4de9df2b57b937ec.js",
+      "static/chunks/41f289a160d0ca8d.js",
+      "static/chunks/5777cf7c965c910a.js",
+      "static/chunks/de82795a5a76f7e2.js",
+      "static/chunks/bcd776aef1a7022b.js",
+      "static/chunks/c85c43ed9abc01cc.js",
+      "static/chunks/8e7d861ddefca71b.js",
+      "static/chunks/turbopack-77bba24aa09a86b6.js"
     ]
   }
 }

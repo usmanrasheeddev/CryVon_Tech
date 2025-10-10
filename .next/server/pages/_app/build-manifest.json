@@ -6,9 +6,9 @@
   "rootMainFiles": [],
   "pages": {
     "/_app": [
-      "static/chunks/e60ef129113f6e24.js",
-      "static/chunks/5a9bc17bd4838f70.js",
-      "static/chunks/turbopack-e5187034ea2c09d5.js"
+      "static/chunks/19c04f7813400784.js",
+      "static/chunks/bf8684cf2c5016b5.js",
+      "static/chunks/turbopack-772ae6d1cb59f923.js"
     ]
   },
   "ampFirstPages": []
