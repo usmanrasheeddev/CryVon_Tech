@@ -264,10 +264,10 @@ export default function Projects() {
                   style={{ backgroundImage: project.image ? `url(${project.image})` : 'none' }}
                 />
                 {/* Overlays */}
-                <div className="w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 absolute inset-0"></div>
-                <div className="w-full h-full bg-slate-800/30 group-hover:scale-110 transition-transform duration-700"></div>
+                <div className="w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 absolute inset-0 pointer-events-none"></div>
+                <div className="w-full h-full bg-slate-800/30 group-hover:scale-110 transition-transform duration-700 pointer-events-none"></div>
                 <div className="absolute bottom-4 left-4">
-                  <span className="px-3 py-1 bg-slate-900/80 text-xs text-slate-300 rounded-full backdrop-blur-sm">
+                  <span className="px-3 py-1 bg-slate-900/80 text-xs text-slate-300 rounded-full backdrop-blur-sm pointer-events-none">
                     {project.category.toUpperCase()}
                   </span>
                 </div>
@@ -364,6 +364,7 @@ export default function Projects() {
                             key={i}
                             className="relative min-w-full h-full cursor-zoom-in"
                             onClick={() => openLightbox(i)}
+                            onTouchStart={() => openLightbox(i)}
                             title="Click to view full image"
                           >
                             <Image
@@ -377,8 +378,8 @@ export default function Projects() {
                           </div>
                         ))}
                       </div>
-                      {/* Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
+                      {/* Overlay (click-through) */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 pointer-events-none" />
                       {/* Arrows */}
                       <button
                         aria-label="Previous slide"
@@ -398,10 +399,13 @@ export default function Projects() {
                   ) : (
                     <>
                       <div
-                        className="absolute inset-0 bg-cover bg-center"
+                        className="absolute inset-0 bg-cover bg-center cursor-zoom-in"
                         style={{ backgroundImage: selectedProject?.image ? `url(${selectedProject.image})` : 'none' }}
+                        onClick={() => openLightbox(0)}
+                        onTouchStart={() => openLightbox(0)}
+                        title="Click to view full image"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 pointer-events-none" />
                       {!selectedProject?.image && (
                         <div className="absolute inset-0 flex items-center justify-center text-5xl">🚀</div>
                       )}
