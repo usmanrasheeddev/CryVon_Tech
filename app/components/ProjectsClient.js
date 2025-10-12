@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -62,6 +63,80 @@ export default function Projects() {
   duration: "3 months",
   link: "https://asteptowardhaq.netlify.app/"
 },
+
+    {
+      id: 8,
+      title: "FinDash",
+      category: "Personal Finance / FinTech Dashboard",
+      description: "SaaS-ready personal finance dashboard with charts, transactions, goals, and secure auth.",
+      fullDescription: "FinDash — Personal Finance Dashboard designed for speed, clarity, and scale. It includes an interactive analytics dashboard (Cash Flow, Expense Breakdown, Summary KPIs), full Transactions CRUD with bulk operations and CSV import/export, goals management, secure authentication, and a polished responsive UI with animations and global fallbacks. The system is built production-ready with strong typing, validations, CI/CD, and a scalable monorepo backend.",
+      technologies: [
+        "Next.js 14 (App Router)",
+        "TypeScript",
+        "Tailwind CSS",
+        "React Query",
+        "Recharts",
+        "Framer Motion",
+        "lucide-react",
+        "Node.js/Express",
+        "Prisma ORM",
+        "PostgreSQL",
+        "Zod",
+        "CSV (multer)",
+        "JWT (jose)",
+        "Helmet",
+        "CORS",
+        "GitHub Actions",
+        "ESLint/Prettier",
+        "Vercel (Web)",
+        "Railway (API/DB)"
+      ],
+      result: "Production-ready, scalable, and visually polished—ideal for fintech dashboards and personal finance SaaS.",
+      image: "/findash01.png",
+      screenshots: [
+        "/findash01.png",
+        "/findash02.png",
+        "/findash03.png",
+        "/findash05.png",
+        "/findash06.png"
+      ],
+      features: [
+        "Interactive Dashboard & KPIs",
+        "Transactions CRUD + Bulk Delete",
+        "CSV Import/Export",
+        "Goals Management",
+        "Secure Auth (Auth0)",
+        "Light/Dark Theme"
+      ],
+      more: {
+        title: "FinDash — Personal Finance Dashboard (SaaS-ready)",
+        overview: "Use is very simple: sign in, explore the dashboard (Cash Flow, KPIs, Breakdown), manage transactions (create/edit/delete, bulk delete all), import/export CSV, manage goals, and switch light/dark theme. New users get demo data to avoid blank states. The app includes global loading/error fallbacks and health endpoints.",
+        features: [
+          "Interactive Dashboard (Cash Flow, Expense Breakdown, Summary KPIs)",
+          "Transactions CRUD with bulk Delete All",
+          "CSV Import/Export",
+          "Goals management",
+          "Secure Auth (Auth0 login/signup)",
+          "Demo data for new users (no blank state)",
+          "Light/Dark theme",
+          "Polished responsive UI with animations",
+          "Global loading/error fallbacks",
+          "Health endpoints"
+        ],
+        techStack: [
+          "Next.js 14 (App Router) + TypeScript",
+          "TailwindCSS, React Query, Recharts, Framer Motion, lucide-react",
+          "Node.js/Express, Prisma ORM, PostgreSQL, Zod, multer (CSV), JWT (jose), helmet, CORS",
+          "CI/CD: GitHub Actions, ESLint/Prettier",
+          "Deployment: Vercel (web) + Railway (API/DB)",
+          "Monorepo architecture with proxy layer and graceful shutdown"
+        ]
+      },
+      client: "Internal Portfolio",
+      duration: "3 weeks",
+      link: "https://fin-dash-web.vercel.app/",
+      github: "https://github.com/usmanrasheeddev/FinDash"
+    },
 
     
 
@@ -329,9 +404,9 @@ export default function Projects() {
         Lets discuss how we can bring your ideas to life with our expertise and innovative solutions.
 
           </p>
-          <button className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 transform hover:-translate-y-1 shadow hover:shadow-lg font-medium">
+          <Link href="/contact" className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 transform hover:-translate-y-1 shadow hover:shadow-lg font-medium inline-block text-center">
             Get Free Consultation
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -464,7 +539,7 @@ export default function Projects() {
                   
                   <h4 className="text-xl font-semibold mb-4">Key Features</h4>
                   <ul className="space-y-2">
-                    {selectedProject.features.map((feature, i) => (
+                    {(selectedProject.features ?? selectedProject.more?.features ?? []).map((feature, i) => (
                       <li key={i} className="flex items-start">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-400 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
