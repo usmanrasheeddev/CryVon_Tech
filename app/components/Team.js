@@ -215,20 +215,14 @@ export function Team() {
               className="bg-slate-800/30 rounded-xl border border-slate-700/30 overflow-hidden group hover:border-blue-500/30 transition-all duration-500 hover:scale-[1.02]"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-            {/* Image with fallback */}
+            {/* Image */}
             <div className="h-60 relative overflow-hidden">
               <Image
-                src={member.image || "/team/placeholder.svg"}
+                src={member.image}
                 alt={member.name}
                 width={400}
                 height={400}
                 className="w-full h-full object-cover"
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  if (img.getAttribute('data-fallback') === 'true') return; // avoid loop
-                  img.setAttribute('data-fallback', 'true');
-                  img.src = "/team/placeholder.svg";
-                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
             </div>

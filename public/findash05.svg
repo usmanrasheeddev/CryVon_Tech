@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#0f172a"/>
+  <g fill="#fbbf24" font-family="Inter, system-ui, Arial" text-anchor="middle">
+    <text x="600" y="340" font-size="64" font-weight="700">Goals</text>
+    <text x="600" y="385" font-size="26" opacity="0.9">Targets • Progress • Insights</text>
+  </g>
+</svg>
