@@ -133,7 +133,7 @@ export default function Projects() {
         ]
       },
       client: "Internal Portfolio",
-      duration: "3 weeks",
+  duration: "1 week",
       link: "https://fin-dash-web.vercel.app/",
       github: "https://github.com/usmanrasheeddev/FinDash"
     },
