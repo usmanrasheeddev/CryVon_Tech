@@ -215,17 +215,23 @@ export function Team() {
               className="bg-slate-800/30 rounded-xl border border-slate-700/30 overflow-hidden group hover:border-blue-500/30 transition-all duration-500 hover:scale-[1.02]"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-             {/* Image */}
-<div className="h-60 relative overflow-hidden">
-  <Image
-    src={member.image}      // 👈 yahan tumhare teamData se image aayegi (e.g. "/team/asim.jpg")
-    alt={member.name}
-    width={400}             // 👈 image ka size control karne ke liye
-    height={400}
-    className="w-full h-full object-cover"
-  />
-  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
-</div>
+            {/* Image with fallback */}
+            <div className="h-60 relative overflow-hidden">
+              <Image
+                src={member.image || "/team/placeholder.svg"}
+                alt={member.name}
+                width={400}
+                height={400}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (img.getAttribute('data-fallback') === 'true') return; // avoid loop
+                  img.setAttribute('data-fallback', 'true');
+                  img.src = "/team/placeholder.svg";
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+            </div>
 
               
               {/* Content */}
