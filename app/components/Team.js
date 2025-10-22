@@ -48,14 +48,20 @@ export function Team() {
       }
     ],
     development: [
-      {
-        id: 4,
-        name: "Ibrahim Yousaf",
-        role: "Senior Frontend Developer",
-        image: "/team/ib.jpg",
-        bio: "Specialized in building complex React applications with modern state management and responsive designs.",
-        skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-        social: { linkedin: "https://www.linkedin.com/in/ibrahim-yousaf-139200332/", github: "#" }
+      
+
+
+
+
+
+{
+        id: 9,
+        name: "Zainab Hussain",
+        role: "Senior UI Designer",
+        image: "/zainab.jpg",
+        bio: "Creates visually stunning interfaces that enhance user experience and align with brand identity.",
+        skills: ["UI Design", "Design Systems", "Illustration", "Animation"],
+        social: { linkedin: "#", behance: "#" }
       },
       {
         id: 5,
@@ -67,19 +73,19 @@ export function Team() {
         social: { linkedin: "#", dribbble: "#" }
       },
       {
-        id: 6,
-        name: "Bilal Siddiqui",
-        role: "Frontend Architect",
-        image: "/team/bilal-siddiqui.jpg",
-        bio: "Expert in building scalable frontend architectures and optimizing web performance for large applications.",
-        skills: ["Vue.js", "Nuxt.js", "GraphQL", "Performance Optimization"],
-        social: { linkedin: "#", github: "#" }
+        id: 4,
+        name: "Ibrahim Yousaf",
+        role: "Senior Frontend Developer",
+        image: "/team/ib.jpg",
+        bio: "Specialized in building complex React applications with modern state management and responsive designs.",
+        skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+        social: { linkedin: "https://www.linkedin.com/in/ibrahim-yousaf-139200332/", github: "#" }
       },
       {
         id: 7,
         name: "Ayesha Malik",
         role: "Backend Developer",
-        image: "/team/ayesha-malik.jpg",
+        image: "/ayesha.jpg",
         bio: "Specializes in building robust and scalable server-side applications with modern technologies.",
         skills: ["Node.js", "Python", "PostgreSQL", "API Design"],
         social: { linkedin: "#", github: "#" }
@@ -95,14 +101,14 @@ export function Team() {
       }
     ],
     design: [
-      {
-        id: 9,
-        name: "Zainab Hussain",
-        role: "Senior UI Designer",
-        image: "/team/zainab-hussain.jpg",
-        bio: "Creates visually stunning interfaces that enhance user experience and align with brand identity.",
-        skills: ["UI Design", "Design Systems", "Illustration", "Animation"],
-        social: { linkedin: "#", behance: "#" }
+     {
+        id: 6,
+        name: "Bilal Siddiqui",
+        role: "Frontend Architect",
+        image: "/team/bilal-siddiqui.jpg",
+        bio: "Expert in building scalable frontend architectures and optimizing web performance for large applications.",
+        skills: ["Vue.js", "Nuxt.js", "GraphQL", "Performance Optimization"],
+        social: { linkedin: "#", github: "#" }
       },
       {
         id: 10,
@@ -119,7 +125,7 @@ export function Team() {
         id: 11,
         name: "Sara Ibrahim",
         role: "Digital Marketing Manager",
-        image: "/team/sara-ibrahim.jpg",
+        image: "/sara.jpg",
         bio: "Develops and executes comprehensive digital marketing strategies to drive growth and engagement.",
         skills: ["SEO", "Content Strategy", "Social Media", "Analytics"],
         social: { linkedin: "#", twitter: "#" }
@@ -215,17 +221,17 @@ export function Team() {
               className="bg-slate-800/30 rounded-xl border border-slate-700/30 overflow-hidden group hover:border-blue-500/30 transition-all duration-500 hover:scale-[1.02]"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-             {/* Image */}
-<div className="h-60 relative overflow-hidden">
-  <Image
-    src={member.image}      // 👈 yahan tumhare teamData se image aayegi (e.g. "/team/asim.jpg")
-    alt={member.name}
-    width={400}             // 👈 image ka size control karne ke liye
-    height={400}
-    className="w-full h-full object-cover"
-  />
-  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
-</div>
+            {/* Image */}
+            <div className="h-60 relative overflow-hidden">
+              <Image
+                src={member.image}
+                alt={member.name}
+                width={400}
+                height={400}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+            </div>
 
               
               {/* Content */}

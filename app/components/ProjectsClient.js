@@ -1,27 +1,144 @@
 "use client";
 
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [showMore, setShowMore] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
   const projectsRef = useRef(null);
+
+  // Derived media state for the currently selected project
+  const projectScreens = Array.isArray(selectedProject?.screenshots)
+    ? selectedProject.screenshots.filter(Boolean)
+    : [];
+  const hasScreens = projectScreens.length > 0;
+  const fallbackImage = selectedProject?.image || '';
+  const lightboxSources = hasScreens ? projectScreens : (fallbackImage ? [fallbackImage] : []);
 
   const projectsData = [
    {
   id: 1,
-  title: "Data Analytics",
-  category: "data",
-  description: "Professional data analysis and business intelligence services.",
-  fullDescription: "We provide end-to-end data analysis solutions that help businesses make informed decisions. Our services include data cleaning, visualization, predictive analytics, and reporting. By turning raw data into actionable insights, we enable companies to optimize operations and improve strategy.",
-  technologies: ["Python", "SQL", "Excel", "Power BI", "Tableau"],
-  result: "Helped clients increase efficiency and decision-making accuracy by 40%",
-  image: "/api/placeholder/400/250",
-  features: ["Data Cleaning & Preparation", "Visualization Dashboards", "Predictive Analytics", "Custom Reports"],
-  client: "Multiple SME & Enterprise Clients",
-  duration: "Ongoing",
-  link: "#"
+  title: "A Step towards Haq",
+  category: "web",
+  description: "Islamic education platform for online Qur'an courses, scholar profiles, certificates, and community outreach.",
+  fullDescription: "A Step towards Haq is a non‑profit Islamic education platform focused on making Qur'an learning accessible. The site features a course catalog, scholar profiles, certificate information, and a contact channel. It delivers a responsive, mobile‑first user experience with a hero slider, clear navigation, and fast static deployment on Netlify.",
+  technologies: ["EJS/React", "PostgreSQL", "REST APIs", "Bootstrap 5", "Node.js", "Express.js", "Swiper.js", "Font Awesome", "HTML5", "CSS3", "Netlify"],
+  result: "Launched a responsive education platform with course discovery, certificates, and user onboarding.",
+  image: "https://asteptowardhaq.netlify.app/assets/images/main-slider/main.png",
+  screenshots: [
+    "/s01.png",
+    "/s02.png",
+    "/s03.png",
+    "/s04.png",
+    "/s05.png",
+    "/certificate.png"
+  ],
+  more: {
+    title: "Course Management System (Referral-Based)",
+    overview: "Developed a smart course management platform featuring an integrated referral system, automated certification, and real-time notification handling.",
+    features: [
+      "Referral system with multi-level referral tree (admin view)",
+      "Chain broken notification alerts",
+      "Auto-generated course completion certificates",
+      "Admin dashboard to manage users, courses, and referral data"
+    ],
+    techStack: ["Express.js", "PostgreSQL", "Node.js", "REST APIs", "Authentication", "EJS/React"]
+  },
+  features: [
+    "Course Catalog & Enrollment CTA",
+    "Scholar Profiles",
+    "Certificates & Verification Info",
+    "Responsive UI with Swiper Hero",
+    "Contact & Support",
+    "User Login/Profile",
+    "SEO‑friendly static deployment"
+  ],
+  client: "A Step towards Haq",
+  duration: "3 months",
+  link: "https://asteptowardhaq.netlify.app/"
 },
+
+    {
+      id: 8,
+      title: "FinDash",
+      category: "Personal Finance / FinTech Dashboard",
+      description: "SaaS-ready personal finance dashboard with charts, transactions, goals, and secure auth.",
+      fullDescription: "FinDash — Personal Finance Dashboard designed for speed, clarity, and scale. It includes an interactive analytics dashboard (Cash Flow, Expense Breakdown, Summary KPIs), full Transactions CRUD with bulk operations and CSV import/export, goals management, secure authentication, and a polished responsive UI with animations and global fallbacks. The system is built production-ready with strong typing, validations, CI/CD, and a scalable monorepo backend.",
+      technologies: [
+        "Next.js 14 (App Router)",
+        "TypeScript",
+        "Tailwind CSS",
+        "React Query",
+        "Recharts",
+        "Framer Motion",
+        "lucide-react",
+        "Node.js/Express",
+        "Prisma ORM",
+        "PostgreSQL",
+        "Zod",
+        "CSV (multer)",
+        "JWT (jose)",
+        "Helmet",
+        "CORS",
+        "GitHub Actions",
+        "ESLint/Prettier",
+        "Vercel (Web)",
+        "Railway (API/DB)"
+      ],
+      result: "Production-ready, scalable, and visually polished—ideal for fintech dashboards and personal finance SaaS.",
+      image: "/findash01.png",
+      screenshots: [
+        "/findash01.png",
+        "/findash02.png",
+        "/findash03.png",
+        "/findash05.png",
+        "/findash06.png"
+      ],
+      features: [
+        "Interactive Dashboard & KPIs",
+        "Transactions CRUD + Bulk Delete",
+        "CSV Import/Export",
+        "Goals Management",
+        "Secure Auth (Auth0)",
+        "Light/Dark Theme"
+      ],
+      more: {
+        title: "FinDash — Personal Finance Dashboard (SaaS-ready)",
+        overview: "Use is very simple: sign in, explore the dashboard (Cash Flow, KPIs, Breakdown), manage transactions (create/edit/delete, bulk delete all), import/export CSV, manage goals, and switch light/dark theme. New users get demo data to avoid blank states. The app includes global loading/error fallbacks and health endpoints.",
+        features: [
+          "Interactive Dashboard (Cash Flow, Expense Breakdown, Summary KPIs)",
+          "Transactions CRUD with bulk Delete All",
+          "CSV Import/Export",
+          "Goals management",
+          "Secure Auth (Auth0 login/signup)",
+          "Demo data for new users (no blank state)",
+          "Light/Dark theme",
+          "Polished responsive UI with animations",
+          "Global loading/error fallbacks",
+          "Health endpoints"
+        ],
+        techStack: [
+          "Next.js 14 (App Router) + TypeScript",
+          "TailwindCSS, React Query, Recharts, Framer Motion, lucide-react",
+          "Node.js/Express, Prisma ORM, PostgreSQL, Zod, multer (CSV), JWT (jose), helmet, CORS",
+          "CI/CD: GitHub Actions, ESLint/Prettier",
+          "Deployment: Vercel (web) + Railway (API/DB)",
+          "Monorepo architecture with proxy layer and graceful shutdown"
+        ]
+      },
+      client: "Internal Portfolio",
+  duration: "1 week",
+      link: "https://fin-dash-web.vercel.app/",
+      github: "https://github.com/usmanrasheeddev/FinDash"
+    },
+
+    
 
     {
       id: 2,
@@ -108,13 +225,68 @@ export default function Projects() {
 
   const openProjectDetail = (project) => {
     setSelectedProject(project);
+    setCurrentSlide(0);
+    setShowMore(false);
+    setIsLightboxOpen(false);
     document.body.style.overflow = 'hidden';
   };
 
   const closeProjectDetail = () => {
     setSelectedProject(null);
+    setShowMore(false);
+    setIsLightboxOpen(false);
     document.body.style.overflow = 'auto';
   };
+
+  const openLightbox = (index = 0) => {
+    // Only open if there is at least one valid image source
+    if ((Array.isArray(selectedProject?.screenshots) && selectedProject.screenshots.filter(Boolean).length > 0) || selectedProject?.image) {
+      setLightboxIndex(index);
+      setIsLightboxOpen(true);
+    }
+  };
+
+  const closeLightbox = () => {
+    setIsLightboxOpen(false);
+  };
+
+  // Auto-play slides when modal open and screenshots available
+  useEffect(() => {
+    if (!selectedProject || isLightboxOpen || !hasScreens || projectScreens.length < 2) return;
+    const total = projectScreens.length;
+    const id = setInterval(() => {
+      setCurrentSlide((s) => (s + 1) % total);
+    }, 3000);
+    return () => clearInterval(id);
+  }, [selectedProject, isLightboxOpen, hasScreens, projectScreens.length]);
+
+  // Keyboard navigation for slides (left/right arrows)
+  useEffect(() => {
+    if (!selectedProject || isLightboxOpen || !hasScreens || projectScreens.length < 2) return;
+    const total = projectScreens.length;
+    const onKey = (e) => {
+      if (e.key === 'ArrowLeft') {
+        setCurrentSlide((s) => (s - 1 + total) % total);
+      } else if (e.key === 'ArrowRight') {
+        setCurrentSlide((s) => (s + 1) % total);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedProject, isLightboxOpen, hasScreens, projectScreens.length]);
+
+  // Keyboard navigation for Lightbox (ESC + arrows)
+  useEffect(() => {
+    if (!isLightboxOpen || !selectedProject || lightboxSources.length < 2) return;
+    const total = lightboxSources.length;
+    const onKey = (e) => {
+      if (e.key === 'Escape') return closeLightbox();
+      if (e.key === 'ArrowLeft') setLightboxIndex((i) => (i - 1 + total) % total);
+      if (e.key === 'ArrowRight') setLightboxIndex((i) => (i + 1) % total);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isLightboxOpen, selectedProject, lightboxSources.length]);
 
   return (
     <section id="projects" className="py-20 bg-slate-900 text-slate-100 overflow-hidden">
@@ -164,10 +336,16 @@ export default function Projects() {
             >
               {/* Project Image */}
               <div className="h-48 overflow-hidden relative">
-                <div className="w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 absolute inset-0"></div>
-                <div className="w-full h-full bg-slate-800/30 group-hover:scale-110 transition-transform duration-700"></div>
+                {/* Background Image Layer */}
+                <div
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: project.image ? `url(${project.image})` : 'none' }}
+                />
+                {/* Overlays */}
+                <div className="w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 absolute inset-0 pointer-events-none"></div>
+                <div className="w-full h-full bg-slate-800/30 group-hover:scale-110 transition-transform duration-700 pointer-events-none"></div>
                 <div className="absolute bottom-4 left-4">
-                  <span className="px-3 py-1 bg-slate-900/80 text-xs text-slate-300 rounded-full backdrop-blur-sm">
+                  <span className="px-3 py-1 bg-slate-900/80 text-xs text-slate-300 rounded-full backdrop-blur-sm pointer-events-none">
                     {project.category.toUpperCase()}
                   </span>
                 </div>
@@ -226,9 +404,9 @@ export default function Projects() {
         Lets discuss how we can bring your ideas to life with our expertise and innovative solutions.
 
           </p>
-          <button className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 transform hover:-translate-y-1 shadow hover:shadow-lg font-medium">
+          <Link href="/contact" className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 transform hover:-translate-y-1 shadow hover:shadow-lg font-medium inline-block text-center">
             Get Free Consultation
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -251,8 +429,66 @@ export default function Projects() {
             <div className="p-6">
               {/* Project Header */}
               <div className="mb-8">
-                <div className="h-64 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl mb-6 flex items-center justify-center">
-                  <div className="text-5xl">🚀</div>
+                <div className="h-64 rounded-xl mb-6 relative overflow-hidden">
+                  {hasScreens ? (
+                    <>
+                      {/* Slides Track */}
+                      <div
+                        className="absolute inset-0 flex transition-transform duration-700 ease-in-out"
+                        style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                      >
+                        {projectScreens.map((src, i) => (
+                          <div
+                            key={i}
+                            className="relative min-w-full h-full cursor-zoom-in"
+                            onClick={() => openLightbox(i)}
+                            onTouchStart={() => openLightbox(i)}
+                            title="Click to view full image"
+                          >
+                            <Image
+                              src={src}
+                              alt={`project-slide-${i + 1}`}
+                              fill
+                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 800px"
+                              priority={i === 0}
+                              className="object-cover"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      {/* Overlay (click-through) */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 pointer-events-none" />
+                      {/* Arrows */}
+                      <button
+                        aria-label="Previous slide"
+                        onClick={() => setCurrentSlide((s) => (s - 1 + projectScreens.length) % projectScreens.length)}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/70 text-white border border-slate-700/60 backdrop-blur-sm transition"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M12.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L8.414 10l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd"/></svg>
+                      </button>
+                      <button
+                        aria-label="Next slide"
+                        onClick={() => setCurrentSlide((s) => (s + 1) % projectScreens.length)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/70 text-white border border-slate-700/60 backdrop-blur-sm transition"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <div
+                        className="absolute inset-0 bg-cover bg-center cursor-zoom-in"
+                        style={{ backgroundImage: fallbackImage ? `url(${fallbackImage})` : 'none' }}
+                        onClick={() => fallbackImage && openLightbox(0)}
+                        onTouchStart={() => fallbackImage && openLightbox(0)}
+                        title="Click to view full image"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 pointer-events-none" />
+                      {!fallbackImage && (
+                        <div className="absolute inset-0 flex items-center justify-center text-5xl">🚀</div>
+                      )}
+                    </>
+                  )}
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
@@ -303,7 +539,7 @@ export default function Projects() {
                   
                   <h4 className="text-xl font-semibold mb-4">Key Features</h4>
                   <ul className="space-y-2">
-                    {selectedProject.features.map((feature, i) => (
+                    {(selectedProject.features ?? selectedProject.more?.features ?? []).map((feature, i) => (
                       <li key={i} className="flex items-start">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-400 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
@@ -312,14 +548,71 @@ export default function Projects() {
                       </li>
                     ))}
                   </ul>
+
+                  {/* More details toggle */}
+                  {selectedProject.more && (
+                    <div className="mt-8">
+                      <button
+                        onClick={() => setShowMore((v) => !v)}
+                        className="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-slate-700/50 hover:bg-slate-700 transition border border-slate-600/50"
+                        aria-expanded={showMore}
+                        aria-controls="more-details"
+                      >
+                        <span className="font-semibold">More details</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" className={`h-5 w-5 transition-transform ${showMore ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.586l3.71-3.356a.75.75 0 011.04 1.08l-4.23 3.826a.75.75 0 01-1.04 0L5.25 8.29a.75.75 0 01-.02-1.08z" clipRule="evenodd"/></svg>
+                      </button>
+                      {showMore && (
+                        <div id="more-details" className="mt-4 space-y-5">
+                          <div>
+                            <h5 className="text-lg font-semibold mb-1">{selectedProject.more.title}</h5>
+                            <p className="text-slate-300">{selectedProject.more.overview}</p>
+                          </div>
+                          <div>
+                            <h6 className="font-semibold mb-2">Highlights</h6>
+                            <ul className="space-y-2">
+                              {selectedProject.more.features.map((f, idx) => (
+                                <li key={idx} className="flex items-start">
+                                  <span className="mt-0.5 mr-2">🔹</span>
+                                  <span className="text-slate-300">{f}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div>
+                            <h6 className="font-semibold mb-2">Tech Stack</h6>
+                            <div className="flex flex-wrap gap-2">
+                              {selectedProject.more.techStack.map((t, idx) => (
+                                <span key={idx} className="px-2 py-1 bg-slate-700/60 border border-slate-600/60 rounded-md text-xs text-slate-200">{t}</span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
               
               {/* Action Buttons */}
-              <div className="flex gap-4 mt-8 pt-6 border-t border-slate-700/50">
-                <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 flex-1">
+              <div className="flex flex-col sm:flex-row gap-4 mt-8 pt-6 border-t border-slate-700/50">
+                <button 
+                  onClick={() => {
+                    if (selectedProject?.link) {
+                      window.open(selectedProject.link, '_blank', 'noopener,noreferrer');
+                    }
+                  }}
+                  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 flex-1"
+                >
                   Visit Live Project
                 </button>
+                {selectedProject?.github && (
+                  <button 
+                    onClick={() => window.open(selectedProject.github, '_blank', 'noopener,noreferrer')}
+                    className="px-6 py-3 bg-slate-700 text-slate-200 rounded-lg hover:bg-slate-600 transition-all duration-300 flex-1"
+                  >
+                    View Source on GitHub
+                  </button>
+                )}
                 <button 
                   onClick={closeProjectDetail}
                   className="px-6 py-3 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition-all duration-300"
@@ -332,6 +625,52 @@ export default function Projects() {
         </div>
       )}
 
+      {/* Lightbox Overlay */}
+      {selectedProject && isLightboxOpen && lightboxSources.length > 0 && (
+        <div className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
+          <div className="relative w-full max-w-6xl h-[80vh]">
+            <Image
+              src={lightboxSources[lightboxIndex]}
+              alt={`full-image-${lightboxIndex + 1}`}
+              fill
+              sizes="100vw"
+              className="object-contain"
+              priority
+            />
+            {/* Close Button */}
+            <button
+              onClick={closeLightbox}
+              aria-label="Close image"
+              className="absolute top-4 right-4 p-2 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white border border-slate-700/60 backdrop-blur-sm"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6.225 4.811a1 1 0 011.414 0L12 9.172l4.361-4.361a1 1 0 111.414 1.414L13.414 10.586l4.361 4.361a1 1 0 01-1.414 1.414L12 12l-4.361 4.361a1 1 0 01-1.414-1.414l4.361-4.361-4.361-4.361a1 1 0 010-1.414z"/></svg>
+            </button>
+            {/* Arrows */}
+            {lightboxSources.length > 1 && (
+              <>
+                <button
+                  aria-label="Previous image"
+                  onClick={() => setLightboxIndex((i) => (i - 1 + lightboxSources.length) % lightboxSources.length)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-[65] p-3 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white border border-slate-700/60 backdrop-blur-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M12.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L8.414 10l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd"/></svg>
+                </button>
+                <button
+                  aria-label="Next image"
+                  onClick={() => setLightboxIndex((i) => (i + 1) % lightboxSources.length)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-[65] p-3 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white border border-slate-700/60 backdrop-blur-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
+                </button>
+              </>
+            )}
+            {/* Counter */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-slate-200 text-sm bg-slate-900/50 px-3 py-1 rounded-full border border-slate-700/60">
+              {lightboxIndex + 1} / {lightboxSources.length}
+            </div>
+          </div>
+        </div>
+      )}
       <style jsx>{`
         @keyframes fadeInUp {
           from {

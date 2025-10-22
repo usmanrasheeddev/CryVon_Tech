@@ -1,20 +1,30 @@
 {
-  "name": "CryVon_Project",
+  "name": "cryvon-project",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
+    "start:backend": "node backend/server.js",
     "lint": "eslint"
   },
   "dependencies": {
+    "chart.js": "^4.5.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.18",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.0",
     "next": "15.5.2",
     "nodemailer": "^7.0.6",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-icons": "^5.5.0",
-    "sharp": "^0.34.4"
+    "sharp": "^0.34.4",
+    "timezone": "^1.0.23",
+    "utc": "^0.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -23,6 +33,7 @@
     "@types/react": "19.1.12",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
+    "puppeteer": "^24.24.0",
     "tailwindcss": "^4"
   }
 }
