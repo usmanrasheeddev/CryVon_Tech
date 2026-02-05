@@ -23,7 +23,10 @@ export default function Contact() {
         body: JSON.stringify(form),
       });
 
-      if (!res.ok) throw new Error("Failed to submit");
+      const data = await res.json().catch(() => ({}));
+      const isSuccess = res.ok || data?.success === true;
+
+      if (!isSuccess) throw new Error("Failed to submit");
 
       setSubmitStatus("success");
       setForm({ name: "", email: "", subject: "", message: "" });
