@@ -29,11 +29,9 @@ export async function POST(request) {
       `,
     };
 
-    // Send email
     await transporter.sendMail(mailOptions);
 
     console.log("✅ Email sent successfully to:", process.env.TO_EMAIL);
-
     return Response.json({ success: true, message: "Email sent successfully" });
   } catch (error) {
     console.error("❌ Email sending error:", error);

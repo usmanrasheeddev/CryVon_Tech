@@ -138,6 +138,38 @@ export default function Projects() {
       github: "https://github.com/usmanrasheeddev/FinDash"
     },
 
+    {
+      id: 9,
+      title: "Blogify - Personal Blogging System",
+      category: "web",
+      description: "Beginner-friendly personal blogging system built with core web fundamentals.",
+      fullDescription: "Blogify is a fully basic and beginner-level personal blogging system design. It focuses on fundamental CRUD flows, clean page structure, and simple data management to help new developers understand how a blog works end to end.",
+      technologies: ["PHP", "MYSQL", "HTML", "CSS"],
+      result: "Delivered a polished blogging platform with authoring, discovery, and secure access controls.",
+      image: "/blog_project1.png",
+      screenshots: [
+        "/blog_project1.png",
+        "/blog_project2.png",
+        "/blog_project3.png",
+        "/blog_project4.png",
+        "/blog_project5.png",
+        "/blog_project6.png",
+        "/blog_project7.png",
+        "/blog_project8.png"
+      ],
+      features: [
+        "Post creation, editing, and scheduling",
+        "Categories and tags for content organization",
+        "Search and filtering for fast discovery",
+        "User authentication and role-based access",
+        "Responsive reading and admin dashboards",
+        "SEO-friendly URLs and metadata"
+      ],
+      client: "Student",
+      duration: "3 working hours",
+      link: "https://github.com/usmanrasheeddev/Blogify-Personal-Blogging-System"
+    },
+
     
 
     {

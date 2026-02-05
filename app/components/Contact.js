@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getBackendUrl } from "../lib/getBackendUrl";
 
 export default function Contact() {
   const [form, setForm] = useState({name:'', email:'', subject:'', message:''});
@@ -22,23 +23,26 @@ export default function Contact() {
         body: JSON.stringify(form),
       });
 
-    // Also send to backend tracking API
-  const { getBackendUrl } = await import("../lib/getBackendUrl");
-  const backendUrl = getBackendUrl();
-  await fetch(`${backendUrl}/track/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          message: form.message,
-        }),
-      });
-
       if (!res.ok) throw new Error("Failed to submit");
 
       setSubmitStatus("success");
       setForm({ name: "", email: "", subject: "", message: "" });
+
+      // Fire-and-forget tracking so user isn't blocked by slow backend
+      try {
+        const backendUrl = getBackendUrl();
+        void fetch(`${backendUrl}/track/contact`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: form.name,
+            email: form.email,
+            message: form.message,
+          }),
+        }).catch(() => {});
+      } catch (_) {
+        // Swallow tracking errors
+      }
     } catch (error) {
       setSubmitStatus("error");
     } finally {
