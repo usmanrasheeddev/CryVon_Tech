@@ -12,49 +12,47 @@ export function Team() {
   const teamData = {
     leadership: [
       {
-        id: 1,
-        name: "Asim Mughal",
-        role: "CEO & Founder",
-        image: "/team/asim.jpg",
-        bio: "Visionary leader with over 10 years of experience in the tech industry. Founded CryVon-Tech with a mission to deliver cutting-edge solutions.",
-        skills: ["Strategic Planning", "Business Development", "Tech Innovation"],
-        social: { linkedin: "https://www.linkedin.com/in/asim-mughal-b69247299/", twitter: "#" }
-      }
-    ],
-    hr: [
-      {
         id: 2,
         name: "Usman Rasheed",
-        role: "HR Manager",
+        role: "Co-Founder",
         image: "/team/usman1.jpg",
         bio: "Specializes in building high-performing teams and creating a culture of innovation and excellence.",
         skills: ["Talent Management", "Team Building", "Employee Engagement"],
-        social: { linkedin:"https://www.linkedin.com/in/usman-rasheed-3a7158364", 
+        social: {
+          linkedin: "https://www.linkedin.com/in/usman-rasheed-3a7158364",
           twitter: "#",
-        github:"https://github.com/usmanrasheeddev" }
+          github: "https://github.com/usmanrasheeddev"
+        }
       },
       {
         id: 3,
         name: "Faizan Ahmad",
-        role: "HR Specialist",
+        role: "Co-Founder",
         image: "/team/faizan1.jpg",
         bio: "Ensures smooth operations and employee satisfaction, focusing on creating a productive work environment.",
-        skills: ["HR Operations", "Employee Relations", "Performance Management"],
-       social: { 
-          linkedin: "#", 
-          twitter: "https://twitter.com/username" 
-      }
-
+        skills: ["Operations", "Employee Relations", "Performance Management"],
+        social: {
+          linkedin: "#",
+          twitter: "https://twitter.com/username",
+          github: "#"
+        }
       }
     ],
     development: [
-      
-
-
-
-
-
-{
+      {
+        id: 1,
+        name: "Asim Mughal",
+        role: "Senior React Developer",
+        image: "/team/asim.jpg",
+        bio: "Senior React developer with 10+ years of experience building modern, performant web applications.",
+        skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+        social: {
+          linkedin: "https://www.linkedin.com/in/asim-mughal-b69247299/",
+          twitter: "#",
+          github: "#"
+        }
+      },
+      {
         id: 9,
         name: "Zainab Hussain",
         role: "Senior UI Designer",
@@ -101,7 +99,7 @@ export function Team() {
       }
     ],
     design: [
-     {
+      {
         id: 6,
         name: "Bilal Siddiqui",
         role: "Frontend Architect",
@@ -147,13 +145,11 @@ export function Team() {
     { id: 'leadership', name: 'Leadership' },
     { id: 'development', name: 'Development' },
     { id: 'design', name: 'Design' },
-    { id: 'marketing', name: 'Marketing' },
-    { id: 'hr', name: 'Human Resources' }
+    { id: 'marketing', name: 'Marketing' }
   ];
 
   const allTeamMembers = [
     ...teamData.leadership,
-    ...teamData.hr,
     ...teamData.development,
     ...teamData.design,
     ...teamData.marketing

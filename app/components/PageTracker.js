@@ -19,19 +19,43 @@ export default function PageTracker() {
   const ref = document.referrer ? (() => { try { return new URL(document.referrer).pathname; } catch { return ''; } })() : '';
   if (ref && (ref.startsWith('/admin') || ref.startsWith('/admin2') || ref.startsWith('/auth'))) return;
         const duration = Math.round((Date.now() - start) / 1000);
-        await fetch(`${backendUrl}/track/visit`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ page, duration })
-        });
+        if (!backendUrl || backendUrl === 'undefined') return;
+
+        const url = `${backendUrl}/track/visit`;
+        const body = JSON.stringify({ page, duration });
+
+        try {
+          // Prefer sendBeacon for unload/hidden state; it won't throw and is designed for analytics.
+          if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+            const blob = new Blob([body], { type: 'application/json' });
+            navigator.sendBeacon(url, blob);
+            return;
+          }
+
+          await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body,
+            keepalive: true,
+          }).catch(() => {});
+        } catch (_) {
+          // Swallow tracking errors (backend down, CORS, offline) so the app doesn't crash.
+        }
       };
-      window.addEventListener('beforeunload', sendVisit);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') sendVisit();
-      });
+
+      const onBeforeUnload = () => {
+        void sendVisit();
+      };
+
+      const onVisibilityChange = () => {
+        if (document.visibilityState === 'hidden') void sendVisit();
+      };
+
+      window.addEventListener('beforeunload', onBeforeUnload);
+      document.addEventListener('visibilitychange', onVisibilityChange);
       return () => {
-        window.removeEventListener('beforeunload', sendVisit);
-        document.removeEventListener('visibilitychange', sendVisit);
+        window.removeEventListener('beforeunload', onBeforeUnload);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
       };
     }
   }, []);

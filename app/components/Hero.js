@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import Tech from './Tech';
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
@@ -157,99 +158,8 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* Frontend Team Section */}
-      <section className="py-20 bg-slate-800/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Experts</h2>
-            <p className="text-slate-300 max-w-2xl mx-auto">Our frontend developers specialize in creating responsive, performant, and user-friendly interfaces & Handling Backends.</p>
-          </div>
-          
-
-           {/* asim section */}
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-slate-800/30 p-6 rounded-xl border border-slate-700/30 hover:border-blue-500/30 transition-all duration-500 group text-center">
-             <div className="w-32 h-32 bg-slate-700/50 rounded-full flex items-center justify-center mx-auto mb-6 overflow-hidden border-4 border-slate-600/50 group-hover:border-blue-500/30 transition-colors duration-500 relative">
-  <Image
-    src="/team/asim.jpg"
-    alt="Asim Mughal"
-    fill
-    className="object-cover"
-  />
-</div>
-
-              <h3 className="text-xl font-semibold mb-2">Asim Mughal</h3>
-              <p className="text-blue-400 text-sm mb-3">CEO <br/>Senior React Developer</p>
-              <p className="text-slate-300 mb-4 text-sm">Specialized in building complex React applications with modern state management and responsive designs.</p>
-              <div className="flex gap-2 justify-center flex-wrap">
-                <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">React</span>
-                <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">Next.js</span>
-                <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">TypeScript</span>
-              </div>
-            </div>
-
-             {/* usman Section */}
-            
-           <div className="bg-slate-800/30 p-6 rounded-xl border border-slate-700/30 hover:border-purple-500/30 transition-all duration-500 group text-center">
-             <div className="w-32 h-32 bg-slate-700/50 rounded-full flex items-center justify-center mx-auto mb-6 overflow-hidden border-4 border-slate-600/50 group-hover:border-blue-500/30 transition-colors duration-500 relative">
-  <Image
-    src="/team/usman1.jpg"
-    alt="Usman Rasheed"
-    fill
-    className="object-cover"
-  />
-</div>
-
-              <h3 className="text-xl font-semibold mb-2">Usman Rasheed</h3>
-              <p className="text-purple-400 text-sm mb-3">HR <br/>Data Analyst & backend Developer</p>
-              <p className="text-slate-300 mb-4 text-sm">Transforming raw data into meaningful insights to drive smarter business decisions.</p>
-
-             <div className="flex gap-2 justify-center flex-wrap">
-                <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">Python</span>
-                <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">Java</span>
-                <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">Excel</span>
-               <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">SQL</span>
-
-              </div>
-            </div>
-
-                   {/* Faizan Section */}
-            
-            <div className="bg-slate-800/30 p-6 rounded-xl border border-slate-700/30 hover:border-amber-500/30 transition-all duration-500 group text-center">
-              <div className="w-32 h-32 bg-slate-700/50 rounded-full flex items-center justify-center mx-auto mb-6 overflow-hidden border-4 border-slate-600/50 group-hover:border-blue-500/30 transition-colors duration-500 relative">
-  <Image
-    src="/team/faizan2.jpg"
-    alt="Faizan Ahmad"
-    fill
-    className="object-cover"
-  />
-</div>
-
-              <h3 className="text-xl font-semibold mb-2">Faizan Ahmad</h3>
-              <p className="text-amber-400 text-sm mb-3">HR <br/>UI/UX Specialist</p>
-              <p className="text-slate-300 mb-4 text-sm">Creates intuitive user interfaces with a focus on accessibility, performance, and beautiful animations.</p>
-              
-            <div className="flex gap-2 justify-center flex-wrap">
-                <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">Figma</span>
-                <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">Tailwind</span>
-                <span className="px-2 py-1 bg-slate-700/50 text-slate-300 rounded text-xs border border-slate-600/50">Framer</span>
-              </div>
-
-
-
-            </div>
-          </div>
-          
-          <div className="text-center mt-12">
-            <Link href="/team">
-              <button className="px-6 py-2 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition-all duration-300 font-medium border border-slate-600 hover:border-slate-500">
-                Meet Our Full Team
-              </button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Interactive Tech Section */}
+      <Tech />
 
       {/* CTA Section */}
       <section className="py-20">
@@ -275,53 +185,6 @@ useEffect(() => {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-slate-900 py-12 border-t border-slate-800/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <span className="text-2xl font-bold">
-                <span className="text-blue-400">CryVon</span>
-                <span className="text-amber-400">Tech</span>
-              </span>
-              <p className="text-slate-400 mt-4 text-sm">Rising Beyond Limits in Tech Solutions</p>
-            </div>
-            
-            <div>
-              <h3 className="text-slate-200 font-semibold mb-4">Quick Links</h3>
-              <ul className="space-y-2">
-                <li><Link href="/" className="text-slate-400 hover:text-white text-sm transition-colors duration-300">Home</Link></li>
-                <li><Link href="/services" className="text-slate-400 hover:text-white text-sm transition-colors duration-300">Services</Link></li>
-                <li><Link href="/projects" className="text-slate-400 hover:text-white text-sm transition-colors duration-300">Projects</Link></li>
-                <li><Link href="/team" className="text-slate-400 hover:text-white text-sm transition-colors duration-300">Team</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h3 className="text-slate-200 font-semibold mb-4">More</h3>
-              <ul className="space-y-2">
-                <li><Link href="/tech" className="text-slate-400 hover:text-white text-sm transition-colors duration-300">Tech Stack</Link></li>
-                <li><Link href="/careers" className="text-slate-400 hover:text-white text-sm transition-colors duration-300">Career</Link></li>
-                <li><Link href="/contact" className="text-slate-400 hover:text-white text-sm transition-colors duration-300">Contact</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h3 className="text-slate-200 font-semibold mb-4">Contact Info</h3>
-              <ul className="space-y-2 text-slate-400 text-sm">
-                <li>usmanrasheed.dev@gmail.com</li>
-                <li>+92 304 499 3095</li>
-                <li>Gujranwala, Pakistan</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div className="border-t border-slate-800/30 mt-8 pt-8 text-center">
-            <p className="text-slate-500 text-sm">© {new Date().getFullYear()} CryVon Tech. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
 
       <style jsx>{`
         @keyframes pulse-slow {

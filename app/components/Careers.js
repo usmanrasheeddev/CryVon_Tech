@@ -291,7 +291,7 @@ export default function Careers() {
                 2
               </div>
               <h3 className="font-semibold mb-2">Screening</h3>
-              <p className="text-slate-300 text-sm">Initial phone screening with HR</p>
+              <p className="text-slate-300 text-sm">Initial phone screening with our team</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
@@ -327,7 +327,7 @@ export default function Careers() {
               href="/contact"
               className="px-8 py-3 bg-slate-800 text-slate-300 rounded-lg hover:bg-slate-700 transition-all duration-300 transform hover:-translate-y-1 font-medium border border-slate-700/50"
             >
-              Contact HR Team
+              Contact Team
             </a>
           </div>
         </div>
