@@ -2,46 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import Tech from './Tech';
+import HomeExpertiseShowcase from './HomeExpertiseShowcase';
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
-  const [activeSection, setActiveSection] = useState("home"); // Scroll & click ke liye
-
 
   useEffect(() => {
     setIsVisible(true);
   }, []);
-
-  
-
-
-
-useEffect(() => {
-  const sections = ["home", "services", "tech", "projects", "team", "careers", "contact"];
-
-  const handleScroll = () => {
-    let currentSection = "home"; // default
-    sections.forEach((sectionId) => {
-      const section = document.getElementById(sectionId);
-      if (section) {
-        const top = section.getBoundingClientRect().top;
-        if (top <= 80) { // 80px offset for navbar height
-          currentSection = sectionId;
-        }
-      }
-    });
-    setActiveSection(currentSection);
-  };
-
-  window.addEventListener("scroll", handleScroll);
-  handleScroll(); // initial check
-
-  return () => window.removeEventListener("scroll", handleScroll);
-}, []);
-
-
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
@@ -158,8 +126,8 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* Interactive Tech Section */}
-      <Tech />
+      {/* New home “expertise” showcase section */}
+      <HomeExpertiseShowcase />
 
       {/* CTA Section */}
       <section className="py-20">
