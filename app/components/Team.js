@@ -42,7 +42,7 @@ export function Team() {
       {
         id: 1,
         name: "Asim Mughal",
-        role: "Senior React Developer",
+        role: "Co-Founder",
         image: "/team/asim.jpg",
         bio: "Senior React developer with 10+ years of experience building modern, performant web applications.",
         skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],

@@ -7,7 +7,7 @@ export default function Team() {
           <div className="p-6 bg-slate-800/50 rounded-xl hover-box text-center">
             <div className="avatar-placeholder w-16 h-16 mx-auto rounded-full mb-3">AM</div>
             <h3 className="font-semibold">Asim Mughal</h3>
-            <p className="text-xs text-slate-400">Senior React Developer</p>
+            <p className="text-xs text-slate-400">Co-Founder</p>
           </div>
           <div className="p-6 bg-slate-800/50 rounded-xl hover-box text-center">
             <div className="avatar-placeholder w-16 h-16 mx-auto rounded-full mb-3">UR</div>
