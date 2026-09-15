@@ -133,6 +133,17 @@ export default function Careers() {
     ? jobOpenings 
     : jobOpenings.filter(job => job.category === activeCategory);
 
+  const handleApplyClick = (jobTitle) => {
+    const email = "usmanrasheed.dev@gmail.com";
+    const subject = encodeURIComponent(`Application for ${jobTitle}`);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}`;
+
+    const popup = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.href = `mailto:${email}?subject=${subject}`;
+    }
+  };
+
   return (
     <section id="careers" className="py-20 bg-slate-900 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -248,7 +259,11 @@ export default function Careers() {
                   </div>
                   <div className="lg:text-right">
                     <a 
-                      href={`mailto:usmanrasheed.dev@gmail.com?subject=${encodeURIComponent(`Application for ${job.title}`)}`}
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=usmanrasheed.dev@gmail.com&su=${encodeURIComponent(`Application for ${job.title}`)}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        handleApplyClick(job.title);
+                      }}
                       className="px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-lg hover:from-amber-600 hover:to-amber-700 transition-all duration-300 inline-block font-medium transform hover:-translate-y-1 shadow hover:shadow-lg"
                     >
                       Apply Now
@@ -266,7 +281,14 @@ export default function Careers() {
               <h3 className="text-xl font-semibold mb-2">No current openings</h3>
               <p className="text-slate-300 mb-6">We dont have any positions in this category right now, but check back later!</p>
               <a 
-                href="mailto:usmanrasheed.dev@gmail.com"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=usmanrasheed.dev@gmail.com"
+                onClick={(event) => {
+                  event.preventDefault();
+                  const popup = window.open('https://mail.google.com/mail/?view=cm&fs=1&to=usmanrasheed.dev@gmail.com', '_blank', 'noopener,noreferrer');
+                  if (!popup) {
+                    window.location.href = 'mailto:usmanrasheed.dev@gmail.com';
+                  }
+                }}
                 className="px-6 py-3 bg-slate-800 text-slate-300 rounded-lg hover:bg-slate-700 transition-all duration-300 inline-block font-medium border border-slate-700/50"
               >
                 Send General Application
@@ -318,7 +340,14 @@ export default function Careers() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a 
-              href="mailto:usmanrasheed.dev@gmail.com"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=usmanrasheed.dev@gmail.com"
+              onClick={(event) => {
+                event.preventDefault();
+                const popup = window.open('https://mail.google.com/mail/?view=cm&fs=1&to=usmanrasheed.dev@gmail.com', '_blank', 'noopener,noreferrer');
+                if (!popup) {
+                  window.location.href = 'mailto:usmanrasheed.dev@gmail.com';
+                }
+              }}
               className="px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-lg hover:from-amber-600 hover:to-amber-700 transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg font-medium"
             >
               Send General Application
