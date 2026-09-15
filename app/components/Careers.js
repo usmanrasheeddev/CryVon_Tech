@@ -248,7 +248,7 @@ export default function Careers() {
                   </div>
                   <div className="lg:text-right">
                     <a 
-                      href={`mailto:usmanrasheed.dev@gmail.com?subject=Application for ${job.title}`}
+                      href={`mailto:usmanrasheed.dev@gmail.com?subject=${encodeURIComponent(`Application for ${job.title}`)}`}
                       className="px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-lg hover:from-amber-600 hover:to-amber-700 transition-all duration-300 inline-block font-medium transform hover:-translate-y-1 shadow hover:shadow-lg"
                     >
                       Apply Now
@@ -318,7 +318,7 @@ export default function Careers() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a 
-              href="usmanrasheed.dev@gmail.com"
+              href="mailto:usmanrasheed.dev@gmail.com"
               className="px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-lg hover:from-amber-600 hover:to-amber-700 transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg font-medium"
             >
               Send General Application
