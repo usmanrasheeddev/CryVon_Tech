@@ -22,6 +22,21 @@ export default function Projects() {
   const lightboxSources = hasScreens ? projectScreens : (fallbackImage ? [fallbackImage] : []);
 
   const projectsData = [
+    {
+      id: 10,
+      title: "RB Heaters | Rehan Brothers",
+      category: "web",
+      description: "A Gujranwala heater business brought online with a storefront, COD checkout and order-management dashboard.",
+      fullDescription: "Rehan Brothers approached CryVon Tech with an idea: make its heater range accessible online. We built a responsive storefront where customers can explore products and colour variants, create an account, place Cash on Delivery orders and share reviews. A protected admin dashboard helps the team search orders, update their status and manage reviews, with new-order notification emails sent to the store team.",
+      technologies: ["Next.js", "React", "Vercel"],
+      result: "Connected the customer shopping experience with practical tools for the store team.",
+      image: "/rb-heaters-storefront.jpg",
+      screenshots: ["/rb-heaters-storefront.jpg", "/rb-heaters-products.jpg", "/rb-heaters-details.jpg"],
+      features: ["Responsive product storefront", "Product galleries and colour variants", "Cash on Delivery checkout", "Customer accounts and reviews", "Protected admin dashboard", "Order search and status updates", "Store-team order notifications"],
+      client: "Rehan Brothers, Gujranwala",
+      duration: "Delivered",
+      link: "https://rb-heaters.vercel.app/"
+    },
    {
   id: 1,
   title: "A Step towards Haq",

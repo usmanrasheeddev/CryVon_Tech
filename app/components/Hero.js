@@ -55,8 +55,8 @@ export default function Hero() {
               <div className="text-slate-300 text-sm uppercase tracking-wider">Projects Completed</div>
             </div>
             <div className="text-center p-6 bg-slate-800/30 rounded-xl border border-slate-700/30 hover:border-amber-500/30 transition-all duration-500 hover:scale-105">
-              <div className="text-4xl md:text-5xl font-bold text-amber-400 mb-2">50+</div>
-              <div className="text-slate-300 text-sm uppercase tracking-wider">Happy Clients</div>
+              <div className="text-4xl md:text-5xl font-bold text-amber-400 mb-2">Your goals</div>
+              <div className="text-slate-300 text-sm uppercase tracking-wider">Our starting point</div>
             </div>
             <div className="text-center p-6 bg-slate-800/30 rounded-xl border border-slate-700/30 hover:border-green-500/30 transition-all duration-500 hover:scale-105">
               <div className="text-4xl md:text-5xl font-bold text-green-400 mb-2">15+</div>

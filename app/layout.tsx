@@ -20,8 +20,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CryVon Tech",
-  description: "Crystal-Clear Innovation for the Future of Technology",
+  metadataBase: new URL("https://www.cryvon.tech"),
+  title: { default: "CryVon Tech | Web, Mobile App & AI Development in Gujranwala", template: "%s | CryVon Tech" },
+  description: "CryVon Tech builds business websites, e-commerce stores, mobile apps, custom software and AI automation. Based in Gujranwala, Pakistan, working with teams remotely.",
+  openGraph: {
+    type: "website",
+    siteName: "CryVon Tech",
+    title: "CryVon Tech | Built for Business",
+    description: "Web development, mobile apps, e-commerce and AI automation from Gujranwala, Pakistan.",
+  },
 };
 
 export default function RootLayout({

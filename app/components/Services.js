@@ -304,12 +304,12 @@ export default function Services() {
             {/* Stats */}
             <div className="mt-8 grid grid-cols-2 gap-4">
               <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 text-center border border-slate-700/50">
-                <div className="text-2xl font-bold text-blue-400 mb-2">500+</div>
+                <div className="text-2xl font-bold text-blue-400 mb-2">120+</div>
                 <div className="text-sm text-slate-400">Projects Delivered</div>
               </div>
               <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 text-center border border-slate-700/50">
-                <div className="text-2xl font-bold text-purple-400 mb-2">150+</div>
-                <div className="text-sm text-slate-400">Happy Clients</div>
+                <div className="text-2xl font-bold text-purple-400 mb-2">Built for you</div>
+                <div className="text-sm text-slate-400">Solutions for your business</div>
               </div>
             </div>
           </div>
