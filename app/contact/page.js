@@ -1,3 +1,6 @@
+import { pageMetadata } from "../lib/pageMetadata";
+export const metadata = pageMetadata("Contact Our Team", "Discuss your website, mobile app, e-commerce or AI automation project with CryVon Tech. Our online development agency serves businesses worldwide.", "/contact");
+
 // app/contact/page.js
 import Contact from "../components/Contact";
 

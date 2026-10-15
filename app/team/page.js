@@ -1,3 +1,6 @@
+import { pageMetadata } from "../lib/pageMetadata";
+export const metadata = pageMetadata("Meet Our Team", "Meet the CryVon Tech team building websites, mobile apps, custom software and AI solutions from Gujranwala, Pakistan.", "/team");
+
 // app/team/page.js
 import { Team } from "../components/Team";
 
