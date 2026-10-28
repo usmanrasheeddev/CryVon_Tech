@@ -6,7 +6,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import PageTracker from "./components/PageTracker";
 import UserEntryTracker from "./components/UserEntryTracker";
-import CrispChat from "./components/CrispChat";
+import CryVonBot from "./components/CryVonBot";
 
 
 const geistSans = Geist({
@@ -53,7 +53,7 @@ export default function RootLayout({
           telephone: "+923044993095",
           sameAs: ["https://www.linkedin.com/company/cryvontech/"]
         }).replace(/</g, "\\u003c") }} />
-        <CrispChat />
+        <CryVonBot />
   <PageTracker />
   <UserEntryTracker />
         <Navbar />
