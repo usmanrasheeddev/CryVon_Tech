@@ -24,7 +24,7 @@ Manual checks: project selector; portfolio filters and detail links; process but
 
 - The automation example is a deterministic demonstration, clearly labeled; it does not call an AI service or send example input externally.
 - No fabricated testimonials, client metrics or delivery guarantees were added. Existing unsupported homepage counters and placeholder social links were removed from updated pages.
-- The existing canonical `www.cryvon.tech` and Google verification were preserved. Confirm the preferred primary domain before changing SEO or DNS to `getcryvon.tech`.
+- Canonicals, organization schema, sitemap and robots now use `https://getcryvon.tech`, confirmed as a verified domain on the existing Vercel project. Google verification is preserved. No DNS settings were changed.
 - Existing Gmail and WhatsApp contact channels remain. A branded mailbox requires separate mailbox provisioning.
 - The contact honeypot and input limits are basic controls, not distributed rate limiting. Hosting-level abuse controls can be added if traffic requires them.
 - Real inbox delivery and production credentials need a controlled owner test; development verification uses a mocked transport.

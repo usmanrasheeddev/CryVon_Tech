@@ -13,6 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     ...projects.map((p) => `/projects/${p.slug}`),
   ].map((path) => ({
-    url: `https://www.cryvon.tech${path || "/"}`,
+    url: `https://getcryvon.tech${path || "/"}`,
   }));
 }

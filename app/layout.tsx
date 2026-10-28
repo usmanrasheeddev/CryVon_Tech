@@ -11,7 +11,7 @@ import CrispChat from "./components/CrispChat";
 import Engagement from "./components/Engagement";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.cryvon.tech"),
+  metadataBase: new URL("https://getcryvon.tech"),
   title: {
     default: "CryVon Tech | Web, Mobile App & AI Development",
     template: "%s | CryVon Tech",
@@ -44,9 +44,9 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "@id": "https://www.cryvon.tech/#organization",
+              "@id": "https://getcryvon.tech/#organization",
               name: "CryVon Tech",
-              url: "https://www.cryvon.tech/",
+              url: "https://getcryvon.tech/",
               description:
                 "An online agency providing web development, mobile apps, e-commerce, custom software and AI automation worldwide.",
               email: "cryvoncontact@gmail.com",

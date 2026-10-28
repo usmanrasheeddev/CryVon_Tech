@@ -1,5 +1,5 @@
 export function pageMetadata(title, description, path) {
-  const url = `https://www.cryvon.tech${path}`;
+  const url = `https://getcryvon.tech${path}`;
   return {
     title,
     description,
