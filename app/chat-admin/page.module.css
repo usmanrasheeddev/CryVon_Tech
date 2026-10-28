@@ -1,0 +1,14 @@
+.page { min-height: 80vh; padding: 24px; background: #0d1728; color: #e5edf9; font-family: Arial,sans-serif; }
+.header, .toolbar, .pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.header { margin-bottom: 24px; } .header h1 { font-size: 24px; margin: 0 0 8px; } .page h2 { font-size: 17px; }
+.page p, .page small { color: #afc0d7; } .page button { border: 1px solid #355170; border-radius: 8px; background: #173252; color: #e5edf9; padding: 9px 12px; cursor: pointer; }
+.page button:disabled { opacity: .5; cursor: default; } .page input { display: block; width: 100%; padding: 12px; background: #101e33; color: white; border: 1px solid #4f7195; border-radius: 8px; margin: 10px 0; }
+.login { max-width: 430px; padding: 24px; margin: 60px auto; border: 1px solid #355170; border-radius: 14px; } .login p { line-height: 1.7; margin: 16px 0; } .login button { margin: 5px 5px 5px 0; }
+.layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; max-width: 1300px; margin: auto; }
+.sidebar, .transcript { border: 1px solid #2c425f; border-radius: 12px; padding: 16px; min-width: 0; } .toolbar { margin-bottom: 16px; }
+.session, .selected { display: flex; flex-direction: column; gap: 8px; text-align: left; width: 100%; margin-bottom: 8px; overflow-wrap: anywhere; }
+.selected { border-color: #80b8ff !important; background: #1f4673 !important; } .session span,.selected span { font-size: 13px; color: #b9cae0; }
+.transcript { max-height: 80vh; overflow-y: auto; } .turn { border-top: 1px solid #2c425f; margin-top: 20px; padding-top: 16px; }
+.turn h3 { font-size: 13px; color: #83b8ff; margin-top: 16px; }.turn p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; color: #e3ebf6; }
+.turn time { font-size: 12px; color: #95abc7; }.pagination { margin-top: 20px; font-size: 12px; }.error { border: 1px solid #a65959; padding: 12px; color: #ffbdbd !important; border-radius: 8px; }
+@media(max-width:760px) { .page { padding: 16px; }.layout { grid-template-columns: 1fr; }.transcript { max-height: none; }.sidebar { max-height: 380px; overflow-y: auto; } }

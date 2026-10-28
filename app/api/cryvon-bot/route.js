@@ -1,4 +1,9 @@
 import { cryvonBotKnowledge } from "../../lib/cryvonBotKnowledge";
+import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+import { chatStorage, chatHash } from "../../lib/chatStorage";
+
+export const runtime = "nodejs";
 
 const RATE_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 10;
@@ -52,8 +57,32 @@ export async function POST(request) {
     .filter((item) => item && (item.role === "user" || item.role === "model") && typeof item.text === "string")
     .map((item) => ({ role: item.role, parts: [{ text: item.text.slice(0, 1200) }] }));
 
+  const existingSession = request.cookies.get("cryvon_chat_session")?.value;
+  const sessionId = /^[a-f0-9-]{36}$/.test(existingSession || "") ? existingSession : randomUUID();
+  let turn;
+  try {
+    const allowed = await chatStorage("limit", { key: "chat:" + chatHash(key), max: 60, seconds: 3600 });
+    if (!allowed.allowed) return Response.json({ reply: "Please take a break and try again later." }, { status: 429 });
+    turn = await chatStorage("start", { sessionId, text: message });
+  } catch {
+    return Response.json({ error: "Chat is temporarily unavailable. Please try again shortly." }, { status: 503 });
+  }
+
+  async function finish(reply, extra = {}) {
+    try {
+      await chatStorage("complete", { id: turn.id, text: reply, status: extra.fallback || extra.demo ? "error" : "complete" });
+      const response = NextResponse.json({ reply, ...extra });
+      response.cookies.set("cryvon_chat_session", sessionId, {
+        httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 30 * 24 * 3600,
+      });
+      return response;
+    } catch {
+      return Response.json({ error: "Chat is temporarily unavailable. Please try again shortly." }, { status: 503 });
+    }
+  }
+
   if (!process.env.GEMINI_API_KEY) {
-    return Response.json({ reply: fallbackReply(message), demo: true });
+    return finish(fallbackReply(message), { demo: true });
   }
 
   try {
@@ -79,9 +108,9 @@ export async function POST(request) {
     const data = await response.json();
     const reply = data.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
     if (!reply) throw new Error("No text response");
-    return Response.json({ reply });
+    return finish(reply);
   } catch (error) {
     console.error("CryVon bot response failed", error.message);
-    return Response.json({ reply: fallbackReply(message), fallback: true });
+    return finish(fallbackReply(message), { fallback: true });
   }
 }

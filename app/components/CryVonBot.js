@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUp, FiX } from "react-icons/fi";
 import { BiEqualizer } from "react-icons/bi";
@@ -10,6 +11,7 @@ const voiceLanguages = [["en-PK", "English"], ["ur-PK", "Urdu"], ["pa-IN", "Punj
 const stripFormatting = (text) => text.replace(/\*\*(.*?)\*\*/g, "$1").replace(/^\s*[*#]\s/gm, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
 export default function CryVonBot() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([{ role: "model", text: "Hi! How can I help?" }]);
   const [message, setMessage] = useState("");
@@ -231,6 +233,19 @@ export default function CryVonBot() {
 
   const lastReply = [...messages].reverse().find((item) => item.role === "model");
 
+  function robot(large = false) {
+    return <span className={`${styles.avatarFrame} ${large ? styles.launcherFrame : ""}`} role="img" aria-label={`Assistant: ${reaction}`}>
+      <Image src={`/assistant/${reaction}.webp`} alt="" width={80} height={80} sizes={large ? "80px" : "46px"}
+        className={`${styles.avatar} ${styles[reaction] || ""} ${reaction === "idle" ? styles.idleBase : ""}`} />
+      {reaction === "idle" && <>
+        <Image src="/assistant/eyes-off.webp" alt="" aria-hidden="true" width={80} height={80} sizes={large ? "80px" : "46px"} className={`${styles.idleOverlay} ${styles.blinkFrame}`} />
+        <Image src="/assistant/curious.webp" alt="" aria-hidden="true" width={80} height={80} sizes={large ? "80px" : "46px"} className={`${styles.idleOverlay} ${styles.curiousFrame}`} />
+      </>}
+    </span>;
+  }
+
+  if (pathname?.startsWith("/chat-admin")) return null;
+
   return (
     <div className={`${styles.widget} ${open ? styles.openWidget : ""}`}
       style={open && viewport ? {
@@ -242,14 +257,7 @@ export default function CryVonBot() {
           onKeyDown={(event) => { if (event.key === "Escape") closeChat(); }}>
           <header className={styles.header}>
             <div className={styles.identity}>
-              <span className={styles.avatarFrame} role="img" aria-label={`Assistant: ${reaction}`}>
-                <Image src={`/assistant/${reaction}.webp`} alt="" width={60} height={60} sizes="60px"
-                  className={`${styles.avatar} ${styles[reaction] || ""} ${reaction === "idle" ? styles.idleBase : ""}`} />
-                {reaction === "idle" && <>
-                  <Image src="/assistant/blink.webp" alt="" aria-hidden="true" width={60} height={60} sizes="60px" className={`${styles.idleOverlay} ${styles.blinkFrame}`} />
-                  <Image src="/assistant/curious.webp" alt="" aria-hidden="true" width={60} height={60} sizes="60px" className={`${styles.idleOverlay} ${styles.curiousFrame}`} />
-                </>}
-              </span>
+              {robot()}
               <h2>Assistant</h2>
             </div>
             <button type="button" onClick={closeChat} aria-label="Close chat" className={styles.close}><FiX size={22} /></button>
@@ -293,7 +301,7 @@ export default function CryVonBot() {
       ) : (
         <button ref={launcherRef} type="button" onClick={() => { openRef.current = true; setOpen(true); setReaction(pendingRef.current ? "thinking" : "idle"); }}
           aria-label="Open Assistant chat" aria-expanded={false} aria-controls="cryvon-assistant-chat" className={styles.launcher}>
-          <Image src="/mian-g/assistant-wave.webp" alt="" width={80} height={80} sizes="80px" className={styles.mascot} />
+          {robot(true)}
         </button>
       )}
     </div>
