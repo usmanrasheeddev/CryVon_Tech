@@ -23,7 +23,7 @@ function allowRequest(key) {
 function fallbackReply(message) {
   const lower = message.toLowerCase();
   if (/(name|naam|nām)/.test(lower)) {
-    return "I'm Assistant, CryVon Tech's AI assistant. How can I help with your project?";
+    return "I'm Mian g, CryVon Tech's AI assistant—big on ideas, zero tea breaks!";
   }
   if (/(price|cost|budget|rate|qeemat)/.test(lower)) {
     return "A tailored quote needs a review of your requirements. Share your project type, features and budget with our team at getcryvon.tech/contact.";
