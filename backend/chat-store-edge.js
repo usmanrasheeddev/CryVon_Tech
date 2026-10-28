@@ -22,8 +22,12 @@ Deno.serve(async (req) => {
    if(!rows.length)return json({error:"Turn not found"},404);return json({saved:true});
   }
   if(action==="login_create") {
-   await db("cryvon_chat_logins","POST",{id:data.id,code_hash:data.hash,expires_at:new Date(Date.now()+600000).toISOString()});return json({ok:true});
+   await db("cryvon_chat_logins","POST",{id:data.id,code_hash:data.hash,purpose:"password-reset",expires_at:new Date(Date.now()+600000).toISOString()});return json({ok:true});
   }
+  if(action==="credentials") {
+   const rows=await db("cryvon_chat_credentials?id=eq.owner&select=password_hash,version");return json({credentials:rows[0]||null});
+  }
+  if(action==="password_reset") return json({ok:await db("rpc/cryvon_chat_reset_password","POST",{p_id:data.id,p_hash:data.hash,p_password_hash:data.passwordHash})});
   if(action==="login_verify") return json({ok:await db("rpc/cryvon_chat_verify_login","POST",{p_id:data.id,p_hash:data.hash})});
   if(action==="sessions") return json(await db("rpc/cryvon_chat_sessions","POST",{p_offset:Math.max(0,Number(data.offset)||0)}));
   if(action==="turns") {

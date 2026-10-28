@@ -11,6 +11,11 @@ export default function ChatAdmin() {
   const [error, setError] = useState("");
   const [challenge, setChallenge] = useState("");
   const [code, setCode] = useState("");
+  const [email, setEmail] = useState("usmanrasheed.dev@gmail.com");
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const [setupRequired, setSetupRequired] = useState(false);
+  const [recovering, setRecovering] = useState(false);
   const [sessions, setSessions] = useState([]);
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
@@ -29,7 +34,7 @@ export default function ChatAdmin() {
   async function loadSessions(next = 0) {
     const response = await fetch("/api/chat-admin?offset=" + next, { cache: "no-store" });
     const data = await response.json();
-    if (response.status === 401) { setAuthenticated(false); return; }
+    if (response.status === 401) { setAuthenticated(false); setSetupRequired(Boolean(data.setupRequired)); return; }
     if (!response.ok) throw new Error(data.error);
     setSessions(data.sessions); setTotal(data.total); setOffset(next); setAuthenticated(true);
   }
@@ -51,18 +56,39 @@ export default function ChatAdmin() {
   if (checking) return <main className={styles.page}>Loading chat administration…</main>;
   return <main className={styles.page}>
     <header className={styles.header}><div><h1>Chat administration</h1><p>CryVon Tech · Times shown in Pakistan time</p></div>
-      {authenticated && <button disabled={busy} onClick={() => act(async () => { await request("logout"); setAuthenticated(false); setSessions([]); setTurns([]); setSelected(null); })}>Sign out</button>}
+      {authenticated && <button disabled={busy} onClick={() => act(async () => { await request("logout"); setAuthenticated(false); setSessions([]); setTurns([]); setSelected(null); setPassword(""); setConfirmation(""); setRecovering(false); })}>Sign out</button>}
     </header>
     {error && <p role="alert" className={styles.error}>{error}</p>}
     {!authenticated ? <section className={styles.login}>
-      <h2>Owner access</h2><p>A one-time code goes to the owner inbox configured for this website. No new password needed.</p>
-      {!challenge ? <button disabled={busy} onClick={() => act(async () => { const data = await request("request-code"); setChallenge(data.challenge); })}>{busy ? "Sending…" : "Send login code"}</button>
-        : <form onSubmit={(event) => { event.preventDefault(); act(async () => { await request("verify", { challenge, code }); setCode(""); setChallenge(""); await loadSessions(); }); }}>
+      <h2>{setupRequired ? "Set your admin password" : recovering ? "Reset password" : "Owner sign in"}</h2>
+      <p>{setupRequired ? "First-time setup: verify your email once, then choose your fixed password." : recovering ? "A reset code will go only to usmanrasheed.dev@gmail.com." : "Sign in with your email and password."}</p>
+      <label htmlFor="admin-email">Email</label>
+      <input id="admin-email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} disabled={busy || Boolean(challenge)} />
+      {!setupRequired && !recovering ? <form onSubmit={(event) => { event.preventDefault(); act(async () => {
+        await request("password-login", { email, password }); setPassword(""); await loadSessions();
+      }); }}>
+        <label htmlFor="admin-password">Password</label>
+        <input id="admin-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required maxLength={256} />
+        <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+        <button type="button" disabled={busy} onClick={() => { setRecovering(true); setPassword(""); setError(""); }}>Forgot password?</button>
+      </form> : !challenge ? <button disabled={busy} onClick={() => act(async () => {
+        const data = await request("request-code", { email }); setChallenge(data.challenge);
+      })}>{busy ? "Sending…" : setupRequired ? "Send setup code" : "Send reset code"}</button>
+        : <form onSubmit={(event) => { event.preventDefault(); act(async () => {
+          if (password !== confirmation) throw new Error("Passwords do not match.");
+          await request("reset-password", { email, challenge, code, password });
+          setCode(""); setChallenge(""); setPassword(""); setConfirmation(""); setRecovering(false); setSetupRequired(false); await loadSessions();
+        }); }}>
           <label htmlFor="admin-code">Six-digit code (expires in 10 minutes)</label>
           <input id="admin-code" value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{6}" />
-          <button disabled={busy}>{busy ? "Checking…" : "Sign in"}</button>
+          <label htmlFor="new-password">New password (at least 10 characters)</label>
+          <input id="new-password" type="password" autoComplete="new-password" required minLength={10} maxLength={256} value={password} onChange={(event) => setPassword(event.target.value)} />
+          <label htmlFor="confirm-password">Confirm password</label>
+          <input id="confirm-password" type="password" autoComplete="new-password" required minLength={10} maxLength={256} value={confirmation} onChange={(event) => setConfirmation(event.target.value)} />
+          <button disabled={busy}>{busy ? "Saving…" : "Save password & sign in"}</button>
           <button type="button" disabled={busy} onClick={() => { setChallenge(""); setCode(""); }}>Request another code</button>
         </form>}
+      {recovering && <button type="button" disabled={busy} onClick={() => { setRecovering(false); setChallenge(""); setCode(""); setPassword(""); setConfirmation(""); setError(""); }}>Back to sign in</button>}
     </section> : <div className={styles.layout}>
       <aside className={styles.sidebar}>
         <div className={styles.toolbar}><h2>{total} conversations</h2><button disabled={busy} onClick={() => act(async () => { await loadSessions(offset); if (selected) await openSession(selected, turnOffset); })}>Refresh</button></div>

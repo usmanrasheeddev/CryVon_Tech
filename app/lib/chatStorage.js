@@ -1,5 +1,20 @@
 import "server-only";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, timingSafeEqual, randomBytes, scrypt } from "node:crypto";
+import { promisify } from "node:util";
+
+const deriveKey = promisify(scrypt);
+export async function hashAdminPassword(password) {
+  const salt = randomBytes(16).toString("hex");
+  const hash = await deriveKey(password, salt, 64);
+  return `scrypt:${salt}:${hash.toString("hex")}`;
+}
+
+export async function verifyAdminPassword(password, stored) {
+  if (!/^scrypt:[a-f0-9]{32}:[a-f0-9]{128}$/.test(stored || "")) return false;
+  const [, salt, hash] = stored.split(":");
+  const actual = await deriveKey(password, salt, 64);
+  return timingSafeEqual(actual, Buffer.from(hash, "hex"));
+}
 
 export async function chatStorage(action, data = {}) {
   const url = process.env.CHAT_STORAGE_URL;
@@ -19,16 +34,18 @@ export function chatHash(text) {
   return createHmac("sha256", process.env.CHAT_STORAGE_SECRET).update(text).digest("hex");
 }
 
-export function makeAdminToken() {
+export function makeAdminToken(version) {
   const value = String(Date.now() + 12 * 60 * 60 * 1000);
-  return value + "." + chatHash("admin-session:" + value);
+  const payload = value + "." + version;
+  return payload + "." + chatHash("admin-session:" + payload);
 }
 
-export function validAdminToken(token) {
-  if (!token || !process.env.CHAT_STORAGE_SECRET) return false;
-  const [value, signature] = token.split(".");
+export function validAdminToken(token, version) {
+  if (!token || !version || !process.env.CHAT_STORAGE_SECRET) return false;
+  const [value, tokenVersion, signature] = token.split(".");
+  if (tokenVersion !== version) return false;
   if (!/^\d{13}$/.test(value || "") || !/^[a-f0-9]{64}$/.test(signature || "")) return false;
   const expiry = Number(value);
   if (expiry < Date.now() || expiry > Date.now() + 12 * 60 * 60 * 1000) return false;
-  return timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(chatHash("admin-session:" + value), "hex"));
+  return timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(chatHash("admin-session:" + value + "." + version), "hex"));
 }
