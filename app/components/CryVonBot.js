@@ -22,6 +22,7 @@ export default function CryVonBot() {
   const [notice, setNotice] = useState("");
   const [canListen, setCanListen] = useState(false);
   const [canSpeak, setCanSpeak] = useState(false);
+  const [viewport, setViewport] = useState(null);
   const scrollRef = useRef(null);
   const launcherRef = useRef(null);
   const pendingRef = useRef(false);
@@ -47,6 +48,36 @@ export default function CryVonBot() {
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
   }, [messages, sending, open, notice]);
+
+  // Mobile keyboards change the visual viewport, not always the layout viewport.
+  // Anchor the entire chat inside the visible area, keeping header and composer on screen.
+  useEffect(() => {
+    if (!open) return;
+    const visual = window.visualViewport;
+    let frame;
+    function updateViewport() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        setViewport({
+          top: visual?.offsetTop || 0,
+          height: visual?.height || window.innerHeight,
+        });
+        if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      });
+    }
+    updateViewport();
+    visual?.addEventListener("resize", updateViewport);
+    visual?.addEventListener("scroll", updateViewport);
+    window.addEventListener("resize", updateViewport);
+    window.addEventListener("orientationchange", updateViewport);
+    return () => {
+      cancelAnimationFrame(frame);
+      visual?.removeEventListener("resize", updateViewport);
+      visual?.removeEventListener("scroll", updateViewport);
+      window.removeEventListener("resize", updateViewport);
+      window.removeEventListener("orientationchange", updateViewport);
+    };
+  }, [open]);
 
   function settle(state, duration = 2000) {
     clearTimeout(timerRef.current);
@@ -201,7 +232,11 @@ export default function CryVonBot() {
   const lastReply = [...messages].reverse().find((item) => item.role === "model");
 
   return (
-    <div className={styles.widget}>
+    <div className={`${styles.widget} ${open ? styles.openWidget : ""}`}
+      style={open && viewport ? {
+        "--assistant-viewport-top": `${viewport.top}px`,
+        "--assistant-viewport-height": `${viewport.height}px`,
+      } : undefined}>
       {open ? (
         <section id="cryvon-assistant-chat" role="dialog" aria-label="Assistant chat" className={styles.chat}
           onKeyDown={(event) => { if (event.key === "Escape") closeChat(); }}>
