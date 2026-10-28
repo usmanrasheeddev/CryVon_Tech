@@ -56,6 +56,10 @@ export async function POST(request) {
   const cleanHistory = history
     .filter((item) => item && (item.role === "user" || item.role === "model") && typeof item.text === "string")
     .map((item) => ({ role: item.role, parts: [{ text: item.text.slice(0, 1200) }] }));
+  const playful = payload.playful === true || /^hi{2,}[\s!?.]*$/i.test(message);
+  const toneInstruction = playful
+    ? "This conversation began with an elongated Hiii greeting. Chill banter is enabled: give short witty, playful roasts tied to the visitor's words, in their latest language. One compact paragraph, no extra lines. Serious or professional intent and requests to stop always override banter."
+    : "Use the normal language and tone rules. Do not assume a short greeting is permission to roast.";
 
   const existingSession = request.cookies.get("cryvon_chat_session")?.value;
   const sessionId = /^[a-f0-9-]{36}$/.test(existingSession || "") ? existingSession : randomUUID();
@@ -97,7 +101,7 @@ export async function POST(request) {
           "x-goog-api-key": process.env.GEMINI_API_KEY,
         },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: cryvonBotKnowledge }] },
+          systemInstruction: { parts: [{ text: cryvonBotKnowledge + "\n" + toneInstruction }] },
           contents: [...cleanHistory, { role: "user", parts: [{ text: message }] }],
           generationConfig: { temperature: 0.7, maxOutputTokens: 350 },
         }),
@@ -108,7 +112,7 @@ export async function POST(request) {
     const data = await response.json();
     const reply = data.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
     if (!reply) throw new Error("No text response");
-    return finish(reply);
+    return finish(playful ? reply.replace(/\s*\n\s*/g, " ") : reply.replace(/\n\s*\n+/g, "\n"));
   } catch (error) {
     console.error("CryVon bot response failed", error.message);
     return finish(fallbackReply(message), { fallback: true });

@@ -10,6 +10,82 @@ import styles from "./CryVonBot.module.css";
 const voiceLanguages = [["en-PK", "English"], ["ur-PK", "Urdu"], ["pa-IN", "Punjabi"], ["hi-IN", "Hindi"], ["ar-SA", "Arabic"]];
 const stripFormatting = (text) => text.replace(/\*\*(.*?)\*\*/g, "$1").replace(/^\s*[*#]\s/gm, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
+// Keep pointer motion outside sprite transforms so blinking and reactions stay intact.
+function ParallaxRobot({ children }) {
+  const surfaceRef = useRef(null);
+  const gestureRef = useRef(null);
+  const suppressClickRef = useRef(false);
+  const motionRef = useRef(null);
+
+  useEffect(() => {
+    const surface = surfaceRef.current;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let previous = 0;
+    let current = { x: 0, y: 0, depth: 0 };
+    let target = { ...current };
+    function paint(time) {
+      const dt = previous ? Math.min(time - previous, 40) : 16;
+      previous = time;
+      const blend = 1 - Math.exp(-dt / 85);
+      let remaining = 0;
+      for (const key of Object.keys(current)) {
+        current[key] += (target[key] - current[key]) * blend;
+        remaining += Math.abs(target[key] - current[key]);
+      }
+      surface.style.transform = `perspective(480px) rotateX(${-current.y * 16}deg) rotateY(${current.x * 19}deg) translate3d(${current.x * 3}px, ${current.y * 3}px, ${current.depth * 10}px)`;
+      surface.style.filter = `drop-shadow(${-current.x * 4}px ${4 + current.y * 2}px ${4 + current.depth * 3}px rgba(41,130,255,${current.depth * .25}))`;
+      if (remaining > .001) frame = requestAnimationFrame(paint);
+      else { frame = 0; previous = 0; }
+    }
+    function move(x = 0, y = 0, depth = 0) {
+      target = preference.matches ? { x: 0, y: 0, depth: 0 } : { x, y, depth };
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    function resetPreference() {
+      cancelAnimationFrame(frame); frame = 0; previous = 0;
+      current = { x: 0, y: 0, depth: 0 };
+      target = { ...current }; surface.style.transform = "none"; surface.style.filter = "none";
+    }
+    motionRef.current = move;
+    preference.addEventListener("change", resetPreference);
+    return () => { cancelAnimationFrame(frame); motionRef.current = null; preference.removeEventListener("change", resetPreference); };
+  }, []);
+
+  function track(event) {
+    if (!event.isPrimary) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const clamp = (value) => Math.max(-1, Math.min(1, value));
+    motionRef.current?.(clamp((event.clientX - bounds.left) / bounds.width * 2 - 1), clamp((event.clientY - bounds.top) / bounds.height * 2 - 1), 1);
+    const start = gestureRef.current;
+    if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 7) suppressClickRef.current = true;
+  }
+
+  return <span className={styles.parallaxHitArea}
+    onPointerDown={(event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      suppressClickRef.current = false;
+      gestureRef.current = { x: event.clientX, y: event.clientY };
+      event.currentTarget.setPointerCapture(event.pointerId);
+      track(event);
+    }}
+    onPointerMove={track}
+    onPointerUp={(event) => {
+      gestureRef.current = null;
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+      motionRef.current?.();
+    }}
+    onPointerLeave={() => { if (!gestureRef.current) motionRef.current?.(); }}
+    onPointerCancel={() => { gestureRef.current = null; suppressClickRef.current = false; motionRef.current?.(); }}
+    onLostPointerCapture={() => { gestureRef.current = null; motionRef.current?.(); }}
+    onClickCapture={(event) => {
+      if (suppressClickRef.current && event.detail !== 0) { event.preventDefault(); event.stopPropagation(); }
+      suppressClickRef.current = false;
+    }}>
+    <span ref={surfaceRef} className={styles.parallaxSurface}>{children}</span>
+  </span>;
+}
+
 export default function CryVonBot() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -34,6 +110,7 @@ export default function CryVonBot() {
   const mountedRef = useRef(true);
   const openRef = useRef(false);
   const voiceRef = useRef(false);
+  const playfulRef = useRef(false);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -201,6 +278,7 @@ export default function CryVonBot() {
     clearTimeout(timerRef.current);
     pendingRef.current = true;
     const history = messages.slice(-8);
+    if (!messages.some((item) => item.role === "user")) playfulRef.current = /^hi{2,}[\s!?.]*$/i.test(text);
     setMessage("");
     setNotice("");
     setMessages((items) => [...items, { role: "user", text }]);
@@ -210,7 +288,7 @@ export default function CryVonBot() {
       const response = await fetch("/api/cryvon-bot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, history }),
+        body: JSON.stringify({ message: text, history, playful: playfulRef.current }),
         signal: AbortSignal.timeout(30000),
       });
       const data = await response.json();
@@ -234,14 +312,14 @@ export default function CryVonBot() {
   const lastReply = [...messages].reverse().find((item) => item.role === "model");
 
   function robot(large = false) {
-    return <span className={`${styles.avatarFrame} ${large ? styles.launcherFrame : ""}`} role="img" aria-label={`Assistant: ${reaction}`}>
+    return <ParallaxRobot><span className={`${styles.avatarFrame} ${large ? styles.launcherFrame : ""}`} role="img" aria-label={`Assistant: ${reaction}`}>
       <Image src={`/assistant/${reaction}.webp`} alt="" width={80} height={80} sizes={large ? "80px" : "46px"}
         className={`${styles.avatar} ${styles[reaction] || ""} ${reaction === "idle" ? styles.idleBase : ""}`} />
       {reaction === "idle" && <>
         <Image src="/assistant/eyes-off.webp" alt="" aria-hidden="true" width={80} height={80} sizes={large ? "80px" : "46px"} className={`${styles.idleOverlay} ${styles.blinkFrame}`} />
         <Image src="/assistant/curious.webp" alt="" aria-hidden="true" width={80} height={80} sizes={large ? "80px" : "46px"} className={`${styles.idleOverlay} ${styles.curiousFrame}`} />
       </>}
-    </span>;
+    </span></ParallaxRobot>;
   }
 
   if (pathname?.startsWith("/chat-admin")) return null;
