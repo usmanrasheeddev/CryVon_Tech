@@ -87,7 +87,7 @@ export default function CryVonBot() {
       ) : (
         <button ref={launcherRef} type="button" onClick={() => setOpen(true)}
           aria-label="Open Mian g chat" aria-expanded={false} aria-controls="mian-g-chat" className={styles.launcher}>
-          <Image src="/mian-g/assistant-wave.png" alt="" width={80} height={80} sizes="80px" className={styles.mascot} />
+          <Image src="/mian-g/assistant-wave.webp" alt="" width={80} height={80} sizes="80px" className={styles.mascot} />
         </button>
       )}
     </div>
