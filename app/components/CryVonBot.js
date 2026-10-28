@@ -207,8 +207,14 @@ export default function CryVonBot() {
           onKeyDown={(event) => { if (event.key === "Escape") closeChat(); }}>
           <header className={styles.header}>
             <div className={styles.identity}>
-              <Image src={`/assistant/${reaction}.webp`} alt={`Assistant: ${reaction}`} width={60} height={60} sizes="60px"
-                className={`${styles.avatar} ${styles[reaction] || ""}`} />
+              <span className={styles.avatarFrame} role="img" aria-label={`Assistant: ${reaction}`}>
+                <Image src={`/assistant/${reaction}.webp`} alt="" width={60} height={60} sizes="60px"
+                  className={`${styles.avatar} ${styles[reaction] || ""} ${reaction === "idle" ? styles.idleBase : ""}`} />
+                {reaction === "idle" && <>
+                  <Image src="/assistant/blink.webp" alt="" aria-hidden="true" width={60} height={60} sizes="60px" className={`${styles.idleOverlay} ${styles.blinkFrame}`} />
+                  <Image src="/assistant/curious.webp" alt="" aria-hidden="true" width={60} height={60} sizes="60px" className={`${styles.idleOverlay} ${styles.curiousFrame}`} />
+                </>}
+              </span>
               <h2>Assistant</h2>
             </div>
             <button type="button" onClick={closeChat} aria-label="Close chat" className={styles.close}><FiX size={22} /></button>
