@@ -23,18 +23,18 @@ function allowRequest(key) {
 function fallbackReply(message) {
   const lower = message.toLowerCase();
   if (/(name|naam|nām)/.test(lower)) {
-    return "Mera naam Mian g aa ji. Daso, CryVon walon tuhāḍe project layi ki kar sakde aan?";
+    return "I'm Assistant, CryVon Tech's AI assistant. How can I help with your project?";
   }
   if (/(price|cost|budget|rate|qeemat)/.test(lower)) {
-    return "Mian g kehnda ae: sahi quote layi requirements dekhni paindiyan ne. Tusi project type, features te budget range daso; CryVon team tailored estimate share karegi.";
+    return "A tailored quote needs a review of your requirements. Share your project type, features and budget with our team at getcryvon.tech/contact.";
   }
-  return "Mian g hazir aa ji. Tusi website, software, mobile app ya AI automation bare gal karna chahnde o?";
+  return "AI chat is temporarily unavailable. CryVon can help with websites, software, mobile apps and AI automation. Contact the team at getcryvon.tech/contact.";
 }
 
 export async function POST(request) {
   const key = clientKey(request);
   if (!allowRequest(key)) {
-    return Response.json({ reply: "Thora jeha pause, Mian g vi saah lai reha ae. Ik minute baad phir message karo." }, { status: 429 });
+    return Response.json({ reply: "Please wait a minute before sending another message." }, { status: 429 });
   }
 
   let payload;

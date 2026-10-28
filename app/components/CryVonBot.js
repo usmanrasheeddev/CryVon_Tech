@@ -3,38 +3,176 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUp, FiX } from "react-icons/fi";
+import { BiEqualizer } from "react-icons/bi";
 import styles from "./CryVonBot.module.css";
+
+const voiceLanguages = [["en-PK", "English"], ["ur-PK", "Urdu"], ["pa-IN", "Punjabi"], ["hi-IN", "Hindi"], ["ar-SA", "Arabic"]];
+const stripFormatting = (text) => text.replace(/\*\*(.*?)\*\*/g, "$1").replace(/^\s*[*#]\s/gm, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
 export default function CryVonBot() {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    { role: "model", text: "Salam ji! Daso, tuhade project vich ki madad karaan?" },
-  ]);
+  const [messages, setMessages] = useState([{ role: "model", text: "Hi! How can I help?" }]);
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
+  const [reaction, setReaction] = useState("idle");
+  const [voiceMode, setVoiceMode] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const [voiceLang, setVoiceLang] = useState("en-PK");
+  const [notice, setNotice] = useState("");
+  const [canListen, setCanListen] = useState(false);
+  const [canSpeak, setCanSpeak] = useState(false);
   const scrollRef = useRef(null);
-  const inputRef = useRef(null);
   const launcherRef = useRef(null);
   const pendingRef = useRef(false);
+  const recognitionRef = useRef(null);
+  const utteranceRef = useRef(null);
+  const timerRef = useRef(null);
+  const mountedRef = useRef(true);
+  const openRef = useRef(false);
+  const voiceRef = useRef(false);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    setCanListen(Boolean(window.SpeechRecognition || window.webkitSpeechRecognition));
+    setCanSpeak(Boolean(window.speechSynthesis));
+    return () => {
+      mountedRef.current = false;
+      clearTimeout(timerRef.current);
+      recognitionRef.current?.abort();
+      window.speechSynthesis?.cancel();
+    };
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-  }, [messages, sending, open]);
+  }, [messages, sending, open, notice]);
+
+  function settle(state, duration = 2000) {
+    clearTimeout(timerRef.current);
+    setReaction(state);
+    timerRef.current = window.setTimeout(() => {
+      if (mountedRef.current) setReaction("idle");
+    }, duration);
+  }
+
+  function stopAudio() {
+    recognitionRef.current?.abort();
+    recognitionRef.current = null;
+    window.speechSynthesis?.cancel();
+    utteranceRef.current = null;
+    setListening(false);
+    setSpeaking(false);
+  }
 
   function closeChat() {
+    openRef.current = false;
+    voiceRef.current = false;
+    stopAudio();
+    setVoiceMode(false);
     setOpen(false);
+    clearTimeout(timerRef.current);
+    setReaction("idle");
     requestAnimationFrame(() => launcherRef.current?.focus());
+  }
+
+  function readReply(text) {
+    if (!window.speechSynthesis) {
+      setNotice("Reply audio is unavailable in this browser. You can still read and type.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(stripFormatting(text));
+    // Script detection handles common non-Latin replies; Roman Urdu uses the chosen voice.
+    const lang = /[\u0600-\u06ff]/.test(text) ? (voiceLang === "ar-SA" ? "ar-SA" : "ur-PK")
+      : /[\u0a00-\u0a7f]/.test(text) ? "pa-IN" : /[\u0900-\u097f]/.test(text) ? "hi-IN" : voiceLang;
+    utterance.lang = lang;
+    const voices = window.speechSynthesis.getVoices();
+    const voice = voices.find((item) => item.lang.toLowerCase() === lang.toLowerCase())
+      || voices.find((item) => item.lang.split("-")[0] === lang.split("-")[0]);
+    if (voice) utterance.voice = voice;
+    utterance.rate = 1;
+    utterance.onstart = () => { if (mountedRef.current) { setSpeaking(true); setReaction("replying"); } };
+    utterance.onend = () => { if (mountedRef.current) { setSpeaking(false); settle("success"); } };
+    utterance.onerror = (event) => {
+      if (!mountedRef.current) return;
+      setSpeaking(false);
+      if (!["canceled", "interrupted"].includes(event.error)) {
+        setNotice("Audio could not play. Try another language or use text.");
+        settle("error");
+      }
+    };
+    utteranceRef.current = utterance;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function startListening() {
+    if (listening) { recognitionRef.current?.stop(); return; }
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition) {
+      setNotice("Voice input is unavailable here. Try Chrome or Edge, or type your message.");
+      return;
+    }
+    window.speechSynthesis?.cancel();
+    setSpeaking(false);
+    setNotice("");
+    clearTimeout(timerRef.current);
+    const recognition = new Recognition();
+    recognitionRef.current = recognition;
+    recognition.lang = voiceLang;
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    const original = message.trim();
+    recognition.onstart = () => { if (mountedRef.current) { setListening(true); setReaction("listening"); } };
+    recognition.onresult = (event) => {
+      if (!mountedRef.current) return;
+      const transcript = Array.from(event.results).map((result) => result[0].transcript).join(" ");
+      setMessage([original, transcript].filter(Boolean).join(" ").slice(0, 1200));
+    };
+    recognition.onerror = (event) => {
+      if (!mountedRef.current || event.error === "aborted") return;
+      const errors = {
+        "not-allowed": "Microphone access was denied. Allow it in site permissions or type instead.",
+        "audio-capture": "No microphone was found. Check your microphone or type instead.",
+        "no-speech": "No speech detected. Tap the waveform to try again.",
+        "network": "Voice recognition could not connect. Try again or type instead.",
+        "language-not-supported": "This speech language is unavailable. Select another language.",
+      };
+      setNotice(errors[event.error] || "Voice input could not start. Please try typing.");
+      settle("error");
+    };
+    recognition.onend = () => {
+      if (!mountedRef.current) return;
+      setListening(false);
+      if (recognitionRef.current === recognition) recognitionRef.current = null;
+      setReaction((current) => current === "listening" ? "idle" : current);
+    };
+    try { recognition.start(); }
+    catch { setNotice("Could not start voice input. Try again or type instead."); }
+  }
+
+  function toggleVoice() {
+    voiceRef.current = !voiceMode;
+    if (voiceMode) {
+      stopAudio(); setVoiceMode(false); setNotice(""); setReaction("idle");
+    } else {
+      setVoiceMode(true); setNotice("");
+    }
   }
 
   async function sendMessage(event) {
     event.preventDefault();
     const text = message.trim();
-    if (!text || pendingRef.current) return;
+    if (!text || pendingRef.current || listening) return;
+    stopAudio();
+    clearTimeout(timerRef.current);
     pendingRef.current = true;
     const history = messages.slice(-8);
     setMessage("");
+    setNotice("");
     setMessages((items) => [...items, { role: "user", text }]);
     setSending(true);
+    setReaction("thinking");
     try {
       const response = await fetch("/api/cryvon-bot", {
         method: "POST",
@@ -43,50 +181,77 @@ export default function CryVonBot() {
         signal: AbortSignal.timeout(30000),
       });
       const data = await response.json();
-      setMessages((items) => [...items, {
-        role: "model",
-        text: data.reply || data.error || "Reply nahi aa saka. Dobara try karein ya team se contact karein.",
-      }]);
+      if (!mountedRef.current) return;
+      const reply = data.reply || data.error || "Please try again or contact CryVon's team.";
+      setMessages((items) => [...items, { role: "model", text: reply }]);
+      if (!openRef.current) setReaction("idle");
+      else if (!response.ok || data.fallback || data.demo) settle("error");
+      else if (voiceRef.current && canSpeak) readReply(reply);
+      else { setReaction("replying"); timerRef.current = window.setTimeout(() => settle("success"), 900); }
     } catch {
-      setMessages((items) => [...items, {
-        role: "model", text: "Connection mein masla aa gaya. Dobara try karein ya neeche Contact team par click karein.",
-      }]);
+      if (!mountedRef.current) return;
+      setMessages((items) => [...items, { role: "model", text: "Connection mein masla aa gaya. Dobara try karein ya getcryvon.tech/contact par team se rabta karein." }]);
+      settle("error");
     } finally {
       pendingRef.current = false;
-      setSending(false);
+      if (mountedRef.current) setSending(false);
     }
   }
+
+  const lastReply = [...messages].reverse().find((item) => item.role === "model");
 
   return (
     <div className={styles.widget}>
       {open ? (
-        <section id="mian-g-chat" role="dialog" aria-label="Chat with Mian g" className={styles.chat}
+        <section id="cryvon-assistant-chat" role="dialog" aria-label="Assistant chat" className={styles.chat}
           onKeyDown={(event) => { if (event.key === "Escape") closeChat(); }}>
           <header className={styles.header}>
-            <div><h2>Mian g</h2><p>CryVon AI assistant</p></div>
-            <button type="button" onClick={closeChat} aria-label="Close chat" className={styles.close}><FiX size={20} /></button>
+            <div className={styles.identity}>
+              <Image src={`/assistant/${reaction}.webp`} alt={`Assistant: ${reaction}`} width={60} height={60} sizes="60px"
+                className={`${styles.avatar} ${styles[reaction] || ""}`} />
+              <h2>Assistant</h2>
+            </div>
+            <button type="button" onClick={closeChat} aria-label="Close chat" className={styles.close}><FiX size={22} /></button>
           </header>
           <div ref={scrollRef} className={styles.messages} role="log" aria-live="polite" aria-relevant="additions text">
             {messages.map((item, index) => (
               <div key={index} dir="auto" className={item.role === "user" ? styles.userMessage : styles.botMessage}>
-                {item.text}
+                {stripFormatting(item.text)}
               </div>
             ))}
-            {sending && <p className={styles.typing} role="status">Mian g is typing…</p>}
+            {sending && <p className={styles.typing} role="status">Thinking…</p>}
           </div>
           <footer className={styles.footer}>
+            {voiceMode && <div className={styles.voicePanel} aria-label="Voice controls">
+              <div className={styles.voiceControls}>
+                <select aria-label="Voice language" value={voiceLang} disabled={listening} onChange={(event) => setVoiceLang(event.target.value)}>
+                  {voiceLanguages.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+                <button type="button" onClick={startListening} disabled={!canListen || sending}>
+                  {listening ? "Stop listening" : "Speak"}
+                </button>
+                <button type="button" disabled={!canSpeak || sending || listening} onClick={() => {
+                  if (speaking) { stopAudio(); setReaction("idle"); } else if (lastReply) readReply(lastReply.text);
+                }}>{speaking ? "Stop audio" : "Read reply"}</button>
+              </div>
+              <p>{listening ? "Listening… tap Stop, review your message, then send." : !canListen ? "Voice input is unavailable in this browser. Text chat still works." : "Tap Speak, then allow your microphone. Replies read aloud in voice mode."}</p>
+            </div>}
+            {notice && <p className={styles.notice} role="status">{notice}</p>}
             <form onSubmit={sendMessage} className={styles.composer}>
-              <input ref={inputRef} aria-label="Your message" dir="auto" value={message}
-                onChange={(event) => setMessage(event.target.value)} maxLength={1200}
-                placeholder="Type a message…" autoComplete="off" enterKeyHint="send" />
-              <button type="submit" aria-label="Send message" disabled={sending || !message.trim()}><FiArrowUp size={20} /></button>
+              <input aria-label="Your message" dir="auto" value={message}
+                onChange={(event) => {
+                  setMessage(event.target.value);
+                  if (!sending && !listening && !speaking) { clearTimeout(timerRef.current); setReaction(event.target.value ? "listening" : "idle"); }
+                }} maxLength={1200} placeholder="Message…" autoComplete="off" enterKeyHint="send" />
+              <button type="button" onClick={toggleVoice} aria-label={voiceMode ? "Turn off voice mode" : "Open voice mode"} aria-pressed={voiceMode}
+                className={`${styles.voiceButton} ${voiceMode ? styles.voiceActive : ""}`}><BiEqualizer size={24} /></button>
+              <button type="submit" className={styles.send} aria-label="Send message" disabled={sending || listening || !message.trim()}><FiArrowUp size={22} /></button>
             </form>
-            <a href="/contact" className={styles.contact}>Contact team</a>
           </footer>
         </section>
       ) : (
-        <button ref={launcherRef} type="button" onClick={() => setOpen(true)}
-          aria-label="Open Mian g chat" aria-expanded={false} aria-controls="mian-g-chat" className={styles.launcher}>
+        <button ref={launcherRef} type="button" onClick={() => { openRef.current = true; setOpen(true); setReaction(pendingRef.current ? "thinking" : "idle"); }}
+          aria-label="Open Assistant chat" aria-expanded={false} aria-controls="cryvon-assistant-chat" className={styles.launcher}>
           <Image src="/mian-g/assistant-wave.webp" alt="" width={80} height={80} sizes="80px" className={styles.mascot} />
         </button>
       )}
