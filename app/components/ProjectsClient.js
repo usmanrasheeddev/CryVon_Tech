@@ -47,7 +47,8 @@ export default function ProjectsClient() {
         </p>
       )}
       <p className="microcopy" role="status">
-        {visible.length} {filter === "concept" ? "concepts" : "projects"}
+        {visible.length} {filter === "concept" ? "concept" : "project"}
+        {visible.length === 1 ? "" : "s"}
       </p>
       <div className="work-grid">
         {visible.map((p) => (
