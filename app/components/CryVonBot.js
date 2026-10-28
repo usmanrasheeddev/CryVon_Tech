@@ -1,3 +1,128 @@
-ž™°j¹ÔžIèÂw§½Ê'~(!¶Úi®ŒrN¬Â)e²Ú)ÂŠäŠx"žØ^ìm™¨è®÷«²*'¡ùé˜‰ÕÍ”±¥•¹Ðˆì()¥µÁ½ÉÐ%µ…”™É½´€‰¹•áÐ½¥µ…”ˆì)¥µÁ½ÉÐìÕÍ•5•µ¼°ÕÍ•MÑ…Ñ”ô™É½´€‰É•…Ðˆì)¥µÁ½ÉÐì¥¡•ÙÉ½¹1•™Ð°¥M•ÑÑ¥¹Ì°¥`ô™É½´€‰É•…Ðµ¥½¹Ì½™¤ˆì()½¹ÍÐÝ•±½µ”€ô€‰M…ÐÍÉ¤…­……°©¤ƒŠP5¥…¸œ¡…é¥È…„¸]•‰Í¥Ñ”°Í½™ÑÝ…É”°…ÁÀå„$…ÕÑ½µ…Ñ¥½¸‰…É”…°­…É¹¤…„üˆì)½¹ÍÐµ½‘•Ì€ôl(€ì¥è€‰¹½Éµ…°ˆ°±…‰•°è€‰9½Éµ…°ˆ°¹½Ñ”è€‰É¥•¹‘±ä€˜¡•±Á™Õ°ˆô°(€ì¥è€‰Ñ¡¥¹­¥¹œˆ°±…‰•°è€‰Q¡¥¹­¥¹œˆ°¹½Ñ”è€‰¹…±åé¥¹œˆô°(€ì¥è€‰•á¥Ñ•ˆ°±…‰•°è€‰á¥Ñ•ˆ°¹½Ñ”è€‰1•ÓŠeÌ‘¼Ñ¡¥Ìˆô°(€ì¥è€‰Í±••Àˆ°±…‰•°è€‰M±••Àˆ°¹½Ñ”è€‰I•ÍÑ¥¹œˆô°(€ì¥è€‰ÍÕÉÁÉ¥Í•ˆ°±…‰•°è€‰MÕÉÁÉ¥Í•ˆ°¹½Ñ”è€‰]½… ˆô°)tì)½¹ÍÐ•áÁÉ•ÍÍ¥½¹Ì€ôl‰!…ÁÁäˆ°€‰]¥¹¬ˆ°€‰á¥Ñ•ˆ°€‰Q¡¥¹­¥¹œˆ°€‰MÕÉÁÉ¥Í•ˆ°€‰M…‰tì)½¹ÍÐÍÁ••‘Ì€ôl(€ì¥è€‰¹½Éµ…°ˆ°±…‰•°è€‰9½Éµ…°ˆ°¹½Ñ”è€‰	…±…¹•ˆô°(€ì¥è€‰™…ÍÐˆ°±…‰•°è€‰…ÍÐˆ°¹½Ñ”è€‰5½É”•¹•É•Ñ¥Œˆô°(€ì¥è€‰¡¥±°ˆ°±…‰•°è€‰¡¥±°ˆ°¹½Ñ”è€‰…±´€˜É•±…á•ˆô°)tì)½¹ÍÐ½±½ÉÌ€ôl‰‰±Õ”ˆ°€‰½±ˆ°€‰Ù¥½±•Ðˆ°€‰Ñ•…°ˆ°€‰Á¥¹¬‰tì)½¹ÍÐ½±½É±…ÍÍ•Ì€ôì(€‰±Õ”è€‰‰½É‘•Èµå…¸´ÌÀÀ‰œµå…¸´ÔÀÀÑ•áÐµÍ±…Ñ”´äÔÀˆ°(€½±è€‰‰½É‘•Èµ…µ‰•È´ÌÀÀ‰œµ…µ‰•È´ÐÀÀÑ•áÐµÍ±…Ñ”´äÔÀˆ°(€Ù¥½±•Ðè€‰‰½É‘•ÈµÙ¥½±•Ð´ÌÀÀ‰œµÙ¥½±•Ð´ÔÀÀÑ•áÐµÝ¡¥Ñ”ˆ°(€Ñ•…°è€‰‰½É‘•ÈµÑ•…°´ÌÀÀ‰œµÑ•…°´ÐÀÀÑ•áÐµÍ±…Ñ”´äÔÀˆ°(€Á¥¹¬è€‰‰½É‘•ÈµÁ¥¹¬´ÌÀÀ‰œµÁ¥¹¬´ÔÀÀÑ•áÐµÝ¡¥Ñ”ˆ°)ôì()™Õ¹Ñ¥½¸Ù…Ñ…È¡ìµ½‘”°Í¥é”€ô€‰±…É”ˆô¤ì(€½¹ÍÐµ½Ñ¥½¸€ôµ½‘”€ôôô€‰Ñ¡¥¹­¥¹œˆ€ü€‰…¹¥µ…Ñ”µÁÕ±Í”ˆ€èµ½‘”€ôôô€‰•á¥Ñ•ˆ€ü€‰…¹¥µ…Ñ”µ‰½Õ¹”ˆ€èµ½‘”€ôôô€‰Í±••Àˆ€ü€‰½Á…¥Ñä´ÜÀˆ€è€ˆˆì(€½¹ÍÐ‘¥µ•¹Í¥½¹Ì€ôÍ¥é”€ôôô€‰¥½¸ˆ€ü€‰ ´ÈÀÜ´ÈÀˆ€èÍ¥é”€ôôô€‰Íµ…±°ˆ€ü€‰ ´ÄÐÜ´ÄÐˆ€è€‰ ´ÈÐÜ´ÈÐˆì(€É•ÑÕÉ¸€ñ%µ…”ÍÉŒôˆ½µ¥…¸µœ½…ÍÍ¥ÍÑ…¹ÐµÝ…Ù”¹Á¹œˆ…±Ðô‰5¥…¸œ°ÉåY½¸$½µÁ…¹¥½¸ˆÝ¥‘Ñ õìÔÄÉô¡•¥¡ÐõìÔÄÉô±…ÍÍ9…µ”õí€‘í‘¥µ•¹Í¥½¹Íô½‰©•Ðµ½¹Ñ…¥¸€‘íµ½Ñ¥½¹õôÁÉ¥½É¥Ñä€¼øì)ô()•áÁ½ÉÐ‘•™…Õ±Ð™Õ¹Ñ¥½¸ÉåY½¹	½Ð ¤ì(€½¹ÍÐm½Á•¸°Í•Ñ=Á•¹t€ôÕÍ•MÑ…Ñ”¡™…±Í”¤ì(€½¹ÍÐmÁ…¹•°°Í•ÑA…¹•±t€ôÕÍ•MÑ…Ñ” ‰¡…Ðˆ¤ì(€½¹ÍÐmµ•ÍÍ…•Ì°Í•Ñ5•ÍÍ…•Ít€ôÕÍ•MÑ…Ñ”¡mìÉ½±”è€‰µ½‘•°ˆ°Ñ•áÐèÝ•±½µ”õt¤ì(€½¹ÍÐmµ•ÍÍ…”°Í•Ñ5•ÍÍ…•t€ôÕÍ•MÑ…Ñ” ˆˆ¤ì(€½¹ÍÐmÍ•¹‘¥¹œ°Í•ÑM•¹‘¥¹t€ôÕÍ•MÑ…Ñ”¡™…±Í”¤ì(€½¹ÍÐm…ÕÑ½5½‘”°Í•ÑÕÑ½5½‘•t€ôÕÍ•MÑ…Ñ”¡ÑÉÕ”¤ì(€½¹ÍÐmµ½‘”°Í•Ñ5½‘•t€ôÕÍ•MÑ…Ñ” ‰¹½Éµ…°ˆ¤ì(€½¹ÍÐm•áÁÉ•ÍÍ¥½¸°Í•ÑáÁÉ•ÍÍ¥½¹t€ôÕÍ•MÑ…Ñ” ‰!…ÁÁäˆ¤ì(€½¹ÍÐmÍÁ••°Í•ÑMÁ••‘t€ôÕÍ•MÑ…Ñ” ‰¹½Éµ…°ˆ¤ì(€½¹ÍÐm½±½È°Í•Ñ½±½Ét€ôÕÍ•MÑ…Ñ” ‰‰±Õ”ˆ¤ì(€½¹ÍÐm±•…°Í•Ñ1•…‘t€ôÕÍ•MÑ…Ñ”¡ì¹…µ”è€ˆˆ°•µ…¥°è€ˆˆ°Ý¡…ÑÍ…ÁÀè€ˆˆô¤ì(€½¹ÍÐm±•…‘MÑ…ÑÕÌ°Í•Ñ1•…‘MÑ…ÑÕÍt€ôÕÍ•MÑ…Ñ” ˆˆ¤ì(€½¹ÍÐ¡¥ÍÑ½Éä€ôÕÍ•5•µ¼  ¤€ôøµ•ÍÍ…•Ì¹Í±¥” ´à¤°mµ•ÍÍ…•Ít¤ì(€½¹ÍÐ…Ñ¥Ù•5½‘”€ôµ½‘•Ì¹™¥¹ ¡¥Ñ•´¤€ôø¥Ñ•´¹¥€ôôôµ½‘”¤ñðµ½‘•ÍlÁtì((€™Õ¹Ñ¥½¸¡½½Í•5½‘”¡¹•áÑ5½‘”¤ì(€€€Í•ÑÕÑ½5½‘”¡™…±Í”¤ì(€€€Í•Ñ5½‘”¡¹•áÑ5½‘”¤ì(€ô((€…Íå¹Œ™Õ¹Ñ¥½¸Í•¹‘5•ÍÍ…”¡•Ù•¹Ð¤ì(€€€•Ù•¹Ð¹ÁÉ•Ù•¹Ñ•™…Õ±Ð ¤ì(€€€½¹ÍÐÑ•áÐ€ôµ•ÍÍ…”¹ÑÉ¥´ ¤ì(€€€¥˜€ …Ñ•áÐñðÍ•¹‘¥¹œ¤É•ÑÕÉ¸ì(€€€Í•Ñ5•ÍÍ…” ˆˆ¤ì(€€€Í•Ñ5•ÍÍ…•Ì ¡¥Ñ•µÌ¤€ôøl¸¸¹¥Ñ•µÌ°ìÉ½±”è€‰ÕÍ•Èˆ°Ñ•áÐõt¤ì(€€€Í•ÑM•¹‘¥¹œ¡ÑÉÕ”¤ì(€€€¥˜€¡…ÕÑ½5½‘”¤Í•Ñ5½‘” ‰Ñ¡¥¹­¥¹œˆ¤ì(€€€ÑÉäì(€€€€€½¹ÍÐÉ•ÍÁ½¹Í”€ô…Ý…¥Ð™•Ñ  ˆ½…Á¤½ÉåÙ½¸µ‰½Ðˆ°ì(€€€€€€€µ•Ñ¡½è€‰A=MPˆ°(€€€€€€€¡•…‘•ÉÌèì€‰½¹Ñ•¹ÐµQåÁ”ˆè€‰…ÁÁ±¥…Ñ¥½¸½©Í½¸ˆô°(€€€€€€€‰½‘äè)M=8¹ÍÑÉ¥¹¥™ä¡ìµ•ÍÍ…”èÑ•áÐ°¡¥ÍÑ½Éäô¤°(€€€€€ô¤ì(€€€€€½¹ÍÐ‘…Ñ„€ô…Ý…¥ÐÉ•ÍÁ½¹Í”¹©Í½¸ ¤ì(€€€€€Í•Ñ5•ÍÍ…•Ì ¡¥Ñ•µÌ¤€ôøl¸¸¹¥Ñ•µÌ°ìÉ½±”è€‰µ½‘•°ˆ°Ñ•áÐè‘…Ñ„¹É•Á±äñð€‰5¥…¸œ¹ÔÑ¡½É¤Ñ•¡¹¥…°µÕÍ¡­¥°…„…å¤¸]¡…ÑÍÁÀÑ”…°­…È±…å¥”üˆõt¤ì(€€€€€¥˜€¡…ÕÑ½5½‘”¤Í•Ñ5½‘”¡É•ÍÁ½¹Í”¹½¬€ü€‰•á¥Ñ•ˆ€è€‰ÍÕÉÁÉ¥Í•ˆ¤ì(€€€ô…Ñ ì(€€€€€Í•Ñ5•ÍÍ…•Ì ¡¥Ñ•µÌ¤€ôøl¸¸¹¥Ñ•µÌ°ìÉ½±”è€‰µ½‘•°ˆ°Ñ•áÐè€‰½¹¹•Ñ¥½¸¹……°Ñ¡½É¤Í¡…É…É…Ð¡¼…å¤¸]¡…ÑÍÁÀÑ”µ•ÍÍ…”­…É¼è€¬äÈ€ÌÀÐ€ÐääÌÀäÔ¸ˆõt¤ì(€€€€€¥˜€¡…ÕÑ½5½‘”¤Í•Ñ5½‘” ‰ÍÕÉÁÉ¥Í•ˆ¤ì(€€€ô™¥¹…±±äì(€€€€€Í•ÑM•¹‘¥¹œ¡™…±Í”¤ì(€€€€€¥˜€¡…ÕÑ½5½‘”¤Ý¥¹‘½Ü¹Í•ÑQ¥µ•½ÕÐ  ¤€ôøÍ•Ñ5½‘” ‰¹½Éµ…°ˆ¤°€ÄØÀÀ¤ì(€€€ô(€ô((€…Íå¹Œ™Õ¹Ñ¥½¸Í•¹‘1•…¡•Ù•¹Ð¤ì(€€€•Ù•¹Ð¹ÁÉ•Ù•¹Ñ•™…Õ±Ð ¤ì(€€€Í•Ñ1•…‘MÑ…ÑÕÌ ‰M•¹‘¥¹œå½ÕÈ‰É¥•›Š˜ˆ¤ì(€€€½¹ÍÐ‰É¥•˜€ôµ•ÍÍ…•Ì¹™¥±Ñ•È ¡¥Ñ•´¤€ôø¥Ñ•´¹É½±”€ôôô€‰ÕÍ•Èˆ¤¹µ…À ¡¥Ñ•´¤€ôø¥Ñ•´¹Ñ•áÐ¤¹©½¥¸ ‰q¸ˆ¤ì(€€€ÑÉäì(€€€€€½¹ÍÐÉ•ÍÁ½¹Í”€ô…Ý…¥Ð™•Ñ  ˆ½…Á¤½ÉåÙ½¸µ‰½Ðµ±•…ˆ°ì(€€€€€€€µ•Ñ¡½è€‰A=MPˆ°(€€€€€€€¡•…‘•ÉÌèì€‰½¹Ñ•¹ÐµQåÁ”ˆè€‰…ÁÁ±¥…Ñ¥½¸½©Í½¸ˆô°(€€€€€€€‰½‘äè)M=8¹ÍÑÉ¥¹¥™ä¡ì€¸¸¹±•…°‰É¥•˜ô¤°(€€€€€ô¤ì(€€€€€½¹ÍÐ‘…Ñ„€ô…Ý…¥ÐÉ•ÍÁ½¹Í”¹©Í½¸ ¤ì(€€€€€Í•Ñ1•…‘MÑ…ÑÕÌ¡‘…Ñ„¹ÍÕ•ÍÌ€ü€‰AÉ½©•Ð‰É¥•˜Í•¹Ð¸ÉåY½¸Ñ•…´Ý¥±°½¹Ñ…Ðå½ÔÍ½½¸¸ˆ€è‘…Ñ„¹µ•ÍÍ…”¤ì(€€€ô…Ñ ì(€€€€€Í•Ñ1•…‘MÑ…ÑÕÌ ‰½Õ±¹½ÐÍ•¹Ñ¡”‰É¥•˜¸A±•…Í”ÕÍ”]¡…ÑÍÁÀè€¬äÈ€ÌÀÐ€ÐääÌÀäÔ¸ˆ¤ì(€€€ô(€ô((€É•ÑÕÉ¸€ (€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰™¥á•‰½ÑÑ½´´ÔÉ¥¡Ð´ÔèµlØÁt™½¹ÐµÍ…¹Ìˆø(€€€€€í½Á•¸€˜˜€ (€€€€€€€€ñÍ•Ñ¥½¸…É¥„µ±…‰•°ô‰¡…ÐÝ¥Ñ 5¥…¸œˆ±…ÍÍ9…µ”ô‰µˆ´Ì™±•à µmµ¥¸ ØàÁÁà°ÜáÙ ¥tÜµmµ¥¸ ÌäÁÁà±…±Œ ÄÀÁÙÜ´È¸ÕÉ•´¤¥t™±•àµ½°½Ù•É™±½Üµ¡¥‘‘•¸É½Õ¹‘•µlÄ¸ÙÉ•µt‰½É‘•È‰½É‘•Èµ‰±Õ”´ÐÀÀ¼ÐÀ‰œµlŒÀÈÁˆÈÁtÍ¡…‘½Ü´Éá°Í¡…‘½Üµ‰±Õ”´äÔÀ¼àÀˆø(€€€€€€€€€€ñ¡•…‘•È±…ÍÍ9…µ”ô‰™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ‰•ÑÝ••¸‰½É‘•Èµˆ‰½É‘•Èµ‰±Õ”´ÐÀÀ¼ÈÀ‰œµlŒÀØÄÜÌÝtÁà´ÐÁä´ÌÑ•áÐµÝ¡¥Ñ”ˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰™±•à¥Ñ•µÌµ•¹Ñ•È…À´ÈˆøñÙ…Ñ…Èµ½‘”õíµ½‘•ôÍ¥é”ô‰Íµ…±°ˆ€¼øñ‘¥ØøñÀ±…ÍÍ9…µ”ô‰™½¹ÐµÍ•µ¥‰½±ˆù5¥…¸œ€ñÍÁ…¸±…ÍÍ9…µ”ô‰Ñ•áÐµå…¸´ÌÀÀˆû
-ÜÉåY½¸$ð½ÍÁ…¸øð½ÀøñÀ±…ÍÍ9…µ”ô‰Ñ•áÐµáÌÑ•áÐµ‰±Õ”´ÄÀÀˆùíÍ•¹‘¥¹œ€ü€‰Q¡¥¹­¥¹œ…‰½ÕÐå½ÕÈÉ•ÅÕ•ÍÐˆ€è€‘í…Ñ¥Ù•5½‘”¹±…‰•±ôƒ
-Ü€‘í•áÁÉ•ÍÍ¥½¹õôð½Àøð½‘¥Øøð½‘¥Øø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰™±•à¥Ñ•µÌµ•¹Ñ•È…À´Äˆøñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õì ¤€ôøÍ•ÑA…¹•°¡Á…¹•°€ôôô€‰Í•ÑÑ¥¹Ìˆ€ü€‰¡…Ðˆ€è€‰Í•ÑÑ¥¹Ìˆ¥ô…É¥„µ±…‰•°ô‰ÍÍ¥ÍÑ…¹ÐÍ•ÑÑ¥¹Ìˆ±…ÍÍ9…µ”ô‰É½Õ¹‘•µ™Õ±°À´ÈÑ•áÐµ‰±Õ”´ÄÀÀ¡½Ù•Èé‰œµÝ¡¥Ñ”¼ÄÀˆøñ¥M•ÑÑ¥¹Ì€¼øð½‰ÕÑÑ½¸øñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õì ¤€ôøÍ•Ñ=Á•¸¡™…±Í”¥ô…É¥„µ±…‰•°ô‰±½Í”¡…Ðˆ±…ÍÍ9…µ”ô‰É½Õ¹‘•µ™Õ±°À´ÈÑ•áÐµá°¡½Ù•Èé‰œµÝ¡¥Ñ”¼ÄÀˆøñ¥`€¼øð½‰ÕÑÑ½¸øð½‘¥Øø(€€€€€€€€€€ð½¡•…‘•Èø((€€€€€€€€€íÁ…¹•°€ôôô€‰Í•ÑÑ¥¹Ìˆ€ü€ (€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰™±•à´Ä½Ù•É™±½Üµäµ…ÕÑ¼À´ÐÑ•áÐµÍ±…Ñ”´ÄÀÀˆø(€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õì ¤€ôøÍ•ÑA…¹•° ‰¡…Ðˆ¥ô±…ÍÍ9…µ”ô‰µˆ´Ð™±•à¥Ñ•µÌµ•¹Ñ•È…À´ÄÑ•áÐµÍ´Ñ•áÐµå…¸´ÌÀÀˆøñ¥¡•ÙÉ½¹1•™Ð€¼ø	…¬Ñ¼¡…Ðð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰µˆ´Ô™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ‰•ÑÝ••¸É½Õ¹‘•µá°‰½É‘•È‰½É‘•Èµ‰±Õ”´ÐÀÀ¼ÈÔ‰œµÍ±…Ñ”´äÀÀ¼ÜÀÀ´Ìˆøñ‘¥ØøñÀ±…ÍÍ9…µ”ô‰™½¹ÐµÍ•µ¥‰½±ˆùÕÑ¼µ½‘”ð½ÀøñÀ±…ÍÍ9…µ”ô‰Ñ•áÐµáÌÑ•áÐµÍ±…Ñ”´ÐÀÀˆù5¥…¸œÉ•…ÑÌÑ¼Ñ¡”¡…Ð¸ð½Àøð½‘¥Øøñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õì ¤€ôøÍ•ÑÕÑ½5½‘” ……ÕÑ½5½‘”¥ô…É¥„µÁÉ•ÍÍ•õí…ÕÑ½5½‘•ô±…ÍÍ9…µ”õí ´ÜÜ´ÄÈÉ½Õ¹‘•µ™Õ±°‰½É‘•ÈÀ´ÄÑÉ…¹Í¥Ñ¥½¸€‘í…ÕÑ½5½‘”€ü½±½É±…ÍÍ•Ím½±½Ét€è€‰‰½É‘•ÈµÍ±…Ñ”´ØÀÀ‰œµÍ±…Ñ”´àÀÀ‰õôøñÍÁ…¸±…ÍÍ9…µ”õí‰±½¬ ´ÔÜ´ÔÉ½Õ¹‘•µ™Õ±°‰œµÝ¡¥Ñ”ÑÉ…¹Í¥Ñ¥½¸€‘í…ÕÑ½5½‘”€ü€‰ÑÉ…¹Í±…Ñ”µà´Ôˆ€è€‰ÑÉ…¹Í±…Ñ”µà´À‰õô€¼øð½‰ÕÑÑ½¸øð½‘¥Øø(€€€€€€€€€€€€€€ñÀ±…ÍÍ9…µ”ô‰µˆ´ÈÑ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±ˆù¥™™•É•¹Ðµ½‘•Ì°Í…µ”™É¥•¹ð½Àøñ‘¥Ø±…ÍÍ9…µ”ô‰É¥É¥µ½±Ì´È…À´Èˆùíµ½‘•Ì¹µ…À ¡¥Ñ•´¤€ôø€ñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ­•äõí¥Ñ•´¹¥‘ô½¹±¥¬õì ¤€ôø¡½½Í•5½‘”¡¥Ñ•´¹¥¥ô±…ÍÍ9…µ”õíÉ½Õ¹‘•µá°‰½É‘•ÈÀ´ÌÑ•áÐµ±•™Ð€‘íµ½‘”€ôôô¥Ñ•´¹¥€ü€‰‰½É‘•Èµå…¸´ÌÀÀ‰œµå…¸´ÐÀÀ¼ÄÀˆ€è€‰‰½É‘•ÈµÍ±…Ñ”´ÜÀÀ‰œµÍ±…Ñ”´äÀÀ¼ÔÀ‰õôøñ‘¥Ø±…ÍÍ9…µ”ô‰™±•à¥Ñ•µÌµ•¹Ñ•È…À´ÈˆøñÙ…Ñ…Èµ½‘”õí¥Ñ•´¹¥‘ôÍ¥é”ô‰Íµ…±°ˆ€¼øñÍÁ…¸øñˆ±…ÍÍ9…µ”ô‰‰±½¬Ñ•áÐµÍ´ˆùí¥Ñ•´¹±…‰•±ôð½ˆøñÍµ…±°±…ÍÍ9…µ”ô‰Ñ•áÐµÍ±…Ñ”´ÐÀÀˆùí¥Ñ•´¹¹½Ñ•ôð½Íµ…±°øð½ÍÁ…¸øð½‘¥Øøð½‰ÕÑÑ½¸ø¥ôð½‘¥Øø(€€€€€€€€€€€€€€ñÀ±…ÍÍ9…µ”ô‰µˆ´ÈµÐ´ÔÑ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±ˆùáÁÉ•ÍÍ¥½¸€˜É•…Ñ¥½¸ð½Àøñ‘¥Ø±…ÍÍ9…µ”ô‰™±•à™±•àµÝÉ…À…À´Èˆùí•áÁÉ•ÍÍ¥½¹Ì¹µ…À ¡¥Ñ•´¤€ôø€ñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ­•äõí¥Ñ•µô½¹±¥¬õì ¤€ôøÍ•ÑáÁÉ•ÍÍ¥½¸¡¥Ñ•´¥ô±…ÍÍ9…µ”õíÉ½Õ¹‘•µ™Õ±°‰½É‘•ÈÁà´ÌÁä´Ä¸ÔÑ•áÐµáÌ€‘í•áÁÉ•ÍÍ¥½¸€ôôô¥Ñ•´€ü€‰‰½É‘•Èµå…¸´ÌÀÀ‰œµå…¸´ÐÀÀ¼ÄÀÑ•áÐµå…¸´ÈÀÀˆ€è€‰‰½É‘•ÈµÍ±…Ñ”´ÜÀÀÑ•áÐµÍ±…Ñ”´ÌÀÀ‰õôùí¥Ñ•µôð½‰ÕÑÑ½¸ø¥ôð½‘¥Øø(€€€€€€€€€€€€€€ñÀ±…ÍÍ9…µ”ô‰µˆ´ÈµÐ´ÔÑ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±ˆù%¹Ñ•É…Ñ¥½¸ÍÁ••ð½Àøñ‘¥Ø±…ÍÍ9…µ”ô‰É¥É¥µ½±Ì´Ì…À´ÈˆùíÍÁ••‘Ì¹µ…À ¡¥Ñ•´¤€ôø€ñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ­•äõí¥Ñ•´¹¥‘ô½¹±¥¬õì ¤€ôøÍ•ÑMÁ••¡¥Ñ•´¹¥¥ô±…ÍÍ9…µ”õíÉ½Õ¹‘•µá°‰½É‘•ÈÀ´ÈÑ•áÐµ•¹Ñ•È€‘íÍÁ••€ôôô¥Ñ•´¹¥€ü€‰‰½É‘•Èµå…¸´ÌÀÀ‰œµå…¸´ÐÀÀ¼ÄÀˆ€è€‰‰½É‘•ÈµÍ±…Ñ”´ÜÀÀ‰õôøñˆ±…ÍÍ9…µ”ô‰‰±½¬Ñ•áÐµáÌˆùí¥Ñ•´¹±…‰•±ôð½ˆøñÍµ…±°±…ÍÍ9…µ”ô‰Ñ•áÐµlÄÁÁátÑ•áÐµÍ±…Ñ”´ÐÀÀˆùí¥Ñ•´¹¹½Ñ•ôð½Íµ…±°øð½‰ÕÑÑ½¸ø¥ôð½‘¥Øø(€€€€€€€€€€€€€€ñÀ±…ÍÍ9…µ”ô‰µˆ´ÈµÐ´ÔÑ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±ˆù½µÁ…¹¥½¸½±½Èð½Àøñ‘¥Ø±…ÍÍ9…µ”ô‰™±•à…À´Ìˆùí½±½ÉÌ¹µ…À ¡¥Ñ•´¤€ôø€ñ‰ÕÑÑ½¸­•äõí¥Ñ•µôÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õì ¤€ôøÍ•Ñ½±½È¡¥Ñ•´¥ô…É¥„µ±…‰•°õí€‘í¥Ñ•µô½µÁ…¹¥½¸½±½Éô±…ÍÍ9…µ”õí ´ÜÜ´ÜÉ½Õ¹‘•µ™Õ±°‰½É‘•È´È€‘í½±½É±…ÍÍ•Ím¥Ñ•µuô€‘í½±½È€ôôô¥Ñ•´€ü€‰É¥¹œ´ÈÉ¥¹œµÝ¡¥Ñ”É¥¹œµ½™™Í•Ð´ÈÉ¥¹œµ½™™Í•ÐµlŒÀÈÁˆÈÁtˆ€è€‰½Á…¥Ñä´ÜÀ‰õô€¼ø¥ôð½‘¥Øø(€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€¤€è€ (€€€€€€€€€€€€ðøñ‘¥Ø±…ÍÍ9…µ”ô‰™±•à´ÄÍÁ…”µä´Ì½Ù•É™±½Üµäµ…ÕÑ¼‰œµlŒÀÈÁˆÈÁtÀ´Ðˆ…É¥„µ±¥Ù”ô‰Á½±¥Ñ”ˆùíµ•ÍÍ…•Ì¹µ…À ¡¥Ñ•´°¥¹‘•à¤€ôø€ñÀ­•äõí€‘í¥Ñ•´¹É½±•ô´‘í¥¹‘•áõô±…ÍÍ9…µ”õíµ…àµÜµlàà•tÝ¡¥Ñ•ÍÁ…”µÁÉ”µÝÉ…ÀÉ½Õ¹‘•´Éá°Áà´ÌÁä´ÈÑ•áÐµÍ´±•…‘¥¹œ´Ø€‘í¥Ñ•´¹É½±”€ôôô€‰ÕÍ•Èˆ€ü€‘í½±½É±…ÍÍ•Ím½±½Éuôµ°µ…ÕÑ½€€è€‰‰½É‘•È‰½É‘•ÈµÍ±…Ñ”´ÜÀÀ‰œµÍ±…Ñ”´äÀÀÑ•áÐµÍ±…Ñ”´ÄÀÀ‰õôùí¥Ñ•´¹Ñ•áÑôð½Àø¥õíÍ•¹‘¥¹œ€˜˜€ñÀ±…ÍÍ9…µ”ô‰™±•àÜµ™¥Ð¥Ñ•µÌµ•¹Ñ•È…À´ÈÉ½Õ¹‘•´Éá°‰½É‘•È‰½É‘•Èµå…¸´ÐÀÀ¼ÈÀ‰œµÍ±…Ñ”´äÀÀÁà´ÌÁä´ÈÑ•áÐµÍ´Ñ•áÐµÍ±…Ñ”´ÌÀÀˆøñÙ…Ñ…Èµ½‘”ô‰Ñ¡¥¹­¥¹œˆÍ¥é”ô‰Íµ…±°ˆ€¼ù5¥…¸œÍ½ É•¡„…—Š˜ð½Àùôð½‘¥Øø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰‰½É‘•ÈµÐ‰½É‘•ÈµÍ±…Ñ”´ÜÀÀ‰œµlŒÀØÄÜÌÝtÀ´Ìˆøñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õì ¤€ôøÍ•ÑA…¹•° ‰±•…ˆ¥ô±…ÍÍ9…µ”ô‰µˆ´ÈÜµ™Õ±°É½Õ¹‘•µá°‰½É‘•È‰½É‘•Èµå…¸´ÌÀÀ¼ØÀÁà´ÌÁä´ÈÑ•áÐµÍ´Ñ•áÐµå…¸´ÄÀÀ¡½Ù•Èé‰œµå…¸´ÐÀÀ¼ÄÀˆùM•¹ÁÉ½©•Ð‰É¥•˜ð½‰ÕÑÑ½¸øñ™½É´½¹MÕ‰µ¥ÐõíÍ•¹‘5•ÍÍ…•ô±…ÍÍ9…µ”ô‰™±•à…À´Èˆøñ¥¹ÁÕÐÙ…±Õ”õíµ•ÍÍ…•ô½¹¡…¹”õì¡•Ù•¹Ð¤€ôøÍ•Ñ5•ÍÍ…”¡•Ù•¹Ð¹Ñ…É•Ð¹Ù…±Õ”¥ôµ…á1•¹Ñ õìÄÈÀÁôÁ±…•¡½±‘•Èô‰QåÁ”å½ÕÈµ•ÍÍ…—Š˜ˆ±…ÍÍ9…µ”ô‰µ¥¸µÜ´À™±•à´ÄÉ½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÍ±…Ñ”´ÜÀÀ‰œµÍ±…Ñ”´äÔÀÁà´ÌÁä´ÈÑ•áÐµÍ´Ñ•áÐµÝ¡¥Ñ”½ÕÑ±¥¹”µ¹½¹”™½ÕÌé‰½É‘•Èµå…¸´ÌÀÀˆ€¼øñ‰ÕÑÑ½¸‘¥Í…‰±•õíÍ•¹‘¥¹ô±…ÍÍ9…µ”õíÉ½Õ¹‘•µá°Áà´ÌÁä´ÈÑ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±‘¥Í…‰±•é½Á…¥Ñä´ØÀ€‘í½±½É±…ÍÍ•Ím½±½ÉuõôùM•¹ð½‰ÕÑÑ½¸øð½™½É´øð½‘¥Øøð¼ø(€€€€€€€€€€¥ô(€€€€€€€€€íÁ…¹•°€ôôô€‰±•…ˆ€˜˜€ñ™½É´½¹MÕ‰µ¥ÐõíÍ•¹‘1•…‘ô±…ÍÍ9…µ”ô‰…‰Í½±ÕÑ”¥¹Í•Ðµà´À‰½ÑÑ½´´ÀÍÁ…”µä´È‰½É‘•ÈµÐ‰½É‘•Èµå…¸´ÐÀÀ¼ÈÔ‰œµlŒÀØÄÜÌÝtÀ´Ðˆøñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õì ¤€ôøÍ•ÑA…¹•° ‰¡…Ðˆ¥ô…É¥„µ±…‰•°ô‰	…¬Ñ¼¡…Ðˆ±…ÍÍ9…µ”ô‰™±½…ÐµÉ¥¡ÐÑ•áÐµÍ±…Ñ”´ÌÀÀˆøñ¥`€¼øð½‰ÕÑÑ½¸øñÀ±…ÍÍ9…µ”ô‰Ñ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±Ñ•áÐµÝ¡¥Ñ”ˆùM•¹å½ÕÈÁÉ½©•Ð‰É¥•˜ð½ÀøñÀ±…ÍÍ9…µ”ô‰Ñ•áÐµáÌÑ•áÐµÍ±…Ñ”´ÌÀÀˆùA…ÍÍÝ½É‘Ìå„Á…åµ•¹Ð‘•Ñ…¥±Ì¹„‰¡•©•¥¸¸ð½Àøñ¥¹ÁÕÐÉ•ÅÕ¥É•µ¥¹1•¹Ñ õìÉôÁ±…•¡½±‘•Èô‰e½ÕÈ¹…µ”ˆÙ…±Õ”õí±•…¹¹…µ•ô½¹¡…¹”õì¡•Ù•¹Ð¤€ôøÍ•Ñ1•…¡ì€¸¸¹±•…°¹…µ”è•Ù•¹Ð¹Ñ…É•Ð¹Ù…±Õ”ô¥ô±…ÍÍ9…µ”ô‰Üµ™Õ±°É½Õ¹‘•µ±œ‰½É‘•È‰½É‘•ÈµÍ±…Ñ”´ÜÀÀ‰œµÍ±…Ñ”´äÔÀÁà´ÌÁä´ÈÑ•áÐµÍ´Ñ•áÐµÝ¡¥Ñ”ˆ€¼øñ¥¹ÁÕÐÑåÁ”ô‰•µ…¥°ˆÁ±…•¡½±‘•Èô‰µ…¥°€¡½È]¡…ÑÍÁÀ¤ˆÙ…±Õ”õí±•…¹•µ…¥±ô½¹¡…¹”õì¡•Ù•¹Ð¤€ôøÍ•Ñ1•…¡ì€¸¸¹±•…°•µ…¥°è•Ù•¹Ð¹Ñ…É•Ð¹Ù…±Õ”ô¥ô±…ÍÍ9…µ”ô‰Üµ™Õ±°É½Õ¹‘•µ±œ‰½É‘•È‰½É‘•ÈµÍ±…Ñ”´ÜÀÀ‰œµÍ±…Ñ”´äÔÀÁà´ÌÁä´ÈÑ•áÐµÍ´Ñ•áÐµÝ¡¥Ñ”ˆ€¼øñ¥¹ÁÕÐÁ±…•¡½±‘•Èô‰]¡…ÑÍÁÀ€¡½È•µ…¥°¤ˆÙ…±Õ”õí±•…¹Ý¡…ÑÍ…ÁÁô½¹¡…¹”õì¡•Ù•¹Ð¤€ôøÍ•Ñ1•…¡ì€¸¸¹±•…°Ý¡…ÑÍ…ÁÀè•Ù•¹Ð¹Ñ…É•Ð¹Ù…±Õ”ô¥ô±…ÍÍ9…µ”ô‰Üµ™Õ±°É½Õ¹‘•µ±œ‰½É‘•È‰½É‘•ÈµÍ±…Ñ”´ÜÀÀ‰œµÍ±…Ñ”´äÔÀÁà´ÌÁä´ÈÑ•áÐµÍ´Ñ•áÐµÝ¡¥Ñ”ˆ€¼øñ‰ÕÑÑ½¸±…ÍÍ9…µ”õíÜµ™Õ±°É½Õ¹‘•µ±œÁà´ÌÁä´ÈÑ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±€‘í½±½É±…ÍÍ•Ím½±½ÉuõôùM•¹ÁÉ½©•Ð‰É¥•˜ð½‰ÕÑÑ½¸ùí±•…‘MÑ…ÑÕÌ€˜˜€ñÀ±…ÍÍ9…µ”ô‰Ñ•áÐµáÌÑ•áÐµÍ±…Ñ”´ÌÀÀˆùí±•…‘MÑ…ÑÕÍôð½Àùôð½™½É´ùô(€€€€€€€€ð½Í•Ñ¥½¸ø(€€€€€€¥ô(€€€€€€ñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õì ¤€ôøìÍ•Ñ=Á•¸ …½Á•¸¤ìÍ•ÑA…¹•° ‰¡…Ðˆ¤ìõô…É¥„µ±…‰•°õí½Á•¸€ü€‰±½Í”5¥…¸œˆ€è€‰=Á•¸5¥…¸œ¡…Ð‰ô…É¥„µ•áÁ…¹‘•õí½Á•¹ô±…ÍÍ9…µ”ô‰É¥ ´ÈÀÜ´ÈÀÁ±…”µ¥Ñ•µÌµ•¹Ñ•È‰œµÑÉ…¹ÍÁ…É•¹ÐÀ´ÀˆøñÙ…Ñ…Èµ½‘”õíµ½‘•ôÍ¥é”ô‰¥½¸ˆ€¼øð½‰ÕÑÑ½¸ø(€€€€ð½‘¥Øø(€€¤ì)ô(
+"use client";
+
+import Image from "next/image";
+import { useMemo, useState } from "react";
+import { FiChevronLeft, FiSettings, FiX } from "react-icons/fi";
+
+const welcome = "Sat sri akaal ji â€” Mian g hazir aa. Website, software, app ya AI automation bare gal karni aa?";
+const modes = [
+  { id: "normal", label: "Normal", note: "Friendly & helpful" },
+  { id: "thinking", label: "Thinking", note: "Analyzing" },
+  { id: "excited", label: "Excited", note: "Letâ€™s do this" },
+  { id: "sleep", label: "Sleep", note: "Resting" },
+  { id: "surprised", label: "Surprised", note: "Woah" },
+];
+const expressions = ["Happy", "Wink", "Excited", "Thinking", "Surprised", "Sad"];
+const speeds = [
+  { id: "normal", label: "Normal", note: "Balanced" },
+  { id: "fast", label: "Fast", note: "More energetic" },
+  { id: "chill", label: "Chill", note: "Calm & relaxed" },
+];
+const colors = ["blue", "gold", "violet", "teal", "pink"];
+const colorClasses = {
+  blue: "border-cyan-300 bg-cyan-500 text-slate-950",
+  gold: "border-amber-300 bg-amber-400 text-slate-950",
+  violet: "border-violet-300 bg-violet-500 text-white",
+  teal: "border-teal-300 bg-teal-400 text-slate-950",
+  pink: "border-pink-300 bg-pink-500 text-white",
+};
+
+function Avatar({ mode, size = "large" }) {
+  const motion = mode === "thinking" ? "animate-pulse" : mode === "excited" ? "animate-bounce" : mode === "sleep" ? "opacity-70" : "";
+  const dimensions = size === "icon" ? "h-20 w-20" : size === "small" ? "h-14 w-14" : "h-24 w-24";
+  return <Image src="/mian-g/assistant-wave.png" alt="Mian g, CryVon AI companion" width={512} height={512} className={`${dimensions} object-contain ${motion}`} priority />;
+}
+
+export default function CryVonBot() {
+  const [open, setOpen] = useState(false);
+  const [panel, setPanel] = useState("chat");
+  const [messages, setMessages] = useState([{ role: "model", text: welcome }]);
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [autoMode, setAutoMode] = useState(true);
+  const [mode, setMode] = useState("normal");
+  const [expression, setExpression] = useState("Happy");
+  const [speed, setSpeed] = useState("normal");
+  const [color, setColor] = useState("blue");
+  const [lead, setLead] = useState({ name: "", email: "", whatsapp: "" });
+  const [leadStatus, setLeadStatus] = useState("");
+  const history = useMemo(() => messages.slice(-8), [messages]);
+  const activeMode = modes.find((item) => item.id === mode) || modes[0];
+
+  function chooseMode(nextMode) {
+    setAutoMode(false);
+    setMode(nextMode);
+  }
+
+  async function sendMessage(event) {
+    event.preventDefault();
+    const text = message.trim();
+    if (!text || sending) return;
+    setMessage("");
+    setMessages((items) => [...items, { role: "user", text }]);
+    setSending(true);
+    if (autoMode) setMode("thinking");
+    try {
+      const response = await fetch("/api/cryvon-bot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, history }),
+      });
+      const data = await response.json();
+      setMessages((items) => [...items, { role: "model", text: data.reply || "Mian g nu thori technical mushkil aa gayi. WhatsApp te gal kar layie?" }]);
+      if (autoMode) setMode(response.ok ? "excited" : "surprised");
+    } catch {
+      setMessages((items) => [...items, { role: "model", text: "Connection naal thori shararat ho gayi. WhatsApp te message karo: +92 304 4993095." }]);
+      if (autoMode) setMode("surprised");
+    } finally {
+      setSending(false);
+      if (autoMode) window.setTimeout(() => setMode("normal"), 1600);
+    }
+  }
+
+  async function sendLead(event) {
+    event.preventDefault();
+    setLeadStatus("Sending your briefâ€¦");
+    const brief = messages.filter((item) => item.role === "user").map((item) => item.text).join("\n");
+    try {
+      const response = await fetch("/api/cryvon-bot-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...lead, brief }),
+      });
+      const data = await response.json();
+      setLeadStatus(data.success ? "Project brief sent. CryVon team will contact you soon." : data.message);
+    } catch {
+      setLeadStatus("Could not send the brief. Please use WhatsApp: +92 304 4993095.");
+    }
+  }
+
+  return (
+    <div className="fixed bottom-5 right-5 z-[60] font-sans">
+      {open && (
+        <section aria-label="Chat with Mian g" className="mb-3 flex h-[min(680px,78vh)] w-[min(390px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-[1.6rem] border border-blue-400/40 bg-[#020b20] shadow-2xl shadow-blue-950/80">
+          <header className="flex items-center justify-between border-b border-blue-400/20 bg-[#061737] px-4 py-3 text-white">
+            <div className="flex items-center gap-2"><Avatar mode={mode} size="small" /><div><p className="font-semibold">Mian g <span className="text-cyan-300">Â· CryVon AI</span></p><p className="text-xs text-blue-100">{sending ? "Thinking about your request" : `${activeMode.label} Â· ${expression}`}</p></div></div>
+            <div className="flex items-center gap-1"><button type="button" onClick={() => setPanel(panel === "settings" ? "chat" : "settings")} aria-label="Assistant settings" className="rounded-full p-2 text-blue-100 hover:bg-white/10"><FiSettings /></button><button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full p-2 text-xl hover:bg-white/10"><FiX /></button></div>
+          </header>
+
+          {panel === "settings" ? (
+            <div className="flex-1 overflow-y-auto p-4 text-slate-100">
+              <button type="button" onClick={() => setPanel("chat")} className="mb-4 flex items-center gap-1 text-sm text-cyan-300"><FiChevronLeft /> Back to chat</button>
+              <div className="mb-5 flex items-center justify-between rounded-xl border border-blue-400/25 bg-slate-900/70 p-3"><div><p className="font-semibold">Auto mode</p><p className="text-xs text-slate-400">Mian g reacts to the chat.</p></div><button type="button" onClick={() => setAutoMode(!autoMode)} aria-pressed={autoMode} className={`h-7 w-12 rounded-full border p-1 transition ${autoMode ? colorClasses[color] : "border-slate-600 bg-slate-800"}`}><span className={`block h-5 w-5 rounded-full bg-white transition ${autoMode ? "translate-x-5" : "translate-x-0"}`} /></button></div>
+              <p className="mb-2 text-sm font-semibold">Different modes, same friend</p><div className="grid grid-cols-2 gap-2">{modes.map((item) => <button type="button" key={item.id} onClick={() => chooseMode(item.id)} className={`rounded-xl border p-3 text-left ${mode === item.id ? "border-cyan-300 bg-cyan-400/10" : "border-slate-700 bg-slate-900/50"}`}><div className="flex items-center gap-2"><Avatar mode={item.id} size="small" /><span><b className="block text-sm">{item.label}</b><small className="text-slate-400">{item.note}</small></span></div></button>)}</div>
+              <p className="mb-2 mt-5 text-sm font-semibold">Expression & reaction</p><div className="flex flex-wrap gap-2">{expressions.map((item) => <button type="button" key={item} onClick={() => setExpression(item)} className={`rounded-full border px-3 py-1.5 text-xs ${expression === item ? "border-cyan-300 bg-cyan-400/10 text-cyan-200" : "border-slate-700 text-slate-300"}`}>{item}</button>)}</div>
+              <p className="mb-2 mt-5 text-sm font-semibold">Interaction speed</p><div className="grid grid-cols-3 gap-2">{speeds.map((item) => <button type="button" key={item.id} onClick={() => setSpeed(item.id)} className={`rounded-xl border p-2 text-center ${speed === item.id ? "border-cyan-300 bg-cyan-400/10" : "border-slate-700"}`}><b className="block text-xs">{item.label}</b><small className="text-[10px] text-slate-400">{item.note}</small></button>)}</div>
+              <p className="mb-2 mt-5 text-sm font-semibold">Companion color</p><div className="flex gap-3">{colors.map((item) => <button key={item} type="button" onClick={() => setColor(item)} aria-label={`${item} companion color`} className={`h-7 w-7 rounded-full border-2 ${colorClasses[item]} ${color === item ? "ring-2 ring-white ring-offset-2 ring-offset-[#020b20]" : "opacity-70"}`} />)}</div>
+            </div>
+          ) : (
+            <><div className="flex-1 space-y-3 overflow-y-auto bg-[#020b20] p-4" aria-live="polite">{messages.map((item, index) => <p key={`${item.role}-${index}`} className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm leading-6 ${item.role === "user" ? `${colorClasses[color]} ml-auto` : "border border-slate-700 bg-slate-900 text-slate-100"}`}>{item.text}</p>)}{sending && <p className="flex w-fit items-center gap-2 rounded-2xl border border-cyan-400/20 bg-slate-900 px-3 py-2 text-sm text-slate-300"><Avatar mode="thinking" size="small" />Mian g soch reha aeâ€¦</p>}</div>
+            <div className="border-t border-slate-700 bg-[#061737] p-3"><button type="button" onClick={() => setPanel("lead")} className="mb-2 w-full rounded-xl border border-cyan-300/60 px-3 py-2 text-sm text-cyan-100 hover:bg-cyan-400/10">Send project brief</button><form onSubmit={sendMessage} className="flex gap-2"><input value={message} onChange={(event) => setMessage(event.target.value)} maxLength={1200} placeholder="Type your messageâ€¦" className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-300" /><button disabled={sending} className={`rounded-xl px-3 py-2 text-sm font-semibold disabled:opacity-60 ${colorClasses[color]}`}>Send</button></form></div></>
+          )}
+          {panel === "lead" && <form onSubmit={sendLead} className="absolute inset-x-0 bottom-0 space-y-2 border-t border-cyan-400/25 bg-[#061737] p-4"><button type="button" onClick={() => setPanel("chat")} aria-label="Back to chat" className="float-right text-slate-300"><FiX /></button><p className="text-sm font-semibold text-white">Send your project brief</p><p className="text-xs text-slate-300">Passwords ya payment details na bhejein.</p><input required minLength={2} placeholder="Your name" value={lead.name} onChange={(event) => setLead({ ...lead, name: event.target.value })} className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" /><input type="email" placeholder="Email (or WhatsApp)" value={lead.email} onChange={(event) => setLead({ ...lead, email: event.target.value })} className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" /><input placeholder="WhatsApp (or email)" value={lead.whatsapp} onChange={(event) => setLead({ ...lead, whatsapp: event.target.value })} className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" /><button className={`w-full rounded-lg px-3 py-2 text-sm font-semibold ${colorClasses[color]}`}>Send project brief</button>{leadStatus && <p className="text-xs text-slate-300">{leadStatus}</p>}</form>}
+        </section>
+      )}
+      <button type="button" onClick={() => { setOpen(!open); setPanel("chat"); }} aria-label={open ? "Close Mian g" : "Open Mian g chat"} aria-expanded={open} className="grid h-20 w-20 place-items-center bg-transparent p-0"><Avatar mode={mode} size="icon" /></button>
+    </div>
+  );
+}
