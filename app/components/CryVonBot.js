@@ -13,6 +13,7 @@ const stripFormatting = (text) => text.replace(/\*\*(.*?)\*\*/g, "$1").replace(/
 // Keep pointer motion outside sprite transforms so blinking and reactions stay intact.
 function ParallaxRobot({ children }) {
   const surfaceRef = useRef(null);
+  const hitAreaRef = useRef(null);
   const gestureRef = useRef(null);
   const suppressClickRef = useRef(false);
   const motionRef = useRef(null);
@@ -22,46 +23,73 @@ function ParallaxRobot({ children }) {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let previous = 0;
-    let current = { x: 0, y: 0, depth: 0 };
+    let current = { x: 0, y: 0, depth: 0, travel: 0 };
     let target = { ...current };
     function paint(time) {
       const dt = previous ? Math.min(time - previous, 40) : 16;
       previous = time;
-      const blend = 1 - Math.exp(-dt / 85);
+      const blend = 1 - Math.exp(-dt / 95);
       let remaining = 0;
       for (const key of Object.keys(current)) {
         current[key] += (target[key] - current[key]) * blend;
         remaining += Math.abs(target[key] - current[key]);
       }
-      surface.style.transform = `perspective(480px) rotateX(${-current.y * 16}deg) rotateY(${current.x * 19}deg) translate3d(${current.x * 3}px, ${current.y * 3}px, ${current.depth * 10}px)`;
-      surface.style.filter = `drop-shadow(${-current.x * 4}px ${4 + current.y * 2}px ${4 + current.depth * 3}px rgba(41,130,255,${current.depth * .25}))`;
+      const distance = 8 + current.travel * 20;
+      surface.style.transform = `perspective(360px) translate3d(${current.x * distance}px, ${current.y * distance}px, 0) rotateX(${-current.y * 25}deg) rotateY(${current.x * 30}deg) rotateZ(${current.x * 5}deg) scale(${1 + current.depth * .12})`;
+      surface.style.filter = `drop-shadow(${-current.x * 6}px ${4 + current.y * 3}px ${4 + current.depth * 5}px rgba(41,130,255,${current.depth * .4}))`;
       if (remaining > .001) frame = requestAnimationFrame(paint);
       else { frame = 0; previous = 0; }
     }
-    function move(x = 0, y = 0, depth = 0) {
-      target = preference.matches ? { x: 0, y: 0, depth: 0 } : { x, y, depth };
+    function move(x = 0, y = 0, depth = 0, travel = 0) {
+      target = preference.matches ? { x: 0, y: 0, depth: 0, travel: 0 } : { x, y, depth, travel };
       if (!frame) frame = requestAnimationFrame(paint);
     }
     function resetPreference() {
       cancelAnimationFrame(frame); frame = 0; previous = 0;
-      current = { x: 0, y: 0, depth: 0 };
+      current = { x: 0, y: 0, depth: 0, travel: 0 };
       target = { ...current }; surface.style.transform = "none"; surface.style.filter = "none";
     }
+    function nearbyPointer(event) {
+      if (event.pointerType !== "mouse" || gestureRef.current) return;
+      const area = hitAreaRef.current;
+      if (!area || area.contains(event.target)) return;
+      const bounds = area.getBoundingClientRect();
+      const dx = event.clientX - (bounds.left + bounds.width / 2);
+      const dy = event.clientY - (bounds.top + bounds.height / 2);
+      const distance = Math.hypot(dx, dy);
+      if (distance > 260) { move(); return; }
+      const strength = Math.min(1, (260 - distance) / 100);
+      const clamp = (value) => Math.max(-1, Math.min(1, value));
+      move(clamp(dx / 90) * strength, clamp(dy / 90) * strength, strength);
+    }
+    const rest = () => move();
     motionRef.current = move;
     preference.addEventListener("change", resetPreference);
-    return () => { cancelAnimationFrame(frame); motionRef.current = null; preference.removeEventListener("change", resetPreference); };
+    window.addEventListener("pointermove", nearbyPointer, { passive: true });
+    window.addEventListener("blur", rest);
+    document.documentElement.addEventListener("pointerleave", rest);
+    return () => {
+      cancelAnimationFrame(frame); motionRef.current = null;
+      preference.removeEventListener("change", resetPreference);
+      window.removeEventListener("pointermove", nearbyPointer);
+      window.removeEventListener("blur", rest);
+      document.documentElement.removeEventListener("pointerleave", rest);
+    };
   }, []);
 
   function track(event) {
     if (!event.isPrimary) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const clamp = (value) => Math.max(-1, Math.min(1, value));
-    motionRef.current?.(clamp((event.clientX - bounds.left) / bounds.width * 2 - 1), clamp((event.clientY - bounds.top) / bounds.height * 2 - 1), 1);
     const start = gestureRef.current;
+    // Drag from the touch origin, so even a centre press produces visible movement.
+    const x = start ? (event.clientX - start.x) / 45 : (event.clientX - bounds.left) / bounds.width * 2 - 1;
+    const y = start ? (event.clientY - start.y) / 45 : (event.clientY - bounds.top) / bounds.height * 2 - 1;
+    motionRef.current?.(clamp(x), clamp(y), 1, start ? 1 : 0);
     if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 7) suppressClickRef.current = true;
   }
 
-  return <span className={styles.parallaxHitArea}
+  return <span ref={hitAreaRef} className={styles.parallaxHitArea}
     onPointerDown={(event) => {
       if (!event.isPrimary || event.button !== 0) return;
       suppressClickRef.current = false;
