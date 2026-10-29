@@ -1,6 +1,6 @@
 import { cryvonBotKnowledge } from "../../lib/cryvonBotKnowledge";
 import { cleanAssistantText } from "../../lib/assistantText";
-import { getAssistantMood, isServiceProblem } from "../../lib/assistantMood";
+import { getAssistantMood, isServiceProblem, directAbuseWarning } from "../../lib/assistantMood";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { chatStorage, chatHash } from "../../lib/chatStorage";
@@ -96,6 +96,9 @@ export async function POST(request) {
       return Response.json({ error: "Chat is temporarily unavailable. Please try again shortly." }, { status: 503 });
     }
   }
+
+  const abuseWarning = directAbuseWarning(message);
+  if (abuseWarning) return finish(abuseWarning);
 
   // The selected Hiii introduction is deterministic, including during AI outages.
   if (playfulOpening) {
