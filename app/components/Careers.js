@@ -1,92 +1,11 @@
 "use client";
+import { jobOpenings, benefits } from "../lib/websiteContent";
 
 import { useState } from "react";
 
 export default function Careers() {
   const [activeCategory, setActiveCategory] = useState("all");
   
-  const jobOpenings = [
-    {
-      id: 1,
-      title: "Senior Frontend Developer",
-      category: "development",
-      type: "Full-time",
-      location: "Lahore, Pakistan",
-      experience: "3-5 years",
-      description: "We are looking for an experienced React developer to join our frontend team and help build innovative web applications.",
-      requirements: [
-        "Strong experience with React.js and Next.js",
-        "Proficiency in JavaScript/TypeScript",
-        "Experience with state management (Redux/Zustand)",
-        "Knowledge of modern CSS frameworks (Tailwind CSS)"
-      ],
-      skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"]
-    },
-    {
-      id: 2,
-      title: "UI/UX Designer",
-      category: "design",
-      type: "Full-time",
-      location: "Remote",
-      experience: "2-4 years",
-      description: "Join our design team to create beautiful, user-friendly interfaces for web and mobile applications.",
-      requirements: [
-        "Portfolio demonstrating UI/UX design skills",
-        "Proficiency in Figma, Adobe XD, or Sketch",
-        "Understanding of user-centered design principles",
-        "Experience with design systems"
-      ],
-      skills: ["Figma", "UI Design", "UX Research", "Prototyping"]
-    },
-    {
-      id: 3,
-      title: "Backend Developer (Node.js)",
-      category: "development",
-      type: "Full-time",
-      location: "Lahore, Pakistan",
-      experience: "2-4 years",
-      description: "Help us build scalable backend services and APIs for our client projects.",
-      requirements: [
-        "Experience with Node.js and Express.js",
-        "Database knowledge (MongoDB, PostgreSQL)",
-        "API design and development",
-        "Understanding of authentication methods"
-      ],
-      skills: ["Node.js", "Express", "MongoDB", "REST APIs"]
-    },
-    {
-      id: 4,
-      title: "DevOps Engineer",
-      category: "devops",
-      type: "Full-time",
-      location: "Remote",
-      experience: "3-5 years",
-      description: "Manage our infrastructure and deployment processes for various projects.",
-      requirements: [
-        "Experience with AWS/Azure/GCP",
-        "Docker and Kubernetes knowledge",
-        "CI/CD pipeline setup",
-        "Infrastructure as Code (Terraform)"
-      ],
-      skills: ["AWS", "Docker", "Kubernetes", "CI/CD"]
-    },
-    {
-      id: 5,
-      title: "Digital Marketing Specialist",
-      category: "marketing",
-      type: "Full-time",
-      location: "Lahore, Pakistan",
-      experience: "2-3 years",
-      description: "Develop and execute digital marketing strategies to help our clients grow.",
-      requirements: [
-        "Experience with SEO and SEM",
-        "Social media marketing skills",
-        "Content strategy development",
-        "Analytics and reporting"
-      ],
-      skills: ["SEO", "Social Media", "Content Marketing", "Analytics"]
-    }
-  ];
 
   const categories = [
     { id: "all", name: "All Positions" },
@@ -96,38 +15,6 @@ export default function Careers() {
     { id: "marketing", name: "Marketing" }
   ];
 
-  const benefits = [
-    {
-      icon: "💼",
-      title: "Competitive Salary",
-      description: "We offer industry-competitive compensation packages."
-    },
-    {
-      icon: "🏠",
-      title: "Flexible Work",
-      description: "Remote work options and flexible hours for better work-life balance."
-    },
-    {
-      icon: "📚",
-      title: "Learning Budget",
-      description: "Annual budget for courses, conferences, and skill development."
-    },
-    {
-      icon: "🏥",
-      title: "Health Insurance",
-      description: "Comprehensive health coverage for you and your family."
-    },
-    {
-      icon: "🎯",
-      title: "Career Growth",
-      description: "Clear career paths and opportunities for advancement."
-    },
-    {
-      icon: "🍕",
-      title: "Team Events",
-      description: "Team building activities and company events."
-    }
-  ];
 
   const filteredJobs = activeCategory === "all" 
     ? jobOpenings 

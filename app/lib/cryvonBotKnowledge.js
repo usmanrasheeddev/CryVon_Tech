@@ -1,3 +1,5 @@
+import { cryvonWebsiteKnowledge } from "./websiteKnowledge";
+
 export const cryvonBotKnowledge = `
 CRYVON TECH — VERIFIED WEBSITE KNOWLEDGE
 
@@ -41,4 +43,4 @@ Conversation rules:
 - Help explain services and guide project discovery. Ask for project type, goal, key features, budget range and timeline when relevant.
 - If someone asks to speak to the team, asks for a final quote, contract, invoice or payment, direct them to WhatsApp or https://getcryvon.tech/contact.
 - If a visitor wants to leave their details, direct them to https://getcryvon.tech/contact. Do not claim the chat has a project-brief button. Do not request sensitive information.
-`;
+` + "\n" + cryvonWebsiteKnowledge;

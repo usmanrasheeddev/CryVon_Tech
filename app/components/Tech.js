@@ -1,4 +1,5 @@
 "use client";
+import { techData } from "../lib/websiteContent";
 
 import { useState, useRef } from 'react';
 
@@ -6,56 +7,6 @@ export default function Tech() {
   const [activeCategory, setActiveCategory] = useState('frontend');
   const scrollContainer = useRef(null);
 
-  const techData = {
-    frontend: {
-      title: "Frontend Development",
-      skills: [
-        { name: "React", level: 95 },
-        { name: "Next.js", level: 90 },
-        { name: "TypeScript", level: 85 },
-        { name: "Tailwind CSS", level: 90 },
-        { name: "Vue.js", level: 75 },
-        { name: "Angular", level: 70 }
-      ],
-      color: "from-blue-500 to-cyan-500"
-    },
-    backend: {
-      title: "Backend Development",
-      skills: [
-        { name: "Node.js", level: 90 },
-        { name: "Express", level: 85 },
-        { name: "Django", level: 80 },
-        { name: "Flask", level: 75 },
-        { name: "PHP", level: 70 },
-        { name: "Ruby on Rails", level: 65 }
-      ],
-      color: "from-purple-500 to-pink-500"
-    },
-    database: {
-      title: "Database & Storage",
-      skills: [
-        { name: "MongoDB", level: 85 },
-        { name: "MySQL", level: 80 },
-        { name: "PostgreSQL", level: 75 },
-        { name: "Redis", level: 70 },
-        { name: "Firebase", level: 75 },
-        { name: "Elasticsearch", level: 65 }
-      ],
-      color: "from-amber-500 to-orange-500"
-    },
-    cloud: {
-      title: "Cloud & DevOps",
-      skills: [
-        { name: "AWS", level: 80 },
-        { name: "Google Cloud", level: 75 },
-        { name: "Docker", level: 85 },
-        { name: "Kubernetes", level: 75 },
-        { name: "CI/CD", level: 80 },
-        { name: "Terraform", level: 70 }
-      ],
-      color: "from-green-500 to-teal-500"
-    }
-  };
 
   const scrollLeft = () => {
     if (scrollContainer.current) {
