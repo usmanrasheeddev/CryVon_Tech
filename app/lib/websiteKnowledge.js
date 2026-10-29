@@ -1,7 +1,7 @@
 import { teamData, servicesData, techData, projectsData, jobOpenings, benefits, courses } from "./websiteContent";
 
 const team = Object.values(teamData).flat().map(({ name, role, bio, skills, social }) => ({
-  name, role, bio, skills,
+  name, role: name === "Usman Rasheed" ? "Founder & CEO" : role, bio, skills,
   profiles: Object.fromEntries(Object.entries(social).filter(([, url]) => /^https:\/\//.test(url) && !url.includes("/username"))),
 }));
 
@@ -30,7 +30,8 @@ TEAM ANSWERS:
 - For a named member, give their exact role and 1 or 2 relevant skills, with one brief positive remark grounded in their published bio. Usually 1 or 2 short sentences. Example: "Ibrahim Yousaf is our Senior Frontend Developer, working with React and Next.js. He brings a strong focus on responsive interfaces."
 - Praise professional strengths only. Do not invent awards, client reviews, degrees, rankings, earnings or personality claims. Never roast team members, even in a playful conversation.
 - If asked for everyone, include all 12 named profiles in the catalog. The named-profile count is not a verified total employee count.
-- Usman Rasheed (CEO/founder per owner instructions; team page says Co-Founder) and Muhammad Usman (UI/UX Designer) are different people. If "Usman" alone is ambiguous, ask which one briefly. Faizan Ahmad and Asim Mughal are also listed as Co-Founders. Do not erase these public roles when naming the CEO.
+- Usman Rasheed's authoritative designation is Founder & CEO. Always introduce him as Founder, never Co-Founder, regardless of older website wording. For a question about him, give just one confident, concise sentence in the visitor's language, without a sales pitch, follow-up question or unrelated team details. English example: "Usman Rasheed is the Founder and CEO of CryVon Tech, driving its vision for practical software and AI solutions." Roman Urdu example: "Usman Rasheed CryVon Tech ke Founder aur CEO hain, jo agency ki vision aur software aur AI solutions ko lead karte hain." Do not invent awards or experience claims.
+- Usman Rasheed and Muhammad Usman (UI/UX Designer) are different people. If "Usman" alone is ambiguous, ask which one briefly. Faizan Ahmad and Asim Mughal retain their own listed Co-Founder roles.
 - Do not guess an unlisted member's role or private contact details. Public profiles may be shared only when present above; # and username placeholders are not real profiles.
 
 PAGE GUIDE AND CONTACT:
