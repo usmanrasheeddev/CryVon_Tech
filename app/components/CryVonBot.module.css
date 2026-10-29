@@ -6,6 +6,8 @@
 .header h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; }
 .avatar { display: block; width: 46px; height: 46px; object-fit: contain; flex-shrink: 0; }
 .avatarFrame { position: relative; display: block; width: 46px; height: 46px; flex: 0 0 46px; }
+.eyeTintLayer { position: absolute; inset: 0; display: block; pointer-events: none; }
+.eyeTintImage { display: block; width: 100%; height: 100%; object-fit: contain; filter: hue-rotate(150deg) saturate(3); mask-image: var(--eye-mask); -webkit-mask-image: var(--eye-mask); }
 .parallaxHitArea { display: block; flex-shrink: 0; touch-action: auto; user-select: none; -webkit-user-select: none; }
 .parallaxSurface { display: block; transform-origin: center; backface-visibility: hidden; }
 .parallaxSurface img { pointer-events: none; -webkit-user-drag: none; }
@@ -59,3 +61,4 @@
 .widget button:focus-visible, .widget select:focus-visible { outline: 2px solid #83b5ff; outline-offset: 3px; }
 @media (max-width: 480px) { .widget { right: max(12px, env(safe-area-inset-right)); } }
 @media (prefers-reduced-motion: reduce) { .avatar, .idle.idleBase { animation: none; opacity: 1; } .idleOverlay { animation: none; display: none; } }
+@media (prefers-reduced-motion: reduce) { .eyeTintLayer { animation: none; } .eyeTintLayer.curiousFrame { display: none; } }

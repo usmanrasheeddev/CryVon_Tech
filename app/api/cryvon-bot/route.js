@@ -1,5 +1,6 @@
 import { cryvonBotKnowledge } from "../../lib/cryvonBotKnowledge";
 import { cleanAssistantText } from "../../lib/assistantText";
+import { getAssistantMood, isServiceProblem } from "../../lib/assistantMood";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { chatStorage, chatHash } from "../../lib/chatStorage";
@@ -66,8 +67,7 @@ export async function POST(request) {
   const clearEnglish = /\b(i need|i want|we need|we want|my company|my business|what is|who is|how (?:do|long|much|can)|can (?:you|i|we)|tell me)\b/i.test(message)
     && !/[\u0600-\u06ff\u0900-\u0a7f]/.test(message)
     && !/\b(urdu|punjabi|hindi|arabic|chahiye|muje|mujhe|mera|kya|kaise|btao|batao)\b/i.test(message);
-  const serviceProblem = /\b(website|site|form|payment|invoice|billing|order|checkout|project|app)\b/i.test(message)
-    && /\b(error|bug|broken|issue|problem|fail\w*|complaint|miss\w*|nahi|nahin|masla|kharab)\b/i.test(message);
+  const serviceProblem = isServiceProblem(message);
   const turnInstruction = (clearEnglish ? "The visitor's current message is English. Reply entirely in English, even if Hiii banter mode was previously active. " : "")
     + "For a factual staff/course question, answer only the question without an agency sales pitch or unrelated questions. For project discovery, ask about at most one field at a time. Never confirm that a requested deadline is feasible or achievable; acknowledge it as the client's target and say the team must review scope before confirming timing or cost. Keep short replies in a single paragraph."
     + (serviceProblem ? " CURRENT TURN IS A REAL SERVICE ISSUE, not roast banter, even if it contains profanity. No jokes, sarcasm or mocking the visitor or their broken service. Briefly acknowledge the impact, then ask one useful diagnostic question. Match their language; professional Roman Urdu is appropriate for Roman Urdu complaints. Do not claim a repair has already been performed." : "");
@@ -87,7 +87,7 @@ export async function POST(request) {
     reply = cleanAssistantText(reply);
     try {
       await chatStorage("complete", { id: turn.id, text: reply, status: extra.fallback || extra.demo ? "error" : "complete" });
-      const response = NextResponse.json({ reply, ...extra });
+      const response = NextResponse.json({ reply, mood: extra.fallback || extra.demo ? "neutral" : getAssistantMood(message, playful), ...extra });
       response.cookies.set("cryvon_chat_session", sessionId, {
         httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 30 * 24 * 3600,
       });

@@ -7,9 +7,21 @@ import { FiArrowUp, FiX } from "react-icons/fi";
 import { BiEqualizer } from "react-icons/bi";
 import styles from "./CryVonBot.module.css";
 import { cleanAssistantText } from "../lib/assistantText";
+import { getAssistantMood } from "../lib/assistantMood";
 
 const voiceLanguages = [["en-PK", "English"], ["ur-PK", "Urdu"], ["pa-IN", "Punjabi"], ["hi-IN", "Hindi"], ["ar-SA", "Arabic"]];
 const stripFormatting = cleanAssistantText;
+
+// Tint only the eyes, leaving each sprite's body, visor, mouth and antenna intact.
+const eyeMasks = {
+  idle: "radial-gradient(ellipse 8% 7% at 46% 52%, #000 65%, transparent 100%), radial-gradient(ellipse 8% 7% at 66% 48%, #000 65%, transparent 100%)",
+  thinking: "radial-gradient(ellipse 8% 9% at 47% 56%, #000 65%, transparent 100%), radial-gradient(ellipse 8% 9% at 67% 53%, #000 65%, transparent 100%)",
+  replying: "radial-gradient(ellipse 7% 10% at 47% 39%, #000 65%, transparent 100%), radial-gradient(ellipse 7% 10% at 69% 37%, #000 65%, transparent 100%)",
+  listening: "radial-gradient(ellipse 7% 10% at 43% 49%, #000 65%, transparent 100%), radial-gradient(ellipse 7% 10% at 63% 56%, #000 65%, transparent 100%)",
+  success: "radial-gradient(ellipse 8% 7% at 42% 40%, #000 65%, transparent 100%), radial-gradient(ellipse 8% 7% at 63% 38%, #000 65%, transparent 100%)",
+  error: "radial-gradient(ellipse 7% 10% at 43% 43%, #000 65%, transparent 100%), radial-gradient(ellipse 7% 10% at 64% 43%, #000 65%, transparent 100%)",
+  curious: "radial-gradient(ellipse 7% 10% at 35% 53%, #000 65%, transparent 100%), radial-gradient(ellipse 7% 10% at 57% 50%, #000 65%, transparent 100%)",
+};
 
 // Keep pointer motion outside sprite transforms so blinking and reactions stay intact.
 function ParallaxRobot({ children }) {
@@ -123,6 +135,7 @@ export default function CryVonBot() {
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [reaction, setReaction] = useState("idle");
+  const [angry, setAngry] = useState(false);
   const [voiceMode, setVoiceMode] = useState(false);
   const [listening, setListening] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -309,6 +322,7 @@ export default function CryVonBot() {
     pendingRef.current = true;
     const history = messages.slice(-8);
     if (!messages.some((item) => item.role === "user")) playfulRef.current = /^hi{2,}[\s!?.]*$/i.test(text);
+    setAngry(getAssistantMood(text, playfulRef.current) === "angry");
     setMessage("");
     setNotice("");
     setMessages((items) => [...items, { role: "user", text }]);
@@ -324,6 +338,7 @@ export default function CryVonBot() {
       const data = await response.json();
       if (!mountedRef.current) return;
       const reply = data.reply || data.error || "Please try again or contact CryVon's team.";
+      if (data.mood) setAngry(data.mood === "angry");
       setMessages((items) => [...items, { role: "model", text: reply }]);
       if (!openRef.current) setReaction("idle");
       else if (!response.ok || data.fallback || data.demo) settle("error");
@@ -342,12 +357,19 @@ export default function CryVonBot() {
   const lastReply = [...messages].reverse().find((item) => item.role === "model");
 
   function robot(large = false) {
-    return <ParallaxRobot><span className={`${styles.avatarFrame} ${large ? styles.launcherFrame : ""}`} role="img" aria-label={`Assistant: ${reaction}`}>
+    const tintEyes = (state, animation) => angry && <span aria-hidden="true" className={`${styles.eyeTintLayer} ${animation}`}>
+      <Image src={`/assistant/${state}.webp`} alt="" width={80} height={80} sizes={large ? "80px" : "46px"}
+        className={styles.eyeTintImage} style={{ "--eye-mask": eyeMasks[state] }} />
+    </span>;
+    const animation = `${styles[reaction] || ""} ${reaction === "idle" ? styles.idleBase : ""}`;
+    return <ParallaxRobot><span className={`${styles.avatarFrame} ${large ? styles.launcherFrame : ""}`} role="img" aria-label={`Assistant: ${angry ? "angry, " : ""}${reaction}`}>
       <Image src={`/assistant/${reaction}.webp`} alt="" width={80} height={80} sizes={large ? "80px" : "46px"}
         className={`${styles.avatar} ${styles[reaction] || ""} ${reaction === "idle" ? styles.idleBase : ""}`} />
+      {tintEyes(reaction, animation)}
       {reaction === "idle" && <>
         <Image src="/assistant/eyes-off.webp" alt="" aria-hidden="true" width={80} height={80} sizes={large ? "80px" : "46px"} className={`${styles.idleOverlay} ${styles.blinkFrame}`} />
         <Image src="/assistant/curious.webp" alt="" aria-hidden="true" width={80} height={80} sizes={large ? "80px" : "46px"} className={`${styles.idleOverlay} ${styles.curiousFrame}`} />
+        {tintEyes("curious", styles.curiousFrame)}
       </>}
     </span></ParallaxRobot>;
   }
