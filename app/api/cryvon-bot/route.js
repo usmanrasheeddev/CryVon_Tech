@@ -57,9 +57,11 @@ export async function POST(request) {
   const cleanHistory = history
     .filter((item) => item && (item.role === "user" || item.role === "model") && typeof item.text === "string")
     .map((item) => ({ role: item.role, parts: [{ text: item.text.slice(0, 1200) }] }));
-  const playful = payload.playful === true || /^hi{2,}[\s!?.]*$/i.test(message);
+  const elongatedGreeting = /^hi{2,}[\s!?.]*$/i.test(message);
+  const playfulOpening = elongatedGreeting && !cleanHistory.some((item) => item.role === "user");
+  const playful = payload.playful === true || elongatedGreeting;
   const toneInstruction = playful
-    ? "This conversation began with an elongated Hiii greeting. Chill banter is enabled: give short witty, playful roasts tied to the visitor's words, in their latest language. One compact paragraph, no extra lines. Serious or professional intent and requests to stop always override banter."
+    ? "This conversation began with Hiii. Use chill Roman Punjabi banter, with a punchy playful roast tied to the visitor's latest question or joke. Never append a sales pitch or generic How can I assist line. Keep each casual reply to 1 or 2 short sentences, under 35 words, one paragraph. The opening already introduced Mian g, so do not introduce yourself again unless asked. Stay in Roman Punjabi for ambiguous casual messages and Roman Urdu; honour explicit language requests and clear full English/other-language messages. Serious or professional intent and requests to stop always override banter."
     : "Use the normal language and tone rules. Do not assume a short greeting is permission to roast.";
 
   const existingSession = request.cookies.get("cryvon_chat_session")?.value;
@@ -85,6 +87,11 @@ export async function POST(request) {
     } catch {
       return Response.json({ error: "Chat is temporarily unavailable. Please try again shortly." }, { status: 503 });
     }
+  }
+
+  // The selected Hiii introduction is deterministic, including during AI outages.
+  if (playfulOpening) {
+    return finish("Main Mian g aan, CryVon da AI assistant. Oye inni lambi Hiii, keyboard te unglaan di gym laayi ae?");
   }
 
   if (!process.env.GEMINI_API_KEY) {
