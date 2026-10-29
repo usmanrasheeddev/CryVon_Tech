@@ -7,7 +7,7 @@ Deno.serve(async (req) => {
  const url=Deno.env.get("SUPABASE_URL"), key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
  async function db(path,method="GET",body=null) {
   const r=await fetch(url+"/rest/v1/"+path,{method,headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"},body:body===null?undefined:JSON.stringify(body)});
-  if(!r.ok) throw new Error("Storage request failed "+r.status);return r.status===204?null:r.json();
+  if(!r.ok) {const error=new Error("Storage request failed");error.status=r.status;throw error;}return r.status===204?null:r.json();
  }
  try {
   const {action,data={}}=await req.json();
@@ -30,11 +30,28 @@ Deno.serve(async (req) => {
   if(action==="password_reset") return json({ok:await db("rpc/cryvon_chat_reset_password","POST",{p_id:data.id,p_hash:data.hash,p_password_hash:data.passwordHash})});
   if(action==="login_verify") return json({ok:await db("rpc/cryvon_chat_verify_login","POST",{p_id:data.id,p_hash:data.hash})});
   if(action==="sessions") return json(await db("rpc/cryvon_chat_sessions","POST",{p_offset:Math.max(0,Number(data.offset)||0)}));
+  if(action==="admin_sessions") return json(await db("rpc/cryvon_chat_admin_list","POST",{
+   p_offset:Math.max(0,Number(data.offset)||0),p_folder:data.folder||"all",p_search:(data.search||"").slice(0,200),
+   p_from:data.from||null,p_until:data.until||null,p_sort:data.sort||"newest"
+  }));
+  if(action==="admin_update") {
+   if(!Array.isArray(data.ids)||data.ids.length<1||data.ids.length>100||data.ids.some(id=>! /^[a-f0-9-]{36}$/i.test(id))||!["move","trash","restore"].includes(data.operation))return json({error:"Invalid selection"},400);
+   return json({updated:await db("rpc/cryvon_chat_admin_update","POST",{p_ids:data.ids,p_action:data.operation,p_folder:data.folderId||null})});
+  }
+  if(action==="admin_folder") {
+   const name=typeof data.name==="string"?data.name.trim():"";
+   if(!name||name.length>40||data.id&&!/^[a-f0-9-]{36}$/i.test(data.id))return json({error:"Invalid folder"},400);
+   // Names are data, never interpolated into PostgREST expressions.
+   const existing=await db("cryvon_chat_folders?select=id,name");
+   if(existing.some(f=>f.name.toLowerCase()===name.toLowerCase()&&f.id!==data.id))return json({error:"A folder with this name already exists"},409);
+   const rows=await db(data.id?"cryvon_chat_folders?id=eq."+data.id:"cryvon_chat_folders",data.id?"PATCH":"POST",{name});
+   return rows.length?json({folder:rows[0]}):json({error:"Folder not found"},404);
+  }
   if(action==="turns") {
    if(!/^[a-f0-9-]{36}$/.test(data.sessionId))return json({error:"Invalid session"},400);
    const offset=Math.max(0,Number(data.offset)||0);
    return json({turns:await db("cryvon_chat_turns?session_id=eq."+data.sessionId+"&select=id,user_text,assistant_text,status,created_at,completed_at&order=created_at.asc,id.asc&limit=100&offset="+offset)});
   }
   return json({error:"Unknown action"},400);
- } catch { return json({error:"Chat storage unavailable"},503); }
+ } catch(error) { return error.status===409?json({error:"A folder with this name already exists"},409):json({error:"Chat storage unavailable"},503); }
 });

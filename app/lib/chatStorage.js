@@ -25,7 +25,7 @@ export async function chatStorage(action, data = {}) {
     headers: { "Content-Type": "application/json", "x-cryvon-key": key },
     body: JSON.stringify({ action, data }), signal: AbortSignal.timeout(10000),
   });
-  if (!response.ok) throw new Error("Chat storage unavailable");
+  if (!response.ok) { const error = new Error("Chat storage unavailable"); error.status = response.status; throw error; }
   return response.json();
 }
 

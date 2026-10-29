@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { randomInt, randomUUID } from "node:crypto";
 import nodemailer from "nodemailer";
 import { chatStorage, chatHash, makeAdminToken, validAdminToken, hashAdminPassword, verifyAdminPassword } from "../../lib/chatStorage";
+import { isChatId, parseChatFilters } from "../../lib/chatAdminFilters";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,13 +20,15 @@ export async function GET(request) {
     const { credentials } = await chatStorage("credentials");
     if (!validAdminToken(request.cookies.get(COOKIE)?.value, credentials?.version)) return json({ error: "Please sign in.", setupRequired: !credentials }, 401);
     const params = request.nextUrl.searchParams;
-    const offset = Math.min(100000, Math.max(0, Number(params.get("offset")) || 0));
+    const offset = Math.min(100000, Math.max(0, Math.trunc(Number(params.get("offset")) || 0)));
     const sessionId = params.get("session");
     if (sessionId) {
-      if (!/^[a-f0-9-]{36}$/.test(sessionId)) return json({ error: "Invalid session" }, 400);
+      if (!isChatId(sessionId)) return json({ error: "Invalid session" }, 400);
       return json(await chatStorage("turns", { sessionId, offset }));
     }
-    return json(await chatStorage("sessions", { offset }));
+    let filters;
+    try { filters = parseChatFilters(params); } catch (error) { return json({ error: error.message }, 400); }
+    return json(await chatStorage("admin_sessions", { offset, ...filters }));
   } catch { return json({ error: "Conversation storage is unavailable. Please retry." }, 503); }
 }
 
@@ -34,6 +37,19 @@ export async function POST(request) {
   let payload;
   try { payload = await request.json(); } catch { return json({ error: "Invalid request" }, 400); }
   try {
+    if (["move", "trash", "restore", "folder-create", "folder-rename"].includes(payload.action)) {
+      const { credentials } = await chatStorage("credentials");
+      if (!validAdminToken(request.cookies.get(COOKIE)?.value, credentials?.version)) return json({ error: "Please sign in again." }, 401);
+      if (payload.action.startsWith("folder-")) {
+        const name = typeof payload.name === "string" ? payload.name.trim() : "";
+        if (!name || name.length > 40) return json({ error: "Folder names must be 1 to 40 characters." }, 400);
+        if (payload.action === "folder-rename" && !isChatId(payload.folderId)) return json({ error: "Invalid folder." }, 400);
+        return json(await chatStorage("admin_folder", { name, id: payload.action === "folder-rename" ? payload.folderId : null }));
+      }
+      if (!Array.isArray(payload.ids) || payload.ids.length < 1 || payload.ids.length > 100 || payload.ids.some((id) => !isChatId(id))) return json({ error: "Choose 1 to 100 valid conversations." }, 400);
+      if (payload.action === "move" && payload.folderId != null && !isChatId(payload.folderId)) return json({ error: "Invalid destination folder." }, 400);
+      return json(await chatStorage("admin_update", { ids: [...new Set(payload.ids)], operation: payload.action, folderId: payload.folderId || null }));
+    }
     if (payload.action === "logout") {
       const response = json({ ok: true });
       response.cookies.set(COOKIE, "", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: 0 });
@@ -88,5 +104,8 @@ export async function POST(request) {
       return signedIn(credentials.version);
     }
     return json({ error: "Invalid action" }, 400);
-  } catch { return json({ error: "Could not complete this request. Please retry. Check email delivery settings if no code arrives." }, 503); }
+  } catch (error) {
+    if (error.status === 409) return json({ error: "A folder with this name already exists." }, 409);
+    return json({ error: "Could not complete this request. Please retry. Check email delivery settings if no code arrives." }, 503);
+  }
 }

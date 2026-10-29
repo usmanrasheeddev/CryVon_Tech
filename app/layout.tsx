@@ -2,8 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import SiteFrame from "./components/SiteFrame";
 import PageTracker from "./components/PageTracker";
 import UserEntryTracker from "./components/UserEntryTracker";
 import CryVonBot from "./components/CryVonBot";
@@ -56,9 +55,7 @@ export default function RootLayout({
         <CryVonBot />
   <PageTracker />
   <UserEntryTracker />
-        <Navbar />
-        <main className="pt-16">{children}</main>
-        <Footer />
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );

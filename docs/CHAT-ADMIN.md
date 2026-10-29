@@ -8,6 +8,10 @@
 - Conversation sessions use a separate random anonymous, HttpOnly cookie. Messages contain server timestamps; visitors' names/contact details exist only if voluntarily typed in the conversation.
 - Message storage begins after this deployment. Earlier browser-only chats cannot be recovered.
 - The admin lists all sessions with pagination, and each session's exchanges with pagination. Times display in Asia/Karachi.
+- The white workspace supports server-side message/visitor-ID search, newest/oldest sorting, last-activity date ranges in Pakistan time, and Today/Yesterday/7-day/30-day presets. Date range ends are inclusive local calendar dates.
+- Conversations can be moved individually or in page-sized batches into Inbox or owner-created folders. Leads, Follow-up and Completed are included initially. Folder names can be changed.
+- Delete moves conversations into recoverable Trash; Restore preserves their original folder. The confirmation dialog and Undo action do not erase message rows. There is no permanent-delete endpoint.
+- Folder and Trash metadata is server-side and persists across devices. These mutations require the same signed owner session and same-origin checks as the administration API; the new tables and RPCs remain service-role-only with RLS enabled.
 
 ## Infrastructure
 
