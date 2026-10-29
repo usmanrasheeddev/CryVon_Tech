@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1781 883"><defs><linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="610" y1="65" x2="1120" y2="822"><stop offset="0" stop-color="#00E4EF"/><stop offset="0.38" stop-color="#008BFF"/><stop offset="0.64" stop-color="#0642FF"/><stop offset="0.86" stop-color="#4510DB"/><stop offset="1" stop-color="#210066"/></linearGradient><linearGradient id="c" gradientUnits="userSpaceOnUse" x1="270" y1="350" x2="650" y2="820"><stop offset="0" stop-color="#090C88"/><stop offset="0.45" stop-color="#005BFF"/><stop offset="1" stop-color="#00B9F5"/></linearGradient><linearGradient id="upper" gradientUnits="userSpaceOnUse" x1="190" y1="240" x2="800" y2="300"><stop offset="0" stop-color="#00B9F5"/><stop offset="0.43" stop-color="#0049F2"/><stop offset="1" stop-color="#0A0875"/></linearGradient><linearGradient id="v" gradientUnits="userSpaceOnUse" x1="1290" y1="680" x2="1495" y2="59"><stop offset="0" stop-color="#20005C"/><stop offset="0.44" stop-color="#5700DE"/><stop offset="0.76" stop-color="#8426FA"/><stop offset="1" stop-color="#A052FF"/></linearGradient></defs><path id="ribbon-path" d="M 393 126 C 530 62 671 47 792 91 C 904 131 946 206 997 302 L 1112 512 L 1303 190 C 1356 99 1401 59 1469 59 L 1676 59 L 1350 640 C 1280 765 1223 822 1129 822 C 1037 822 988 771 941 681 L 823 436 C 785 355 758 226 678 158 C 606 97 490 91 393 126 Z" fill="url(#ribbon)"/><path id="c-path" d="M 393 126 C 232 188 135 327 135 473 C 135 669 291 822 514 822 C 669 822 785 733 868 609 L 543 609 C 427 609 362 558 362 466 C 362 371 449 305 570 305 C 671 305 761 353 823 436 C 785 355 758 226 678 158 C 606 97 490 91 393 126 Z" fill="url(#c)"/><path id="upper-path" d="M 393 126 C 232 188 135 327 135 473 C 135 507 140 539 150 566 C 149 447 318 340 508 310 C 619 288 740 337 823 436 C 785 355 758 226 678 158 C 606 97 490 91 393 126 Z" fill="url(#upper)"/><path id="v-path" d="M 1112 512 L 1303 190 C 1356 99 1401 59 1469 59 L 1676 59 L 1350 640 C 1278 715 1218 692 1170 613 L 1112 512 Z" fill="url(#v)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1781 883">
+<defs>
+<linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="610" y1="65" x2="1120" y2="822">
+<stop offset="0" stop-color="#B4D6FF"/>
+<stop offset="0.38" stop-color="#51A2FF"/>
+<stop offset="0.64" stop-color="#2D7DE0"/>
+<stop offset="0.86" stop-color="#164D9C"/>
+<stop offset="1" stop-color="#0B2F6A"/>
+</linearGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="270" y1="350" x2="650" y2="820">
+<stop offset="0" stop-color="#103C80"/>
+<stop offset="0.45" stop-color="#2D7DE0"/>
+<stop offset="1" stop-color="#51A2FF"/>
+</linearGradient>
+<linearGradient id="upper" gradientUnits="userSpaceOnUse" x1="190" y1="240" x2="800" y2="300">
+<stop offset="0" stop-color="#8FC4FF"/>
+<stop offset="0.43" stop-color="#51A2FF"/>
+<stop offset="1" stop-color="#153B76"/>
+</linearGradient>
+<linearGradient id="v" gradientUnits="userSpaceOnUse" x1="1290" y1="680" x2="1495" y2="59">
+<stop offset="0" stop-color="#A66F00"/>
+<stop offset="0.44" stop-color="#D99000"/>
+<stop offset="0.76" stop-color="#FFB900"/>
+<stop offset="1" stop-color="#FFD166"/>
+</linearGradient>
+</defs>
+<path id="ribbon-path" d="M 393 126 C 530 62 671 47 792 91 C 904 131 946 206 997 302 L 1112 512 L 1303 190 C 1356 99 1401 59 1469 59 L 1676 59 L 1350 640 C 1280 765 1223 822 1129 822 C 1037 822 988 771 941 681 L 823 436 C 785 355 758 226 678 158 C 606 97 490 91 393 126 Z" fill="url(#ribbon)"/>
+<path id="c-path" d="M 393 126 C 232 188 135 327 135 473 C 135 669 291 822 514 822 C 669 822 785 733 868 609 L 543 609 C 427 609 362 558 362 466 C 362 371 449 305 570 305 C 671 305 761 353 823 436 C 785 355 758 226 678 158 C 606 97 490 91 393 126 Z" fill="url(#c)"/>
+<path id="upper-path" d="M 393 126 C 232 188 135 327 135 473 C 135 507 140 539 150 566 C 149 447 318 340 508 310 C 619 288 740 337 823 436 C 785 355 758 226 678 158 C 606 97 490 91 393 126 Z" fill="url(#upper)"/>
+<path id="v-path" d="M 1112 512 L 1303 190 C 1356 99 1401 59 1469 59 L 1676 59 L 1350 640 C 1278 715 1218 692 1170 613 L 1112 512 Z" fill="url(#v)"/>
+</svg>

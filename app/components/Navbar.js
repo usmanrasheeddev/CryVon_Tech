@@ -76,7 +76,7 @@ export default function Navbar() {
               className="text-2xl font-bold select-none flex items-center"
               onClick={handleLinkClick}
             >
-              <Image src="/cryvon-logo.svg" alt="" width={48} height={24} priority className="mr-2 h-6 w-12 shrink-0" />
+              <Image src="/cryvon-logo.svg?v=blue-yellow" alt="" width={48} height={24} priority className="mr-2 h-6 w-12 shrink-0" />
               <span className="text-blue-400 hover:text-blue-300 transition-colors duration-300">CryVon</span>
               <span className="text-amber-400 hover:text-amber-300 transition-colors duration-300">Tech</span>
             </Link>
