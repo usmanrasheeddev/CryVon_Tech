@@ -1,6 +1,6 @@
 import { cryvonBotKnowledge } from "../../lib/cryvonBotKnowledge";
 import { cleanAssistantText } from "../../lib/assistantText";
-import { getAssistantMood, isServiceProblem, directAbuseWarning } from "../../lib/assistantMood";
+import { getAssistantMood, isServiceProblem, hasDirectAbuse } from "../../lib/assistantMood";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { chatStorage, chatHash } from "../../lib/chatStorage";
@@ -68,9 +68,11 @@ export async function POST(request) {
     && !/[\u0600-\u06ff\u0900-\u0a7f]/.test(message)
     && !/\b(urdu|punjabi|hindi|arabic|chahiye|muje|mujhe|mera|kya|kaise|btao|batao)\b/i.test(message);
   const serviceProblem = isServiceProblem(message);
-  const turnInstruction = (clearEnglish ? "The visitor's current message is English. Reply entirely in English, even if Hiii banter mode was previously active. " : "")
+  const directAbuse = hasDirectAbuse(message);
+  const turnInstruction = (clearEnglish && !directAbuse ? "The visitor's current message is English. Reply entirely in English, even if Hiii banter mode was previously active. " : "")
     + "For a factual staff/course question, answer only the question without an agency sales pitch or unrelated questions. For project discovery, ask about at most one field at a time. Never confirm that a requested deadline is feasible or achievable; acknowledge it as the client's target and say the team must review scope before confirming timing or cost. Keep short replies in a single paragraph."
-    + (serviceProblem ? " CURRENT TURN IS A REAL SERVICE ISSUE, not roast banter, even if it contains profanity. No jokes, sarcasm or mocking the visitor or their broken service. Briefly acknowledge the impact, then ask one useful diagnostic question. Match their language; professional Roman Urdu is appropriate for Roman Urdu complaints. Do not claim a repair has already been performed." : "");
+    + (serviceProblem ? " CURRENT TURN IS A REAL SERVICE ISSUE, not roast banter, even if it contains profanity. No jokes, sarcasm or mocking the visitor or their broken service. Briefly acknowledge the impact, then ask one useful diagnostic question. Match their language; professional Roman Urdu is appropriate for Roman Urdu complaints. Do not claim a repair has already been performed." : "")
+    + (directAbuse ? " CURRENT TURN IS DIRECT ABUSE AT THE BOT. Write an ORIGINAL short Roman Punjabi warning/comeback yourself, even if the insulting words are English. Respond to the actual content of this specific insult; do not use a fixed warning, recycled template, stock catchphrase or random unrelated joke. Look at prior assistant messages and avoid repeating their wording, opening, punchline or metaphor. If the visitor repeats an insult, make a fresh relevant observation rather than repeating yourself. One or two short sentences, under 35 words, no extra lines, no automatic apology, no sales pitch. No violence, family threats, slurs or invented personal details." : "");
 
   const existingSession = request.cookies.get("cryvon_chat_session")?.value;
   const sessionId = /^[a-f0-9-]{36}$/.test(existingSession || "") ? existingSession : randomUUID();
@@ -97,9 +99,6 @@ export async function POST(request) {
     }
   }
 
-  const abuseWarning = directAbuseWarning(message);
-  if (abuseWarning) return finish(abuseWarning);
-
   // The selected Hiii introduction is deterministic, including during AI outages.
   if (playfulOpening) {
     return finish("Main Mian g aan, CryVon da AI assistant. Oye inni lambi Hiii, keyboard te unglaan di gym laayi ae?");
@@ -123,7 +122,7 @@ export async function POST(request) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: cryvonBotKnowledge + "\n" + toneInstruction + "\n" + turnInstruction }] },
           contents: [...cleanHistory, { role: "user", parts: [{ text: message }] }],
-          generationConfig: { temperature: 0.7, maxOutputTokens: 350 },
+          generationConfig: { temperature: directAbuse ? 0.9 : 0.7, maxOutputTokens: directAbuse ? 160 : 350 },
         }),
         signal: AbortSignal.timeout(20_000),
       },
@@ -132,7 +131,7 @@ export async function POST(request) {
     const data = await response.json();
     const reply = data.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
     if (!reply) throw new Error("No text response");
-    return finish(playful ? reply.replace(/\s*\n\s*/g, " ") : reply.replace(/\n\s*\n+/g, "\n"));
+    return finish(playful || directAbuse ? reply.replace(/\s*\n\s*/g, " ") : reply.replace(/\n\s*\n+/g, "\n"));
   } catch (error) {
     console.error("CryVon bot response failed", error.message);
     return finish(fallbackReply(message), { fallback: true });

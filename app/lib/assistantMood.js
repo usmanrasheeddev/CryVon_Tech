@@ -18,10 +18,6 @@ export function hasDirectAbuse(text) {
   return /\b(damn(?:ed)?|idiots?|stupid|bastards?|assholes?|arseholes?|motherfuck\w*|fuck\w*|shit\w*|bewaqoof|bewakoof|bewaquf|ullu (?:ka|da) pat{1,2}h?a|kameena|kamina|kameenay|haramzada|haraamzada|haramzaday|chutiya|chutya|(?:bhen|behen|bhain|bhn)\s*chod|ma{1,2}dar\s*chod)\b/i.test(direct);
 }
 
-export function directAbuseWarning(text) {
-  return hasDirectAbuse(text) ? "Zubaan sambhaal, gaaliyan naal aqal di kami nahi lukdi. Gall karni ae te daleel le aa." : null;
-}
-
 export function getAssistantMood(text, playful = false) {
   if (isServiceProblem(text) || stopBanter.test(text) || mentionOnly(text)) return "neutral";
   if (hasDirectAbuse(text)) return "angry";
