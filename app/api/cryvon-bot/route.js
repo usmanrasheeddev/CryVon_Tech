@@ -67,7 +67,7 @@ export async function POST(request) {
     && !/[\u0600-\u06ff\u0900-\u0a7f]/.test(message)
     && !/\b(urdu|punjabi|hindi|arabic|chahiye|muje|mujhe|mera|kya|kaise|btao|batao)\b/i.test(message);
   const turnInstruction = (clearEnglish ? "The visitor's current message is English. Reply entirely in English, even if Hiii banter mode was previously active. " : "")
-    + "For a factual staff/course question, answer only the question without an agency sales pitch. For project discovery, ask about at most one field at a time. Keep short replies in a single paragraph.";
+    + "For a factual staff/course question, answer only the question without an agency sales pitch or unrelated questions. For project discovery, ask about at most one field at a time. Never confirm that a requested deadline is feasible or achievable; acknowledge it as the client's target and say the team must review scope before confirming timing or cost. Keep short replies in a single paragraph.";
 
   const existingSession = request.cookies.get("cryvon_chat_session")?.value;
   const sessionId = /^[a-f0-9-]{36}$/.test(existingSession || "") ? existingSession : randomUUID();
