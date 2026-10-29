@@ -6,9 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { FiArrowUp, FiX } from "react-icons/fi";
 import { BiEqualizer } from "react-icons/bi";
 import styles from "./CryVonBot.module.css";
+import { cleanAssistantText } from "../lib/assistantText";
 
 const voiceLanguages = [["en-PK", "English"], ["ur-PK", "Urdu"], ["pa-IN", "Punjabi"], ["hi-IN", "Hindi"], ["ar-SA", "Arabic"]];
-const stripFormatting = (text) => text.replace(/\*\*(.*?)\*\*/g, "$1").replace(/^\s*[*#]\s/gm, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+const stripFormatting = cleanAssistantText;
 
 // Keep pointer motion outside sprite transforms so blinking and reactions stay intact.
 function ParallaxRobot({ children }) {
@@ -78,11 +79,11 @@ function ParallaxRobot({ children }) {
   }, []);
 
   function track(event) {
-    if (!event.isPrimary) return;
+    if (!event.isPrimary || event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const clamp = (value) => Math.max(-1, Math.min(1, value));
     const start = gestureRef.current;
-    // Drag from the touch origin, so even a centre press produces visible movement.
+    // Mouse interaction only. Touchscreens keep the original stationary launcher.
     const x = start ? (event.clientX - start.x) / 45 : (event.clientX - bounds.left) / bounds.width * 2 - 1;
     const y = start ? (event.clientY - start.y) / 45 : (event.clientY - bounds.top) / bounds.height * 2 - 1;
     motionRef.current?.(clamp(x), clamp(y), 1, start ? 1 : 0);
@@ -91,6 +92,7 @@ function ParallaxRobot({ children }) {
 
   return <span ref={hitAreaRef} className={styles.parallaxHitArea}
     onPointerDown={(event) => {
+      if (event.pointerType !== "mouse") { motionRef.current?.(); return; }
       if (!event.isPrimary || event.button !== 0) return;
       suppressClickRef.current = false;
       gestureRef.current = { x: event.clientX, y: event.clientY };
@@ -371,7 +373,7 @@ export default function CryVonBot() {
           <div ref={scrollRef} className={styles.messages} role="log" aria-live="polite" aria-relevant="additions text">
             {messages.map((item, index) => (
               <div key={index} dir="auto" className={item.role === "user" ? styles.userMessage : styles.botMessage}>
-                {stripFormatting(item.text)}
+                {item.role === "model" ? stripFormatting(item.text) : item.text}
               </div>
             ))}
             {sending && <p className={styles.typing} role="status">Thinking…</p>}

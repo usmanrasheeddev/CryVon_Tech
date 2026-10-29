@@ -6,7 +6,7 @@
 .header h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; }
 .avatar { display: block; width: 46px; height: 46px; object-fit: contain; flex-shrink: 0; }
 .avatarFrame { position: relative; display: block; width: 46px; height: 46px; flex: 0 0 46px; }
-.parallaxHitArea { display: block; flex-shrink: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.parallaxHitArea { display: block; flex-shrink: 0; touch-action: auto; user-select: none; -webkit-user-select: none; }
 .parallaxSurface { display: block; transform-origin: center; backface-visibility: hidden; }
 .parallaxSurface img { pointer-events: none; -webkit-user-drag: none; }
 @media (prefers-reduced-motion: no-preference) { .parallaxHitArea:hover .parallaxSurface, .parallaxHitArea:active .parallaxSurface { will-change: transform; } }

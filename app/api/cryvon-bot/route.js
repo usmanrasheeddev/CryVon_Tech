@@ -1,4 +1,5 @@
 import { cryvonBotKnowledge } from "../../lib/cryvonBotKnowledge";
+import { cleanAssistantText } from "../../lib/assistantText";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { chatStorage, chatHash } from "../../lib/chatStorage";
@@ -73,6 +74,7 @@ export async function POST(request) {
   }
 
   async function finish(reply, extra = {}) {
+    reply = cleanAssistantText(reply);
     try {
       await chatStorage("complete", { id: turn.id, text: reply, status: extra.fallback || extra.demo ? "error" : "complete" });
       const response = NextResponse.json({ reply, ...extra });
