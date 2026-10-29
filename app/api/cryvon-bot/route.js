@@ -63,6 +63,11 @@ export async function POST(request) {
   const toneInstruction = playful
     ? "This conversation began with Hiii. Use chill Roman Punjabi banter, with a punchy playful roast tied to the visitor's latest question or joke. Never append a sales pitch or generic How can I assist line. Keep each casual reply to 1 or 2 short sentences, under 35 words, one paragraph. The opening already introduced Mian g, so do not introduce yourself again unless asked. Stay in Roman Punjabi for ambiguous casual messages and Roman Urdu; honour explicit language requests and clear full English/other-language messages. Serious or professional intent and requests to stop always override banter."
     : "Use the normal language and tone rules. Do not assume a short greeting is permission to roast.";
+  const clearEnglish = /\b(i need|i want|we need|we want|my company|my business|what is|who is|how (?:do|long|much|can)|can (?:you|i|we)|tell me)\b/i.test(message)
+    && !/[\u0600-\u06ff\u0900-\u0a7f]/.test(message)
+    && !/\b(urdu|punjabi|hindi|arabic|chahiye|muje|mujhe|mera|kya|kaise|btao|batao)\b/i.test(message);
+  const turnInstruction = (clearEnglish ? "The visitor's current message is English. Reply entirely in English, even if Hiii banter mode was previously active. " : "")
+    + "For a factual staff/course question, answer only the question without an agency sales pitch. For project discovery, ask about at most one field at a time. Keep short replies in a single paragraph.";
 
   const existingSession = request.cookies.get("cryvon_chat_session")?.value;
   const sessionId = /^[a-f0-9-]{36}$/.test(existingSession || "") ? existingSession : randomUUID();
@@ -110,7 +115,7 @@ export async function POST(request) {
           "x-goog-api-key": process.env.GEMINI_API_KEY,
         },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: cryvonBotKnowledge + "\n" + toneInstruction }] },
+          systemInstruction: { parts: [{ text: cryvonBotKnowledge + "\n" + toneInstruction + "\n" + turnInstruction }] },
           contents: [...cleanHistory, { role: "user", parts: [{ text: message }] }],
           generationConfig: { temperature: 0.7, maxOutputTokens: 350 },
         }),
