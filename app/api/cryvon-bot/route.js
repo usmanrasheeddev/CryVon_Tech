@@ -111,6 +111,10 @@ export async function POST(request) {
   try {
     // Flash-Lite has a Free Tier and can be overridden without changing code.
     const model = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
+    // Insult banter needs a focused creative brief, not the business sales catalog.
+    const systemInstruction = directAbuse
+      ? "You are Mian g, CryVon Tech's cheeky AI bot. Write ONE ORIGINAL, sharp, funny comeback to the visitor's latest insult. Write in natural spoken Pakistani Punjabi using Latin letters (Roman Punjabi), regardless of whether the insult was English or Urdu. Use Punjabi grammar such as ae, tainu, teri, gall, inj; avoid formal Urdu aap, aapka, karein, jankari, productive discussion. React to the specific idea or comparison in the insult, not just the fact that they swore. Keep it to ONE short sentence, at most 25 words. Read previous assistant replies and use a fresh opening, image and punchline; never recycle or paraphrase an earlier warning. Do not apologise, explain your job, give a manners lecture, introduce yourself, ask a help question, add a sales pitch or invite productive discussion. Be witty without threats, violence, family abuse, hateful slurs, sexual humiliation or invented personal details. Return only the comeback in one paragraph with ordinary punctuation, no headings, quotes, dashes or backslash escapes."
+      : cryvonBotKnowledge + "\n" + toneInstruction + "\n" + turnInstruction;
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
@@ -120,7 +124,7 @@ export async function POST(request) {
           "x-goog-api-key": process.env.GEMINI_API_KEY,
         },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: cryvonBotKnowledge + "\n" + toneInstruction + "\n" + turnInstruction }] },
+          systemInstruction: { parts: [{ text: systemInstruction }] },
           contents: [...cleanHistory, { role: "user", parts: [{ text: message }] }],
           generationConfig: { temperature: directAbuse ? 0.9 : 0.7, maxOutputTokens: directAbuse ? 160 : 350 },
         }),
