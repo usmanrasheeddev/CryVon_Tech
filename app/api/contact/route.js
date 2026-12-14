@@ -1,40 +1,42 @@
-// app/api/contact/route.js
 import nodemailer from "nodemailer";
 
+const field = (value, limit) => typeof value === "string" && value.trim().length <= limit ? value.trim() : "";
+
 export async function POST(request) {
+  let input;
   try {
-    const { name: userName, email: userEmail, message: userMessage } = await request.json();
+    input = await request.json();
+  } catch {
+    return Response.json({ success: false, message: "Invalid contact request." }, { status: 400 });
+  }
+  const name = field(input?.name, 120);
+  const email = field(input?.email, 254);
+  const subject = field(input?.subject, 150);
+  const message = field(input?.message, 5000);
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message) {
+    return Response.json({ success: false, message: "Please provide your name, email and message." }, { status: 400 });
+  }
 
-    // Gmail transporter setup
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER, // sender (your Gmail)
-        pass: process.env.EMAIL_PASS, // app password
-      },
+  const { EMAIL_USER, EMAIL_PASS, TO_EMAIL } = process.env;
+  const unavailable = () => Response.json({ success: false, message: "Your message was not sent. Please contact us on WhatsApp or try again." }, { status: 503 });
+  if (!EMAIL_USER || !EMAIL_PASS || !TO_EMAIL) {
+    console.error("CryVon contact email environment is not configured");
+    return unavailable();
+  }
+
+  try {
+    const transporter = nodemailer.createTransport({ service: "gmail", auth: { user: EMAIL_USER, pass: EMAIL_PASS } });
+    const result = await transporter.sendMail({
+      from: { name: "CryVon Tech website", address: EMAIL_USER },
+      to: TO_EMAIL,
+      replyTo: email,
+      subject: "CryVon website inquiry" + (subject ? ": " + subject.replace(/[\r\n]+/g, " ") : ""),
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
     });
-
-    // Email content
-    const mailOptions = {
-      from: `"${userName}" <${process.env.EMAIL_USER}>`, // Always from your Gmail
-      to: process.env.TO_EMAIL, // Receiver (your Gmail)
-      replyTo: userEmail, // So you can reply to user directly
-      subject: `New Message from ${userName} - CryVon Tech`,
-      html: `
-        <h3>New Contact Form Submission CryVon-Tech</h3>
-        <p><strong>Name:</strong> ${userName}</p>
-        <p><strong>Email:</strong> ${userEmail}</p>
-        <p><strong>Message:</strong> ${userMessage}</p>
-        <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
-      `,
-    };
-
-    await transporter.sendMail(mailOptions);
-
-    console.log("✅ Email sent successfully to:", process.env.TO_EMAIL);
-    return Response.json({ success: true, message: "Email sent successfully" });
+    if (!Array.isArray(result?.accepted) || result.accepted.length === 0) return unavailable();
+    return Response.json({ success: true, message: "Message submitted." });
   } catch (error) {
-    console.error("❌ Email sending error:", error);
-    return Response.json({ success: true, message: "Message received" });
+    console.error("CryVon contact delivery failed", { code: error?.code });
+    return unavailable();
   }
 }
