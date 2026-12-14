@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { ECOMMERCE_PATH } from '../lib/siteSeo';
 import HomeExpertiseShowcase from './HomeExpertiseShowcase';
 
 export default function Hero() {
@@ -20,20 +21,17 @@ export default function Hero() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className={`transition-all duration-1000 ease-out transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Rising Beyond Limits in <span className="text-blue-400">Tech</span> <span className="text-amber-400">Solutions</span>
+              Websites, <span className="text-blue-400">Mobile Apps</span> and <span className="text-amber-400">AI Automation</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-              CryVon Tech helps businesses grow with modern, scalable and affordable technology solutions tailored to your specific needs.
+              CryVon Tech builds business websites, online stores and custom software for teams in Pakistan and worldwide.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link href="/contact">
-                <button className="px-8 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg font-medium">
-                 Support                </button>
+              <Link href="/contact" className="px-8 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg font-medium">
+                Discuss your project
               </Link>
-              <Link href="/projects">
-                <button className="px-8 py-3 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition-all duration-300 transform hover:-translate-y-1 font-medium border border-slate-600 hover:border-slate-500">
-                  View Our Projects
-                </button>
+              <Link href="/projects" className="px-8 py-3 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition-all duration-300 transform hover:-translate-y-1 font-medium border border-slate-600 hover:border-slate-500">
+                View our projects
               </Link>
             </div>
           </div>
@@ -117,6 +115,7 @@ export default function Hero() {
           </div>
           
           <div className="text-center">
+            <Link href={ECOMMERCE_PATH} className="mb-4 block text-sky-300 underline underline-offset-4">Building an online store? Explore our e-commerce service</Link>
             <Link href="/services">
               <button className="px-6 py-2 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition-all duration-300 font-medium border border-slate-600 hover:border-slate-500">
                 View All Services

@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { absoluteSiteUrl } from "./lib/siteSeo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
-    sitemap: "https://www.cryvon.tech/sitemap.xml",
+    sitemap: absoluteSiteUrl("/sitemap.xml"),
   };
 }

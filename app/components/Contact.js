@@ -12,6 +12,7 @@ export default function Contact() {
   
   const handleSubmit = async (e) => { 
     e.preventDefault(); 
+    setSubmitStatus(null);
     setIsSubmitting(true);
     
 
@@ -24,7 +25,7 @@ export default function Contact() {
       });
 
       const data = await res.json().catch(() => ({}));
-      const isSuccess = res.ok || data?.success === true;
+      const isSuccess = res.ok && data?.success === true;
 
       if (!isSuccess) throw new Error("Failed to submit");
 
@@ -46,11 +47,10 @@ export default function Contact() {
       } catch (_) {
         // Swallow tracking errors
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus(null), 5000);
     }
   };
 
@@ -169,9 +169,9 @@ export default function Contact() {
             )}
             
             {submitStatus === 'error' && (
-              <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-4 rounded-lg mb-6">
-                Something went wrong. Please try again or contact us directly.
-              </div>
+              <p role="alert" className="mb-6 rounded-lg border border-red-500/60 bg-red-950/40 px-4 py-3 text-red-100">
+                Your message wasn’t sent. You can try again or <a className="underline" href="https://wa.me/923044993095">message us on WhatsApp</a>.
+              </p>
             )}
             
             <form onSubmit={handleSubmit} className="space-y-6">

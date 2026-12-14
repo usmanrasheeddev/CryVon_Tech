@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
+import { absoluteSiteUrl, PUBLIC_PATHS } from "./lib/siteSeo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/services", "/projects", "/tech", "/team", "/careers", "/online-coaching", "/contact"].map(path => ({
-    url: `https://www.cryvon.tech${path || "/"}`,
-  }));
+  return PUBLIC_PATHS.map(path => ({ url: absoluteSiteUrl(path) }));
 }

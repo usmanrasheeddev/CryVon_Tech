@@ -1,5 +1,7 @@
+import { absoluteSiteUrl } from "./siteSeo";
+
 export function pageMetadata(title, description, path) {
-  const url = `https://www.cryvon.tech${path}`;
+  const url = absoluteSiteUrl(path);
   return {
     title,
     description,
