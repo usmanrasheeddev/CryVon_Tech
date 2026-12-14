@@ -8,6 +8,7 @@ import { BiEqualizer } from "react-icons/bi";
 import styles from "./CryVonBot.module.css";
 import { cleanAssistantText } from "../lib/assistantText";
 import { getAssistantMood } from "../lib/assistantMood";
+import { fallbackReply } from "../lib/cryvonBotFallback";
 
 const voiceLanguages = [["en-PK", "English"], ["ur-PK", "Urdu"], ["pa-IN", "Punjabi"], ["hi-IN", "Hindi"], ["ar-SA", "Arabic"]];
 const stripFormatting = cleanAssistantText;
@@ -337,7 +338,7 @@ export default function CryVonBot() {
       });
       const data = await response.json();
       if (!mountedRef.current) return;
-      const reply = data.reply || data.error || "Please try again or contact CryVon's team.";
+      const reply = response.status >= 500 ? fallbackReply(text) : data.reply || data.error || fallbackReply(text);
       if (data.mood) setAngry(data.mood === "angry");
       setMessages((items) => [...items, { role: "model", text: reply }]);
       if (!openRef.current) setReaction("idle");
@@ -346,7 +347,9 @@ export default function CryVonBot() {
       else { setReaction("replying"); timerRef.current = window.setTimeout(() => settle("success"), 900); }
     } catch {
       if (!mountedRef.current) return;
-      setMessages((items) => [...items, { role: "model", text: "Connection mein masla aa gaya. Dobara try karein ya getcryvon.tech/contact par team se rabta karein." }]);
+      setAngry(false);
+      const reply = fallbackReply(text);
+      setMessages((items) => [...items, { role: "model", text: reply }]);
       settle("error");
     } finally {
       pendingRef.current = false;

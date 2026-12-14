@@ -1,77 +1,66 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
 import { NextRequest } from "next/server.js";
-const require = createRequire(import.meta.url);
 const source = file => fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const moduleUrl = text => "data:text/javascript;base64," + Buffer.from(text).toString("base64");
-process.env.CHAT_STORAGE_URL = "https://storage.example.test";
-process.env.CHAT_STORAGE_SECRET = "isolated-test";
-const calls = [];
-let failing, providerFail, lastPrompt;
+delete process.env.CHAT_STORAGE_URL;
+delete process.env.CHAT_STORAGE_SECRET;
+let calls = 0, providerFail = false, lastPrompt;
 globalThis.fetch = async (url, options) => {
-  if (url.startsWith("https://generativelanguage.googleapis.com/")) {
-    assert.equal(options.headers["x-goog-api-key"], "fixture-model-only");
-    calls.push("model");
-    lastPrompt = JSON.parse(options.body);
-    return providerFail ? new Response(null, { status: 503 }) : Response.json({ candidates: [{ content: { parts: [{ text: "A useful detailed answer." }] } }] });
-  }
-  assert.equal(url, "https://storage.example.test", "never use live storage");
-  const { action, data } = JSON.parse(options.body);
-  calls.push(action);
-  if (action === failing) return Response.json({ error: "fixture storage failure" }, { status: 503 });
-  if (action === "limit") return Response.json({ allowed: true });
-  if (action === "start") return Response.json({ id: "turn-id" });
-  if (action === "complete") { assert.equal(data.id, "turn-id"); return Response.json({ saved: true }); }
-  throw new Error(action);
+  assert.match(String(url), /^https:\/\/generativelanguage\.googleapis\.com\//, "public chat must not contact storage");
+  assert.equal(options.headers["x-goog-api-key"], "synthetic-test-key");
+  calls++;
+  lastPrompt = JSON.parse(options.body);
+  return providerFail ? new Response(null, { status: 503 }) : Response.json({ candidates: [{ content: { parts: [{ text: "A useful detailed answer." }] } }] });
 };
 let route = source("app/api/cryvon-bot/route.js");
-for (const name of ["assistantText", "assistantMood", "cryvonBotFallback", "chatStorage"]) {
-  let body = source("app/lib/" + name + ".js").replace('import "server-only";', "");
-  route = route.replace('"../../lib/' + name + '"', JSON.stringify(moduleUrl(body)));
+for (const name of ["assistantText", "assistantMood", "cryvonBotFallback"]) {
+  route = route.replace('"../../lib/' + name + '"', JSON.stringify(moduleUrl(source("app/lib/" + name + ".js"))));
 }
 route = route.replace('"../../lib/cryvonBotKnowledge"', JSON.stringify(moduleUrl('export const cryvonBotKnowledge = "CryVon public fixture knowledge";')));
-route = route.replace('"next/server"', JSON.stringify(pathToFileURL(require.resolve("next/server")).href));
 const { POST } = await import(moduleUrl(route));
 let ip = 0;
-function req(payload) {
-  calls.length = 0;
-  return POST(new NextRequest("https://example.test/api/cryvon-bot", { method: "POST", headers: { "Content-Type": "application/json", "x-forwarded-for": String(++ip) }, body: JSON.stringify(payload) }));
+function req(payload, ipKey = String(++ip)) {
+  return POST(new NextRequest("https://example.test/api/cryvon-bot", { method: "POST", headers: { "Content-Type": "application/json", "x-forwarded-for": ipKey }, body: JSON.stringify(payload) }));
 }
-process.env.GEMINI_API_KEY = "fixture-model-only";
-for (const stage of ["limit", "start"]) {
-  failing = stage;
-  const response = await req({ message: "hi" });
-  assert.equal(response.status, 200);
-  const result = await response.json();
-  assert.match(result.reply, /^Hi!/);
-  assert.match(result.reply, /couldn't be saved/);
-  assert.equal(result.storageUnavailable, true);
+function noStorageMessage(result, response) {
+  assert.doesNotMatch(result.reply, /storage|database|saved|history|unavailable|ہسٹری/i);
+  assert.equal(result.storageUnavailable, undefined);
   assert.equal(response.headers.get("set-cookie"), null);
-  assert.deepEqual(calls, stage === "start" ? ["limit", "start"] : ["limit"]);
+  assert.equal(response.headers.get("cache-control"), "no-store");
 }
-failing = "complete";
-let response = await req({ message: "Mujhe website ka quote chahiye" });
+process.env.GEMINI_API_KEY = "synthetic-test-key";
+let response = await req({ message: "Compare my options in detail", history: [{role:"user",text:"I run a bookstore"}] });
 let result = await response.json();
-assert.match(result.reply, /scope dekh kar/);
-assert.equal(result.storageUnavailable, true);
-assert.deepEqual(calls, ["limit", "start", "model", "complete"]);
-assert.equal(response.headers.get("set-cookie"), null);
-failing = null;
-response = await req({ message: "Compare my options in detail" });
-assert.equal((await response.json()).reply, "A useful detailed answer.");
-assert.deepEqual(calls, ["limit", "start", "model", "complete"]);
+assert.equal(response.status, 200);
+assert.equal(result.reply, "A useful detailed answer.");
+assert.equal(calls, 1);
 assert.equal(lastPrompt.generationConfig.maxOutputTokens, 700);
-assert.match(response.headers.get("set-cookie"), /cryvon_chat_session=/);
+assert.equal(lastPrompt.contents[0].parts[0].text, "I run a bookstore");
+noStorageMessage(result, response);
 providerFail = true;
-response = await req({ message: "Where can I contact you?" });
-result = await response.json();
-assert.equal(result.fallback, true);
-assert.equal(result.storageUnavailable, undefined);
-assert.match(result.reply, /https:\/\/wa\.me\//);
-assert.deepEqual(calls, ["limit", "start", "model", "complete"]);
+for (const [message, pattern] of [
+  ["hi", /^Hi!/], ["Mujhe website ka quote chahiye", /scope dekh kar/],
+  ["Where can I contact you?", /https:\/\/wa\.me\//], ["ویب سائٹ", /ویب سائٹس/]
+]) {
+  response = await req({ message }); result = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(result.fallback, true);
+  assert.match(result.reply, pattern);
+  noStorageMessage(result, response);
+}
+assert.equal(calls, 5);
+delete process.env.GEMINI_API_KEY;
+response = await req({ message: "hi" }); result = await response.json();
+assert.equal(result.demo, true);
+noStorageMessage(result, response);
+response = await req({ message: "Hiii" }); result = await response.json();
+assert.match(result.reply, /Mian g/);
+assert.doesNotMatch(result.reply, /storage|history/);
 response = await req(null);
 assert.equal(response.status, 400);
-assert.deepEqual(calls, []);
-console.log("PASS: storage failures at all stages, model fallback, detail mode, language, healthy persistence and malformed input.");
+for (let i = 0; i < 10; i++) assert.equal((await req({message:"hi"}, "same-visitor")).status, 200);
+assert.equal((await req({message:"hi"}, "same-visitor")).status, 429);
+assert.equal((await req({message:"hi"}, "another-visitor")).status, 200);
+assert.equal(calls, 5);
+console.log("PASS: storage-free AI and FAQ, local rate limit, multilingual fallback, client context and no visitor tracking cookie.");

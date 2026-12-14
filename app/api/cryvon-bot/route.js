@@ -2,15 +2,14 @@ import { cryvonBotKnowledge } from "../../lib/cryvonBotKnowledge";
 import { fallbackReply } from "../../lib/cryvonBotFallback";
 import { cleanAssistantText } from "../../lib/assistantText";
 import { getAssistantMood, isServiceProblem, hasDirectAbuse } from "../../lib/assistantMood";
-import { NextResponse } from "next/server";
-import { randomUUID } from "node:crypto";
-import { chatStorage, chatHash } from "../../lib/chatStorage";
 
 export const runtime = "nodejs";
 
 const RATE_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 10;
+const MAX_TRACKED_VISITORS = 10_000;
 const visitors = new Map();
+let lastCleanup = 0;
 
 function clientKey(request) {
   return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -18,8 +17,15 @@ function clientKey(request) {
 
 function allowRequest(key) {
   const now = Date.now();
+  if (now - lastCleanup >= RATE_WINDOW_MS) {
+    for (const [id, entry] of visitors) {
+      if (now - entry.startedAt >= RATE_WINDOW_MS) visitors.delete(id);
+    }
+    lastCleanup = now;
+  }
   const record = visitors.get(key);
-  if (!record || now - record.startedAt > RATE_WINDOW_MS) {
+  if (!record || now - record.startedAt >= RATE_WINDOW_MS) {
+    if (!record && visitors.size >= MAX_TRACKED_VISITORS) return false;
     visitors.set(key, { startedAt: now, count: 1 });
     return true;
   }
@@ -68,37 +74,12 @@ export async function POST(request) {
     + (serviceProblem ? " CURRENT TURN IS A REAL SERVICE ISSUE, not roast banter, even if it contains profanity. No jokes, sarcasm or mocking the visitor or their broken service. Briefly acknowledge the impact, then ask one useful diagnostic question. Match their language; professional Roman Urdu is appropriate for Roman Urdu complaints. Do not claim a repair has already been performed." : "")
     + (directAbuse ? " CURRENT TURN IS DIRECT ABUSE AT THE BOT. Write an ORIGINAL short Roman Punjabi warning/comeback yourself, even if the insulting words are English. Respond to the actual content of this specific insult; do not use a fixed warning, recycled template, stock catchphrase or random unrelated joke. Look at prior assistant messages and avoid repeating their wording, opening, punchline or metaphor. If the visitor repeats an insult, make a fresh relevant observation rather than repeating yourself. One or two short sentences, under 35 words, no extra lines, no automatic apology, no sales pitch. No violence, family threats, slurs or invented personal details." : "");
 
-  const existingSession = request.cookies.get("cryvon_chat_session")?.value;
-  const sessionId = /^[a-f0-9-]{36}$/.test(existingSession || "") ? existingSession : randomUUID();
-  let turn;
-  let storageStage = "limit";
-  function storageFallback(stage, error) {
-    console.warn("CryVon chat storage degraded", { stage, reason: error?.code || error?.name || "Unknown", status: error?.status });
-    return NextResponse.json({ reply: fallbackReply(message, { storageUnavailable: true }), mood: "neutral", fallback: true, storageUnavailable: true }, { headers: { "Cache-Control": "no-store" } });
-  }
-  try {
-    const allowed = await chatStorage("limit", { key: "chat:" + chatHash(key), max: 60, seconds: 3600 });
-    if (!allowed.allowed) return Response.json({ reply: "Please take a break and try again later." }, { status: 429 });
-    storageStage = "start";
-    turn = await chatStorage("start", { sessionId, text: message });
-    if (!turn?.id) throw new Error("Chat storage returned no turn ID");
-  } catch (error) {
-    return storageFallback(storageStage, error);
-  }
-
-  async function finish(reply, extra = {}) {
-    reply = cleanAssistantText(reply);
-    try {
-      const saved = await chatStorage("complete", { id: turn.id, text: reply, status: extra.fallback || extra.demo ? "error" : "complete" });
-      if (saved?.saved !== true) throw new Error("Chat storage did not confirm the save");
-      const response = NextResponse.json({ reply, mood: extra.fallback || extra.demo ? "neutral" : getAssistantMood(message, playful), ...extra });
-      response.cookies.set("cryvon_chat_session", sessionId, {
-        httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 30 * 24 * 3600,
-      });
-      return response;
-    } catch (error) {
-      return storageFallback("complete", error);
-    }
+  function finish(reply, extra = {}) {
+    return Response.json({
+      reply: cleanAssistantText(reply),
+      mood: extra.fallback || extra.demo ? "neutral" : getAssistantMood(message, playful),
+      ...extra,
+    }, { headers: { "Cache-Control": "no-store" } });
   }
 
   // The selected Hiii introduction is deterministic, including during AI outages.

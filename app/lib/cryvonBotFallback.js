@@ -5,17 +5,12 @@ const COACHING = "https://getcryvon.tech/online-coaching";
 const PROJECTS = "https://getcryvon.tech/projects";
 const WHATSAPP = "https://wa.me/923044993095";
 
-export function fallbackReply(message, { storageUnavailable = false } = {}) {
+export function fallbackReply(message) {
   const value = message.toLowerCase();
   const urdu = /[\u0600-\u06ff]/.test(value);
   const roman = !urdu && /\b(assalam|salam|kia|kya|mujhe|muje|chahiye|kaise|kes[ae]|kese|krdo|karna|aap|apka|qeemat|kitna|kitni|kon|tum|koi|banwa|karwani|karwana|banwani|rabta|mainu|tainu|tusi|tuhada|kiven|kinna|chahida)\b/i.test(value);
   const speak = (en, romanUrdu, urduScript) => urdu ? urduScript : roman ? romanUrdu : en;
   const greeting = /^(?:hi+|hello+|hey+|salam|assalam(?:u|o)?[ -]?alaikum|سلام|السلام علیکم)[\s!?.,]*$/i.test(value);
-  const notice = storageUnavailable ? speak(
-    "Chat history is temporarily unavailable, so this reply couldn't be saved.",
-    "Chat history abhi unavailable hai, is liye yeh jawab saved chat mein nahi aayega.",
-    "چیٹ کی ہسٹری عارضی طور پر دستیاب نہیں، اس لیے یہ جواب محفوظ چیٹ میں نظر نہیں آئے گا."
-  ) : "";
   let answer;
   if (greeting) answer = speak(
     "Hi! I can share CryVon's services, coaching, portfolio or contact details. What are you looking for?",
@@ -62,5 +57,5 @@ export function fallbackReply(message, { storageUnavailable = false } = {}) {
     `Abhi sirf CryVon ki basic info de sakta hoon. Apna specific sawaal team ko ${CONTACT} par bhej sakte hain.`,
     `اس وقت صرف بنیادی معلومات دستیاب ہیں۔ اپنے مخصوص سوال کے لیے ٹیم سے ${CONTACT} پر رابطہ کریں۔`
   );
-  return [answer, notice].filter(Boolean).join(" ");
+  return answer;
 }
