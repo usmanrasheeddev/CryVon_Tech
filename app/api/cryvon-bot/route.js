@@ -1,4 +1,5 @@
 import { cryvonBotKnowledge } from "../../lib/cryvonBotKnowledge";
+import { fallbackReply } from "../../lib/cryvonBotFallback";
 import { cleanAssistantText } from "../../lib/assistantText";
 import { getAssistantMood, isServiceProblem, hasDirectAbuse } from "../../lib/assistantMood";
 import { NextResponse } from "next/server";
@@ -27,17 +28,6 @@ function allowRequest(key) {
   return true;
 }
 
-function fallbackReply(message) {
-  const lower = message.toLowerCase();
-  if (/(name|naam|nām)/.test(lower)) {
-    return "I'm Mian g, CryVon Tech's AI assistant—big on ideas, zero tea breaks!";
-  }
-  if (/(price|cost|budget|rate|qeemat)/.test(lower)) {
-    return "A tailored quote needs a review of your requirements. Share your project type, features and budget with our team at getcryvon.tech/contact.";
-  }
-  return "AI chat is temporarily unavailable. CryVon can help with websites, software, mobile apps and AI automation. Contact the team at getcryvon.tech/contact.";
-}
-
 export async function POST(request) {
   const key = clientKey(request);
   if (!allowRequest(key)) {
@@ -48,6 +38,10 @@ export async function POST(request) {
   try {
     payload = await request.json();
   } catch {
+    return Response.json({ error: "Invalid chat request." }, { status: 400 });
+  }
+
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     return Response.json({ error: "Invalid chat request." }, { status: 400 });
   }
 
@@ -70,32 +64,40 @@ export async function POST(request) {
   const serviceProblem = isServiceProblem(message);
   const directAbuse = hasDirectAbuse(message);
   const turnInstruction = (clearEnglish && !directAbuse ? "The visitor's current message is English. Reply entirely in English, even if Hiii banter mode was previously active. " : "")
-    + "For a factual staff/course question, answer only the question without an agency sales pitch or unrelated questions. For project discovery, ask about at most one field at a time. Never confirm that a requested deadline is feasible or achievable; acknowledge it as the client's target and say the team must review scope before confirming timing or cost. Keep short replies in a single paragraph."
+    + "For a factual staff/course question, answer only the question without an agency sales pitch or unrelated questions. For project discovery, ask about at most one field at a time. Never confirm that a requested deadline is feasible or achievable; acknowledge it as the client's target and say the team must review scope before confirming timing or cost. Keep short replies in a single paragraph. When explicitly asked for detail, expand with concrete options, tradeoffs and a practical first version, clearly separating verified CryVon facts from your recommendations and details the team must confirm."
     + (serviceProblem ? " CURRENT TURN IS A REAL SERVICE ISSUE, not roast banter, even if it contains profanity. No jokes, sarcasm or mocking the visitor or their broken service. Briefly acknowledge the impact, then ask one useful diagnostic question. Match their language; professional Roman Urdu is appropriate for Roman Urdu complaints. Do not claim a repair has already been performed." : "")
     + (directAbuse ? " CURRENT TURN IS DIRECT ABUSE AT THE BOT. Write an ORIGINAL short Roman Punjabi warning/comeback yourself, even if the insulting words are English. Respond to the actual content of this specific insult; do not use a fixed warning, recycled template, stock catchphrase or random unrelated joke. Look at prior assistant messages and avoid repeating their wording, opening, punchline or metaphor. If the visitor repeats an insult, make a fresh relevant observation rather than repeating yourself. One or two short sentences, under 35 words, no extra lines, no automatic apology, no sales pitch. No violence, family threats, slurs or invented personal details." : "");
 
   const existingSession = request.cookies.get("cryvon_chat_session")?.value;
   const sessionId = /^[a-f0-9-]{36}$/.test(existingSession || "") ? existingSession : randomUUID();
   let turn;
+  let storageStage = "limit";
+  function storageFallback(stage, error) {
+    console.warn("CryVon chat storage degraded", { stage, reason: error?.code || error?.name || "Unknown", status: error?.status });
+    return NextResponse.json({ reply: fallbackReply(message, { storageUnavailable: true }), mood: "neutral", fallback: true, storageUnavailable: true }, { headers: { "Cache-Control": "no-store" } });
+  }
   try {
     const allowed = await chatStorage("limit", { key: "chat:" + chatHash(key), max: 60, seconds: 3600 });
     if (!allowed.allowed) return Response.json({ reply: "Please take a break and try again later." }, { status: 429 });
+    storageStage = "start";
     turn = await chatStorage("start", { sessionId, text: message });
-  } catch {
-    return Response.json({ error: "Chat is temporarily unavailable. Please try again shortly." }, { status: 503 });
+    if (!turn?.id) throw new Error("Chat storage returned no turn ID");
+  } catch (error) {
+    return storageFallback(storageStage, error);
   }
 
   async function finish(reply, extra = {}) {
     reply = cleanAssistantText(reply);
     try {
-      await chatStorage("complete", { id: turn.id, text: reply, status: extra.fallback || extra.demo ? "error" : "complete" });
+      const saved = await chatStorage("complete", { id: turn.id, text: reply, status: extra.fallback || extra.demo ? "error" : "complete" });
+      if (saved?.saved !== true) throw new Error("Chat storage did not confirm the save");
       const response = NextResponse.json({ reply, mood: extra.fallback || extra.demo ? "neutral" : getAssistantMood(message, playful), ...extra });
       response.cookies.set("cryvon_chat_session", sessionId, {
         httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 30 * 24 * 3600,
       });
       return response;
-    } catch {
-      return Response.json({ error: "Chat is temporarily unavailable. Please try again shortly." }, { status: 503 });
+    } catch (error) {
+      return storageFallback("complete", error);
     }
   }
 
@@ -126,7 +128,7 @@ export async function POST(request) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
           contents: [...cleanHistory, { role: "user", parts: [{ text: message }] }],
-          generationConfig: { temperature: directAbuse ? 0.9 : 0.7, maxOutputTokens: directAbuse ? 160 : 350 },
+          generationConfig: { temperature: directAbuse ? 0.9 : 0.7, maxOutputTokens: directAbuse ? 160 : /\b(detail(?:ed|s)?|step by step|compare|breakdown|tafsil|tafseel)\b|تفصیل/i.test(message) ? 700 : 350 },
         }),
         signal: AbortSignal.timeout(20_000),
       },

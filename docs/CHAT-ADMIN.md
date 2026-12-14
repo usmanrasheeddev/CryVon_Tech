@@ -26,3 +26,20 @@ There is no public conversation-read endpoint. All /api/chat-admin GET operation
 ## Robot
 
 Both the closed launcher and open header now share the idle animation. Its idle base, eyes-off frame and curious frame run on the same CSS timeline. Active conversation states replace idle frames. Reduced-motion preferences disable decorative animation.
+
+## Public chat recovery behavior
+
+If the conversation store cannot start or confirm a turn, the public widget
+returns limited replies drawn from CryVon's public information and tells the
+visitor the reply was not saved. It does not send new messages to Gemini
+when storage is already unavailable, does not set a new session cookie in
+degraded mode, and does not queue any unsaved messages for later replay.
+The existing per-instance request limit still applies.
+
+For a sustained outage, look for `CryVon chat storage degraded` in the
+Vercel runtime logs. The stage and upstream status help distinguish
+configuration, gateway and database failures; logs do not print request
+text or key values. Verify that the Supabase project and edge gateway are
+active and that production `CHAT_STORAGE_URL` and `CHAT_STORAGE_SECRET`
+match the deployed gateway configuration. Check gateway logs if it returns
+5xx. After recovery, verify one test conversation can be completed and saved.
