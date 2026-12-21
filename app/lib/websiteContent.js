@@ -6,12 +6,11 @@ export const teamData = {
         id: 2,
         name: "Usman Rasheed",
         role: "Co-Founder",
-        image: "/team/usman-rasheed.webp",
-        profile: "/team/usman-rasheed",
-        bio: "Co-founded CryVon Tech and works on web development and AI automation.",
-        skills: ["Web Development", "AI Automation", "Data Analytics"],
+        image: "/team/usman1.jpg",
+        bio: "Specializes in building high-performing teams and creating a culture of innovation and excellence.",
+        skills: ["Talent Management", "Team Building", "Employee Engagement"],
         social: {
-          linkedin: "https://www.linkedin.com/in/usmanrasheedcontact",
+          linkedin: "https://www.linkedin.com/in/usman-rasheed-3a7158364",
           twitter: "#",
           github: "https://github.com/usmanrasheeddev"
         }
