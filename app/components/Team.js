@@ -104,7 +104,7 @@ export function Team() {
               {/* Content */}
               <div className="p-6 text-center">
                 <h3 className="text-xl font-semibold mb-1 group-hover:text-blue-300 transition-colors duration-300">
-                  {member.name}
+                  {member.profile ? <Link className="underline underline-offset-4" href={member.profile}>{member.name}</Link> : member.name}
                 </h3>
                 <p className="text-blue-400 text-sm mb-3">{member.role}</p>
                 <p className="text-slate-300 text-sm mb-4 line-clamp-2">
